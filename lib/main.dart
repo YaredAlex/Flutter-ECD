@@ -1,8 +1,11 @@
-import 'package:ecd/features/navigation/view/navigation.dart';
+import 'package:ecd/features/auth/controller/controller.dart';
+import 'package:ecd/features/auth/view/login.dart';
 import 'package:ecd/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 void main() {
+  Get.put(AuthController());
   runApp(const APP());
 }
 
@@ -11,13 +14,13 @@ class APP extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'ECD Management',
       themeMode: ThemeMode.light,
       theme: CTheme.lightTheme,
       darkTheme: CTheme.darkTheme,
-      home: MainPage(),
+      home: LoginPage(),
     );
   }
 }
