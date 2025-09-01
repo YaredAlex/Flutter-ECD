@@ -1,3 +1,4 @@
+import 'package:ecd/common/container/shadow_container.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
 
@@ -48,43 +49,31 @@ class SlideCardSection extends StatelessWidget {
             separatorBuilder: (_, __) => const SizedBox(width: 16),
             itemBuilder: (context, index) {
               final item = items[index];
-              return Container(
-                // margin: const EdgeInsets.fromLTRB(0, 0, 0, 4),
-                width: 174,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x1A000000),
-                      offset: Offset(0, 0),
-                      blurRadius: 5,
-                      spreadRadius: 0,
-                    ),
-                  ],
-                ),
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CircleAvatar(
-                      radius: 20,
-                      backgroundColor: CColors.primary100,
-                      child: Icon(
-                        item.icon,
-                        size: 24,
-                        color: CColors.primary,
+              return InkWell(
+                onTap: item.onTap,
+                child: ContainerWithShadow(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        radius: 20,
+                        backgroundColor: CColors.primary100,
+                        child: Icon(
+                          item.icon,
+                          size: 24,
+                          color: CColors.primary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      item.title,
-                      style: Theme.of(context).textTheme.titleMedium,
-                      textAlign: TextAlign.start,
-                      maxLines: 2,
-                    ),
-                  ],
+                      const SizedBox(height: 16),
+                      Text(
+                        item.title,
+                        style: Theme.of(context).textTheme.titleMedium,
+                        textAlign: TextAlign.start,
+                        maxLines: 2,
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
@@ -98,6 +87,6 @@ class SlideCardSection extends StatelessWidget {
 class SlideCardItem {
   final IconData icon;
   final String title;
-
-  SlideCardItem({required this.icon, required this.title});
+  final VoidCallback? onTap;
+  SlideCardItem({required this.icon, required this.title, this.onTap});
 }

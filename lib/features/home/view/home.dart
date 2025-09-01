@@ -19,21 +19,22 @@ class HomePage extends StatelessWidget {
 
   final homeController = Get.put(HomeController());
   final drawerController = Get.find<AsideDrawerController>();
+  //floating action quick access
   final List<FabMenuItem> _menuItems = [
     FabMenuItem(
         icon: Icons.add, label: "Parenting Session record", onTap: () => {}),
     FabMenuItem(
         icon: Icons.add, label: "session quality Record", onTap: () => {}),
     FabMenuItem(
-        icon: Icons.qr_code_scanner,
+        icon: Iconsax.wallet1,
         label: "SHG monthly financial status",
         onTap: () => {}),
     FabMenuItem(
-        icon: Icons.settings,
+        icon: Iconsax.people,
         label: "SHG meeting minutes Record",
         onTap: () => {}),
   ];
-
+  //Drawer list of action navigation
   static final List<Map<String, dynamic>> modules = [
     {
       'title': 'Home',
@@ -105,7 +106,7 @@ class HomePage extends StatelessWidget {
                       CircularIconWrapper(
                         icon: IconButton(
                           visualDensity: VisualDensity.compact,
-                          padding: EdgeInsets.all(8),
+                          padding: const EdgeInsets.all(8),
                           icon: const Icon(
                             Iconsax.notification,
                             size: 24,
@@ -161,9 +162,12 @@ class HomePage extends StatelessWidget {
                             title: element['title'].toString(),
                             description: element['description'].toString(),
                             items: items
-                                .map((e) => SlideCardItem(
-                                    icon: e['icon'] as IconData,
-                                    title: e['title']))
+                                .map(
+                                  (e) => SlideCardItem(
+                                      icon: e['icon'] as IconData,
+                                      title: e['title'],
+                                      onTap: e['onTap']),
+                                )
                                 .toList(),
                           );
                         },

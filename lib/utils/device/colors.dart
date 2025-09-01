@@ -14,6 +14,10 @@ class CColors {
         primary100,
       ]);
   static const Color headingText = Color(0xff2D2F32);
+  static const Color headingMedium = Color(0xff4E5359);
+  static const Color titleLarge = Color(0xff2D2F32);
+  static const Color titleMedium = Color(0xff4E5359);
+
   static const Color titleText = Color(0xff4E5359);
   static const Color bodyText = Color(0xff4E5359);
   static const Color bodyTextMuted = Color(0xff969696);

@@ -1,3 +1,4 @@
+import 'package:ecd/features/ecd_management/view/center_administration.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -11,23 +12,21 @@ class HomeController extends GetxController {
         {
           "icon": Iconsax.shop,
           "title": "Center Administration",
-          "onClick": () {}
+          "onTap": () {
+            Get.to(CenterAdministration());
+          }
         },
         {
           "icon": Iconsax.happyemoji,
           "title": "Center Administration",
-          "onClick": () {}
+          "onTap": () {}
         },
         {
           "icon": Iconsax.task_square,
           "title": "Attendance Tracking",
-          "onClick": () {}
+          "onTap": () {}
         },
-        {
-          "icon": Iconsax.calendar_1,
-          "title": "Monthly Visit",
-          "onClick": () {}
-        },
+        {"icon": Iconsax.calendar_1, "title": "Monthly Visit", "onTap": () {}},
       ]
     },
     {
@@ -35,14 +34,14 @@ class HomeController extends GetxController {
       "description":
           "View and manage parenting groups, facilitators, group members, sessions and sessions quality.",
       "items": [
-        {"icon": Iconsax.user, "title": "Facilitators", "onClick": () {}},
+        {"icon": Iconsax.user, "title": "Facilitators", "onTap": () {}},
         {
           "icon": Iconsax.profile_2user,
           "title": "Parenting Groups",
-          "onClick": () {}
+          "onTap": () {}
         },
-        {"icon": Iconsax.people, "title": "Group Members", "onClick": () {}},
-        {"icon": Iconsax.note_1, "title": "Sessions", "onClick": () {}},
+        {"icon": Iconsax.people, "title": "Group Members", "onTap": () {}},
+        {"icon": Iconsax.note_1, "title": "Sessions", "onTap": () {}},
       ]
     },
     {
@@ -50,18 +49,14 @@ class HomeController extends GetxController {
       "description":
           "View and manage parenting groups, facilitators, group members, sessions and sessions quality.",
       "items": [
-        {
-          "icon": Iconsax.people,
-          "title": "SHG Administration",
-          "onClick": () {}
-        },
-        {"icon": Iconsax.user, "title": "Member", "onClick": () {}},
+        {"icon": Iconsax.people, "title": "SHG Administration", "onTap": () {}},
+        {"icon": Iconsax.user, "title": "Member", "onTap": () {}},
         {
           "icon": Iconsax.empty_wallet,
           "title": "Monthly Financial Status",
-          "onClick": () {}
+          "onTap": () {}
         },
-        {"icon": Iconsax.clock, "title": "Meeting minutes", "onClick": () {}},
+        {"icon": Iconsax.clock, "title": "Meeting minutes", "onTap": () {}},
       ]
     }
   ].obs;

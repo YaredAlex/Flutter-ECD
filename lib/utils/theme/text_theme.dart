@@ -9,18 +9,18 @@ class CTextTheme {
           color: CColors.headingText),
       headlineMedium: TextStyle(
           fontSize: 24,
-          fontWeight: FontWeight.w500,
-          color: CColors.headingText),
+          fontWeight: FontWeight.bold,
+          color: CColors.headingMedium),
       headlineSmall: TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w500,
           color: CColors.headingText),
       titleLarge: TextStyle(
-          fontSize: 16, fontWeight: FontWeight.w500, color: CColors.titleText),
+          fontSize: 18, fontWeight: FontWeight.bold, color: CColors.titleLarge),
       titleMedium: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.normal,
-          color: CColors.titleText),
+          color: CColors.titleMedium),
       titleSmall: TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.normal,

@@ -16,7 +16,9 @@ class CAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.backgroundColor,
       this.height = 0,
       this.actionsIconTheme,
-      this.systemOverlayStyle});
+      this.systemOverlayStyle,
+      this.iconTheme,
+      this.titleTextStyle});
 
   final Widget? leading;
   final String? title;
@@ -29,14 +31,17 @@ class CAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? backgroundColor;
   final IconThemeData? actionsIconTheme;
   final SystemUiOverlayStyle? systemOverlayStyle;
+  final IconThemeData? iconTheme;
+  final TextStyle? titleTextStyle;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: preferredSize.height,
       child: AppBar(
+        titleTextStyle: titleTextStyle,
         backgroundColor: backgroundColor ?? Colors.transparent,
-        iconTheme: const IconThemeData(color: CColors.primary),
+        iconTheme: iconTheme ?? const IconThemeData(color: CColors.primary),
         elevation: 0,
         automaticallyImplyLeading: showLeading,
         toolbarHeight: kToolbarHeight + height,
@@ -71,12 +76,10 @@ class CAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget _buildTitleWidget(BuildContext context) {
-    return Center(
+    return Align(
+      alignment: Alignment.centerLeft,
       child: Text(
         title ?? '',
-        style: Theme.of(context).appBarTheme.titleTextStyle ??
-            const TextStyle(
-                fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black),
         overflow: TextOverflow.ellipsis,
       ),
     );
