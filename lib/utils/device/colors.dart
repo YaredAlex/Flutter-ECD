@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class CColors {
   CColors._();
   static const Color primary = Color(0xff007B45);
-  static const Color primary200 = Color(0xffE6F2EC);
+  static const Color primary200 = Color(0xff99CAB5);
   static const Color primary100 = Color(0xffE6F2EC);
   static const Color backgroudPrimary = Color(0xffF5F5F5);
   static const LinearGradient backgroudGradient = LinearGradient(

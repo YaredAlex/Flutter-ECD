@@ -1,7 +1,11 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
 import 'package:ecd/common/cliper/custom_cliper.dart';
 import 'package:ecd/common/header/header.dart';
+import 'package:ecd/common/icon/icon_wrappe.dart';
+import 'package:ecd/common/icons/logo/logo.dart';
+import 'package:ecd/features/home/controller/drawer_controller.dart';
 import 'package:ecd/features/home/controller/home_controller.dart';
+import 'package:ecd/features/home/view/drawer.dart';
 import 'package:ecd/features/home/view/slider_card_section.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
@@ -13,8 +17,8 @@ import 'dart:math' as math;
 class HomePage extends StatelessWidget {
   HomePage({Key? key}) : super(key: key);
 
-  final homeController = HomeController();
-
+  final homeController = Get.put(HomeController());
+  final drawerController = Get.find<AsideDrawerController>();
   final List<FabMenuItem> _menuItems = [
     FabMenuItem(
         icon: Icons.add, label: "Parenting Session record", onTap: () => {}),
@@ -30,6 +34,33 @@ class HomePage extends StatelessWidget {
         onTap: () => {}),
   ];
 
+  static final List<Map<String, dynamic>> modules = [
+    {
+      'title': 'Home',
+      'icon': Iconsax.home,
+    },
+    {
+      'title': 'ECD Management',
+      'icon': Iconsax.shop,
+      'subs': ['Center Administration', 'Child Profile', 'Monthly Visits'],
+    },
+    {
+      'title': 'Parenting Session',
+      'icon': Iconsax.profile_2user,
+      'subs': [
+        'Facilitators',
+        'Parenting Groups',
+        'Sessions',
+        'Sessions Quality'
+      ],
+    },
+    {
+      'title': 'SHG Management',
+      'icon': Iconsax.people,
+      'subs': ['SHG Administration', '', ''],
+    },
+  ];
+
   @override
   Widget build(BuildContext context) {
     final custom_menu.MenuController menu =
@@ -40,9 +71,11 @@ class HomePage extends StatelessWidget {
     const double fabSize = 56;
 
     return Scaffold(
+      endDrawer: RightAsideDrawer(modules: modules),
+      key: drawerController.scaffoldKey,
       body: Stack(
         children: [
-          // === main content ===
+          // === Top Section ===
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -50,11 +83,44 @@ class HomePage extends StatelessWidget {
                 backgroundColor: CColors.backgroudPrimary,
                 childern: [
                   CAppBar(
-                    showAction: true,
-                    isLoading: false,
+                    leading: LogoWidget.smallLogo(),
+                    height: 10,
+                    actions: [
+                      CircularIconWrapper(
+                        icon: IconButton(
+                          visualDensity: VisualDensity.compact,
+                          padding: const EdgeInsets.all(8),
+                          icon: const Icon(
+                            Iconsax.menu_1,
+                            size: 24,
+                          ),
+                          onPressed: () {
+                            drawerController.openEndDrawer();
+                          },
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 16,
+                      ),
+                      CircularIconWrapper(
+                        icon: IconButton(
+                          visualDensity: VisualDensity.compact,
+                          padding: EdgeInsets.all(8),
+                          icon: const Icon(
+                            Iconsax.notification,
+                            size: 24,
+                          ),
+                          onPressed: () {},
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 16,
+                      )
+                    ],
                   ),
                 ],
               ),
+              //
               Expanded(
                 child: SingleChildScrollView(
                   child: Column(
@@ -81,6 +147,7 @@ class HomePage extends StatelessWidget {
                           ),
                         ),
                       ),
+                      //Administration links
                       ListView.separated(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),

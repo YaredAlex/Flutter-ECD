@@ -1,3 +1,4 @@
+import 'package:ecd/common/icons/logo/logo.dart';
 import 'package:ecd/features/auth/controller/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -18,12 +19,8 @@ class LoginPage extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset(
-                'assets/images/logo.png',
-                width: 150,
-                height: 63,
-                fit: BoxFit.contain, // control how the image scales
-              ),
+              //logo
+              LogoWidget.primaryLogo(),
               const SizedBox(height: 8),
               Text('Welcome!',
                   style: theme.textTheme.headlineLarge,

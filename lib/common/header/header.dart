@@ -49,9 +49,8 @@ class CircularContainer extends StatelessWidget {
       height: radius,
       width: radius,
       decoration: BoxDecoration(
-        color: bgColor != null
-            ? bgColor
-            : const Color.fromARGB(255, 255, 255, 255).withOpacity(0.05),
+        color: bgColor ??
+            const Color.fromARGB(255, 255, 255, 255).withOpacity(0.05),
         borderRadius: BorderRadius.circular(500),
       ),
     );

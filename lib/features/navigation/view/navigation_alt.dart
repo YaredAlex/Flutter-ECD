@@ -1,4 +1,3 @@
-import 'package:ecd/features/ecd_management/view/ecd_management.dart';
 import 'package:ecd/features/home/view/home.dart';
 import 'package:ecd/features/navigation/controller/controller.dart';
 import 'package:ecd/features/parenting_sessions/view/parenting_sessions.dart';
@@ -12,7 +11,7 @@ class MainPage extends StatelessWidget {
 
   final List<Widget> pages = [
     HomePage(),
-    ECDPage(),
+    // ECDPage(),
     ParentingPage(),
     SHGPage(),
   ];
