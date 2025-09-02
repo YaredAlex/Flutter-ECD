@@ -25,7 +25,7 @@ class StepTracker extends StatelessWidget {
     const double connectorWidth = 20;
 
     return SizedBox(
-      height: 50,
+      height: 50 + 8,
       width: double.infinity,
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,

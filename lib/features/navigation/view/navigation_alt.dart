@@ -1,4 +1,4 @@
-import 'package:ecd/features/home/view/home.dart';
+import 'package:ecd/features/home/view/home/home.dart';
 import 'package:ecd/features/navigation/controller/controller.dart';
 import 'package:ecd/features/parenting_sessions/view/parenting_sessions.dart';
 import 'package:ecd/features/shg_management/view/shg_management.dart';

@@ -1,5 +1,5 @@
 import 'package:ecd/common/icons/logo/logo.dart';
-import 'package:ecd/features/home/controller/drawer_controller.dart';
+import 'package:ecd/features/home/controller/drawer/drawer_controller.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

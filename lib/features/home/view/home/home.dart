@@ -3,15 +3,15 @@ import 'package:ecd/common/cliper/custom_cliper.dart';
 import 'package:ecd/common/header/header.dart';
 import 'package:ecd/common/icon/icon_wrappe.dart';
 import 'package:ecd/common/icons/logo/logo.dart';
-import 'package:ecd/features/home/controller/drawer_controller.dart';
+import 'package:ecd/features/home/controller/drawer/drawer_controller.dart';
 import 'package:ecd/features/home/controller/home_controller.dart';
-import 'package:ecd/features/home/view/drawer.dart';
-import 'package:ecd/features/home/view/slider_card_section.dart';
+import 'package:ecd/features/home/view/drawer/drawer.dart';
+import 'package:ecd/features/home/view/home/slider_card_section.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'menu_controller.dart' as custom_menu;
+import '../../controller/menu_controller.dart' as custom_menu;
 import 'dart:math' as math;
 
 class HomePage extends StatelessWidget {

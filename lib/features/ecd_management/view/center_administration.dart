@@ -1,6 +1,6 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
-import 'package:ecd/features/ecd_management/view/center_detail.dart';
-import 'package:ecd/features/ecd_management/view/create_center.dart';
+import 'package:ecd/features/ecd_management/view/center_detail/center_detail.dart';
+import 'package:ecd/features/ecd_management/view/create_center/create_center.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

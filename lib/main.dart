@@ -1,6 +1,6 @@
-import 'package:ecd/features/auth/controller/controller.dart';
-import 'package:ecd/features/auth/view/login.dart';
-import 'package:ecd/features/home/controller/drawer_controller.dart';
+import 'package:ecd/features/auth/controller/login/controller.dart';
+import 'package:ecd/features/auth/view/login/login.dart';
+import 'package:ecd/features/home/controller/drawer/drawer_controller.dart';
 import 'package:ecd/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

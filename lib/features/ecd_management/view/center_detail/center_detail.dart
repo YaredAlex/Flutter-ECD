@@ -13,6 +13,7 @@ class CenterDetail extends StatelessWidget {
         backgroundColor: CColors.primary100,
         showLeading: true,
         title: "SunShine ECD Center",
+        titleTextStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(),
         height: 30,
       ),
       body: Column(

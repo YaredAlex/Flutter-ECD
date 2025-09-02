@@ -1,5 +1,7 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:get/get.dart';
 
 class Field {
   final String fieldtype;
@@ -11,6 +13,7 @@ class Field {
 
   /// For Select/MultiSelect/Link etc. You can pass "\n" or "," separated items or fetch dynamically.
   final List<String>? options;
+  bool showDivider = true;
 
   Field({
     required this.fieldtype,
@@ -18,6 +21,7 @@ class Field {
     required this.label,
     this.readOnly = false,
     this.reqd = false,
+    this.showDivider = true,
     this.placeholder,
     this.options,
   });
@@ -27,11 +31,12 @@ class Field {
 typedef FieldWidgetBuilder = Widget Function(
   BuildContext context,
   Field field,
-  ValueNotifier<dynamic> value,
+  Rxn<dynamic> value,
 );
 
 /// Public map: Frappe fieldtype -> Flutter widget builder
 final Map<String, FieldWidgetBuilder> fieldtypeWidgetMap = {
+  'Section Break': _buildSectionBreak,
   'Data': _buildTextField,
   'Text': _buildLongTextField,
   'Small Text': _buildTextField,
@@ -86,13 +91,34 @@ Widget _labelWrap(Field field, Widget child) => Column(
     );
 
 InputDecoration _dec(Field field) => InputDecoration(
-      hintText: field.placeholder,
+      hintText: field.placeholder ?? field.label,
       isDense: true,
       border: const OutlineInputBorder(),
+      fillColor: Colors.white,
+      filled: true,
       // You can style errors globally via Theme
     );
 
-Widget _buildTextField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildSectionBreak(BuildContext ctx, Field f, Rxn<dynamic> v) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (f.showDivider) const Divider(),
+        const SizedBox(
+          height: 8,
+        ),
+        Text(
+          "${f.label}",
+          style: Theme.of(ctx).textTheme.titleLarge,
+        ),
+      ],
+    ),
+  );
+}
+
+Widget _buildTextField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -106,8 +132,7 @@ Widget _buildTextField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildLongTextField(
-    BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildLongTextField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -123,7 +148,7 @@ Widget _buildLongTextField(
   );
 }
 
-Widget _buildCodeField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildCodeField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -136,7 +161,7 @@ Widget _buildCodeField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildIntField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildIntField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -152,7 +177,7 @@ Widget _buildIntField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildFloatField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildFloatField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -169,7 +194,7 @@ Widget _buildFloatField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildCurrencyField(BuildContext c, Field f, ValueNotifier<dynamic> v) {
+Widget _buildCurrencyField(BuildContext c, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -184,7 +209,7 @@ Widget _buildCurrencyField(BuildContext c, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildPercentField(BuildContext c, Field f, ValueNotifier<dynamic> v) {
+Widget _buildPercentField(BuildContext c, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -198,7 +223,7 @@ Widget _buildPercentField(BuildContext c, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildCheckbox(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildCheckbox(BuildContext ctx, Field f, Rxn<dynamic> v) {
   v.value ??= false;
   return CheckboxListTile(
     title: Text(f.label),
@@ -208,15 +233,16 @@ Widget _buildCheckbox(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildSelectField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildSelectField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   final opts =
       (f.options ?? const []).where((o) => o.trim().isNotEmpty).toList();
   return _labelWrap(
     f,
-    DropdownButtonFormField<String>(
+    DropdownButtonFormField2<String>(
       value: (v.value is String && opts.contains(v.value))
           ? v.value as String
           : null,
+      isExpanded: true,
       items:
           opts.map((o) => DropdownMenuItem(value: o, child: Text(o))).toList(),
       onChanged: f.readOnly ? null : (val) => v.value = val,
@@ -227,8 +253,7 @@ Widget _buildSelectField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildMultiSelectChips(
-    BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildMultiSelectChips(BuildContext ctx, Field f, Rxn<dynamic> v) {
   final opts =
       (f.options ?? const []).where((o) => o.trim().isNotEmpty).toList();
   v.value ??= <String>[];
@@ -259,7 +284,7 @@ Widget _buildMultiSelectChips(
   );
 }
 
-Widget _buildDateField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildDateField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   DateTime? current = _parseDate(v.value);
   final controller =
       TextEditingController(text: current == null ? '' : _fmtDate(current));
@@ -290,7 +315,7 @@ Widget _buildDateField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildTimeField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildTimeField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   TimeOfDay? current = _parseTime(v.value);
   final controller =
       TextEditingController(text: current == null ? '' : current.format(ctx));
@@ -317,8 +342,7 @@ Widget _buildTimeField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildDateTimeField(
-    BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildDateTimeField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   // Simple: pick date then time
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -330,8 +354,7 @@ Widget _buildDateTimeField(
   );
 }
 
-Widget _buildReadOnlyField(
-    BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildReadOnlyField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -342,7 +365,7 @@ Widget _buildReadOnlyField(
   );
 }
 
-Widget _buildLinkField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildLinkField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   // Basic text; replace with Autocomplete/search against your backend
   return _labelWrap(
     f,
@@ -357,7 +380,7 @@ Widget _buildLinkField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildAttachField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildAttachField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     Row(
@@ -387,8 +410,7 @@ Widget _buildAttachField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildAttachImageField(
-    BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildAttachImageField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   final hasImg = v.value is String && (v.value as String).isNotEmpty;
   return _labelWrap(
     f,
@@ -435,7 +457,7 @@ Widget _buildAttachImageField(
   );
 }
 
-Widget _buildColorField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildColorField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   final controller =
       TextEditingController(text: (v.value ?? '#FFFFFF').toString());
   return _labelWrap(
@@ -452,7 +474,7 @@ Widget _buildColorField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildRatingField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildRatingField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   v.value ??= 0;
   int rating = (v.value as num).toInt().clamp(0, 5);
   return _labelWrap(
@@ -476,7 +498,7 @@ Widget _buildRatingField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildPhoneField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildPhoneField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -492,7 +514,7 @@ Widget _buildPhoneField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildEmailField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildEmailField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -512,7 +534,7 @@ Widget _buildEmailField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildUrlField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildUrlField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     TextFormField(
@@ -525,7 +547,7 @@ Widget _buildUrlField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildButtonField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildButtonField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return Align(
     alignment: Alignment.centerLeft,
     child: ElevatedButton(
@@ -539,8 +561,7 @@ Widget _buildButtonField(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
   );
 }
 
-Widget _buildSignatureStub(
-    BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildSignatureStub(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     Container(
@@ -555,8 +576,7 @@ Widget _buildSignatureStub(
   );
 }
 
-Widget _buildHtmlViewerStub(
-    BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildHtmlViewerStub(BuildContext ctx, Field f, Rxn<dynamic> v) {
   return _labelWrap(
     f,
     Container(
@@ -572,7 +592,7 @@ Widget _buildHtmlViewerStub(
   );
 }
 
-Widget _buildTableStub(BuildContext ctx, Field f, ValueNotifier<dynamic> v) {
+Widget _buildTableStub(BuildContext ctx, Field f, Rxn<dynamic> v) {
   // v.value could be List<Map<String, dynamic>>
   return _labelWrap(
     f,

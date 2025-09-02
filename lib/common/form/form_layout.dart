@@ -1,6 +1,7 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
+import 'package:ecd/common/form/controller/any_form_controller.dart';
 import 'package:ecd/common/form/dynamic_form.dart';
-import 'package:ecd/common/form/form_layout_controller.dart';
+import 'package:ecd/common/form/controller/form_layout_controller.dart';
 import 'package:ecd/common/form/form_step_tracker.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
@@ -34,7 +35,7 @@ class FormLayout extends StatelessWidget {
         title: formTitle,
         titleTextStyle: Theme.of(context)
             .textTheme
-            .titleMedium
+            .headlineSmall
             ?.copyWith(color: Colors.white),
         actions: [
           IconButton(
@@ -45,7 +46,7 @@ class FormLayout extends StatelessWidget {
               size: 24,
             ),
             onPressed: () {
-              debugPrint("Opened");
+              debugPrint("Form layout");
             },
           )
         ],
@@ -66,15 +67,6 @@ class FormLayout extends StatelessWidget {
             }),
           ),
 
-          Obx(() {
-            final cur = ctrl.current.value;
-            return Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                  'Step ${cur + 1} of ${ctrl.stepTitles.length}: ${ctrl.stepTitles[cur]}'),
-            );
-          }),
-
           // PageView with controller
           Expanded(
             child: PageView.builder(
@@ -86,6 +78,7 @@ class FormLayout extends StatelessWidget {
                 return SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: DynamicForm(
+                      formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
                       controller: ctrl,
                       fields: formContentController.getField(index),
                       onSubmit: (data) {},
@@ -93,8 +86,108 @@ class FormLayout extends StatelessWidget {
               },
             ),
           ),
+          //Bottom Action
+
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+            decoration: const BoxDecoration(color: Colors.white),
+            child: SizedBox(
+              width: double.infinity,
+              child: Obx(() => Actions(
+                    ctrl: ctrl,
+                    index: ctrl.current.value,
+                  )),
+            ),
+          )
         ],
       ),
+    );
+  }
+}
+
+class Actions extends StatelessWidget {
+  final int index;
+  final FormLayoutController ctrl;
+  const Actions({super.key, required this.index, required this.ctrl});
+  @override
+  Widget build(BuildContext context) {
+    if (index > 0) {
+      return Row(
+        children: [
+          Expanded(
+            child: Row(
+              children: [
+                const SizedBox(width: 16),
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => ctrl.movePrev(),
+                    style: ElevatedButton.styleFrom(
+                        side: const BorderSide(color: CColors.primary)),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          "Prev",
+                          style: TextStyle(color: CColors.primary),
+                        ),
+                        SizedBox(
+                          width: 8,
+                        ),
+                        Icon(
+                          Iconsax.arrow_left,
+                          color: CColors.primary,
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(
+            width: 16,
+          ),
+          Expanded(
+            child: ElevatedButton(
+              onPressed: () {
+                ctrl.moveNext();
+              },
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                      "${index == ctrl.stepTitles.length - 1 ? "Submit" : "Next"}"),
+                  const SizedBox(
+                    width: 8,
+                  ),
+                  Icon(Iconsax.arrow_right_1)
+                ],
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(
+          child: ElevatedButton(
+            onPressed: () {
+              ctrl.moveNext();
+            },
+            child: const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text("Next"),
+                SizedBox(
+                  width: 8,
+                ),
+                Icon(Iconsax.arrow_right_1)
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

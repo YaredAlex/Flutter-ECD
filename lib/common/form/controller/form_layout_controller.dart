@@ -1,3 +1,4 @@
+import 'package:ecd/common/form/controller/any_form_controller.dart';
 import 'package:ecd/common/form/field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -5,10 +6,16 @@ import 'package:get/get.dart';
 class FormLayoutController extends GetxController {
   late final int totalSteps;
   late final List<String> stepTitles;
+  GlobalKey<FormState>? currentFormKey;
+  Map<String, GlobalKey<FormState>> formKeys = {};
   final AnyFormController formContentController;
+  //Form input values
+  final values = <String, dynamic>{}.obs;
+
   FormLayoutController({
     required this.formContentController,
   }) {
+    //Get stepTitles from fromController
     stepTitles = formContentController.getStepTitles();
     totalSteps = stepTitles.length;
     valid.assignAll(List<bool>.filled(totalSteps, false));
@@ -23,13 +30,51 @@ class FormLayoutController extends GetxController {
 
   bool get isLast => current.value == totalSteps - 1;
 
+  GlobalKey<FormState> getFormKey(String step) {
+    if (formKeys.containsKey(step)) {
+      currentFormKey = formKeys[step];
+      return formKeys[step]!;
+    }
+    formKeys[step] = GlobalKey<FormState>();
+    currentFormKey = formKeys[step];
+    return formKeys[step]!;
+  }
+
+  void setFormKey(GlobalKey<FormState> key) {
+    String step = stepTitles[current.value];
+    if (formKeys.containsKey(step)) {
+      currentFormKey = formKeys[step];
+      key = formKeys[step]!;
+    } else {
+      key = formKeys[step] = key;
+      currentFormKey = key;
+    }
+  }
+
+  /// This initialization happens when DynamicForm is created!
+  void initFields(List<Field> fields) {
+    for (final f in fields) {
+      values[f.fieldname] = Rxn<dynamic>();
+    }
+  }
+
   void goTo(int index) {
+    if (!(currentFormKey!.currentState?.validate() ?? false)) return;
+
+    if (currentFormKey!.currentState?.validate() ?? false) return;
     if (index < 0 || index >= totalSteps) return;
     current.value = index;
     pageController.jumpToPage(index);
   }
 
   void moveNext() {
+    if (!(currentFormKey!.currentState?.validate() ?? false)) {
+      debugPrint("Not validated ");
+      debugPrint("values ${values}");
+      return;
+    }
+
+    if (current.value == totalSteps) formContentController.onSubmit();
     if (current.value < totalSteps - 1) {
       current.value++;
       pageController.animateToPage(
@@ -38,6 +83,7 @@ class FormLayoutController extends GetxController {
         curve: Curves.easeInOut,
       );
     }
+    debugPrint("form layout controller Values collected are ${values}");
   }
 
   void movePrev() {
@@ -49,6 +95,9 @@ class FormLayoutController extends GetxController {
         curve: Curves.easeInOut,
       );
     }
+    //changecurrent formkey
+    String step = stepTitles[current.value];
+    currentFormKey = formKeys[step];
   }
 
   void setValid(int index, bool value) {
@@ -69,17 +118,6 @@ class FormLayoutController extends GetxController {
     if (!isLast) moveNext();
   }
 
-  //Daynamic Form Field
-
-  final values = <String, dynamic>{}.obs;
-
-  /// initialize with empty/null values
-  void initFields(List<Field> fields) {
-    for (final f in fields) {
-      values[f.fieldname] = null;
-    }
-  }
-
   /// update field value
   void updateValue(String fieldname, dynamic val) {
     values[fieldname] = val;
@@ -93,16 +131,4 @@ class FormLayoutController extends GetxController {
     pageController.dispose();
     super.onClose();
   }
-}
-
-abstract class AnyFormController extends GetxController {
-  Map<String, Widget> fieldtypeWidgetMap = {};
-
-  String onSubmit();
-
-  List<String> getStepTitles();
-
-  List<List<Map<String, dynamic>>> extractAllFields();
-  List<Field> getField(int index);
-  //extract fields from frappeMetadata
 }

@@ -1,4 +1,4 @@
-import 'package:ecd/features/home/view/home.dart';
+import 'package:ecd/features/home/view/home/home.dart';
 import 'package:ecd/features/navigation/controller/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
