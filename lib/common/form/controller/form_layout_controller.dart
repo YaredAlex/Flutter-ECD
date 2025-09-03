@@ -1,11 +1,12 @@
 import 'package:ecd/common/form/controller/any_form_controller.dart';
-import 'package:ecd/common/form/field.dart';
+import 'package:ecd/common/popups/popup_service.dart';
+import 'package:ecd/utils/parser/field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class FormLayoutController extends GetxController {
-  late final int totalSteps;
-  late final List<String> stepTitles;
+  late int totalSteps;
+  late List<String> stepTitles;
   GlobalKey<FormState>? currentFormKey;
   Map<String, GlobalKey<FormState>> formKeys = {};
   final AnyFormController formContentController;
@@ -14,11 +15,13 @@ class FormLayoutController extends GetxController {
 
   FormLayoutController({
     required this.formContentController,
-  }) {
-    //Get stepTitles from fromController
+  });
+
+  void initForm() {
     stepTitles = formContentController.getStepTitles();
     totalSteps = stepTitles.length;
     valid.assignAll(List<bool>.filled(totalSteps, false));
+    //track completed form
     completed.assignAll(List<bool>.filled(totalSteps, false));
   }
 
@@ -52,7 +55,7 @@ class FormLayoutController extends GetxController {
   }
 
   /// This initialization happens when DynamicForm is created!
-  void initFields(List<Field> fields) {
+  void initFieldsValue(List<Field> fields) {
     for (final f in fields) {
       values[f.fieldname] = Rxn<dynamic>();
     }
@@ -68,11 +71,7 @@ class FormLayoutController extends GetxController {
   }
 
   void moveNext() {
-    if (!(currentFormKey!.currentState?.validate() ?? false)) {
-      debugPrint("Not validated ");
-      debugPrint("values ${values}");
-      return;
-    }
+    if (!(currentFormKey!.currentState?.validate() ?? false)) return;
 
     if (current.value == totalSteps) formContentController.onSubmit();
     if (current.value < totalSteps - 1) {
@@ -83,7 +82,6 @@ class FormLayoutController extends GetxController {
         curve: Curves.easeInOut,
       );
     }
-    debugPrint("form layout controller Values collected are ${values}");
   }
 
   void movePrev() {
@@ -123,8 +121,24 @@ class FormLayoutController extends GetxController {
     values[fieldname] = val;
   }
 
-  /// get current form data as plain map
-  Map<String, dynamic> get data => values;
+  void onSubmit() async {
+    String res = formContentController.onSubmit();
+    if (res == "success") {
+      // show success
+      await PopupService.showSuccess(
+        title: "Saved",
+        message: "Your center has been created.",
+        duration: Duration(seconds: 2),
+      );
+    } else {
+      // show error
+      PopupService.showError(
+        title: "Failed",
+        message: "Unable to save. Check your network.",
+        duration: Duration(seconds: 3),
+      );
+    }
+  }
 
   @override
   void onClose() {

@@ -51,56 +51,63 @@ class FormLayout extends StatelessWidget {
           )
         ],
       ),
-      body: Column(
-        children: [
-          // Tracker
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            decoration: const BoxDecoration(color: Colors.white),
-            child: Obx(() {
-              return StepTracker(
-                titles: ctrl.stepTitles,
-                currentIndex: ctrl.current.value,
-                completed: ctrl.completed,
-                onTap: (i) => ctrl.goTo(i),
-              );
-            }),
-          ),
+      body: Obx(() {
+        if (formContentController.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-          // PageView with controller
-          Expanded(
-            child: PageView.builder(
-              controller: ctrl.pageController,
-              // physics:const NeverScrollableScrollPhysics(),
-              itemCount: ctrl.stepTitles.length,
-              onPageChanged: (i) => ctrl.current.value = i,
-              itemBuilder: (context, index) {
-                return SingleChildScrollView(
+        ctrl.initForm();
+        return Column(
+          children: [
+            // Tracker
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: const BoxDecoration(color: Colors.white),
+              child: Obx(() {
+                return StepTracker(
+                  titles: ctrl.stepTitles,
+                  currentIndex: ctrl.current.value,
+                  completed: ctrl.completed,
+                  onTap: (i) => ctrl.goTo(i),
+                );
+              }),
+            ),
+
+            // PageView with controller
+            Expanded(
+              child: PageView.builder(
+                controller: ctrl.pageController,
+                itemCount: ctrl.stepTitles.length,
+                onPageChanged: (i) => ctrl.current.value = i,
+                itemBuilder: (context, index) {
+                  return SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: DynamicForm(
                       formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
                       controller: ctrl,
                       fields: formContentController.getField(index),
                       onSubmit: (data) {},
-                    ));
-              },
+                    ),
+                  );
+                },
+              ),
             ),
-          ),
-          //Bottom Action
 
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            decoration: const BoxDecoration(color: Colors.white),
-            child: SizedBox(
-              width: double.infinity,
-              child: Obx(() => Actions(
-                    ctrl: ctrl,
-                    index: ctrl.current.value,
-                  )),
-            ),
-          )
-        ],
-      ),
+            // Bottom Action
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+              decoration: const BoxDecoration(color: Colors.white),
+              child: SizedBox(
+                width: double.infinity,
+                child: Obx(() => Actions(
+                      ctrl: ctrl,
+                      index: ctrl.current.value,
+                    )),
+              ),
+            )
+          ],
+        );
+      }),
     );
   }
 }
@@ -150,17 +157,18 @@ class Actions extends StatelessWidget {
           Expanded(
             child: ElevatedButton(
               onPressed: () {
-                ctrl.moveNext();
+                index == ctrl.stepTitles.length - 1
+                    ? ctrl.onSubmit()
+                    : ctrl.moveNext();
               },
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                      "${index == ctrl.stepTitles.length - 1 ? "Submit" : "Next"}"),
+                  Text(index == ctrl.stepTitles.length - 1 ? "Submit" : "Next"),
                   const SizedBox(
                     width: 8,
                   ),
-                  Icon(Iconsax.arrow_right_1)
+                  const Icon(Iconsax.arrow_right_1)
                 ],
               ),
             ),

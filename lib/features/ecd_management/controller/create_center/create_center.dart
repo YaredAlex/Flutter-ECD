@@ -1,59 +1,59 @@
 import 'dart:convert';
 import 'package:ecd/common/form/controller/any_form_controller.dart';
-import 'package:ecd/common/form/field.dart';
+import 'package:ecd/utils/mixins/field_storage_mixin.dart';
+import 'package:ecd/utils/mixins/serializer/field_serializer_mixin.dart';
+import 'package:ecd/utils/mixins/tab_creation_mixin.dart';
+import 'package:ecd/utils/parser/field.dart';
 import 'package:ecd/common/form/sample_data/data.dart';
 import 'package:flutter/material.dart';
 
-class CreateCenterController extends AnyFormController {
+class CreateCenterController extends AnyFormController
+    with FieldStorageMixin, TabCreationMixin, FieldSerializerMixin {
   List<List<Field>> tabs = [];
   List<String> stepTitles = [];
 
   CreateCenterController() {
-    List<int> bytes = base64.decode(base64Str);
-    // Convert bytes to string for sample data
-    String normalStr = utf8.decode(bytes);
-    Map<String, dynamic> jsonData = jsonDecode(normalStr);
-    debugPrint("Fields => ${jsonData['message']['fields'].length}");
-    List<Field> fields = (jsonData['message']['fields'] as List)
-        .map((f) => Field(
-            fieldtype: f['fieldtype'],
-            fieldname: f['fieldname'],
-            label: f['label'] ?? "",
-            reqd: f['reqd'] == 1 ? true : false,
-            options: f['options'] != null ? f['options'].split("\n") : [""]))
-        .toList();
-    //creating tabs
-    List<Field> tabSection = [];
-    for (int i = 0; i < fields.length + 1; i++) {
-      if (i == fields.length) {
-        tabs.add(tabSection);
-      } else if (fields[i].fieldtype == 'Tab Break') {
-        tabs.add([...tabSection]);
-        tabSection = [];
-        stepTitles.add(fields[i].label);
+    docType = "ECD Center";
+    isLoading.value = true;
+    hasForm(docType).then((value) async {
+      if (value) {
+        await initializeForm(docType);
       } else {
-        if (tabSection.isEmpty && fields[i].fieldtype == "Section Break") {
-          fields[i].showDivider = false;
-        }
-        tabSection.add(fields[i]);
+        await fetchForm(docType);
+        await initializeForm(docType);
       }
-    }
-
-    //Check if stepTitle and tabs have same length
-    if (tabs.length != stepTitles.length) {
-      stepTitles.insert(0, "Detail");
-    }
+      // done loading
+      isLoading.value = false;
+      isReady.value = true;
+    });
   }
+  Future<void> fetchForm(String docType) async {
+    //getform from server
+    List<int> bytes = base64.decode(base64Str);
+    String jsonStr = utf8.decode(bytes);
+    Map<String, dynamic> jsonData = jsonDecode(jsonStr);
+    debugPrint("Fields => saving form ${jsonData['message']['fields'].length}");
+    List<dynamic> rawFields = jsonData['message']['fields'];
+    List<Map<String, dynamic>> fields =
+        rawFields.map((e) => Map<String, dynamic>.from(e)).toList();
+    saveForm(fields, docType);
+  }
+
+  Future<void> initializeForm(docType) async {
+    List<Map<String, dynamic>> jsonData = await loadFormStorage(docType);
+    debugPrint("Fields => ${jsonData.length}");
+    //mixin
+    //Directly passing List of fields as json
+    List<Field> fields = fromJsonToList(jsonData);
+    TabsWithStepTitle tabsWithStepTitle = getTabsWithStepTitle(fields);
+    tabs = tabsWithStepTitle.tabs;
+    stepTitles = tabsWithStepTitle.stepTitles;
+  }
+
   @override
   String onSubmit() {
-    // TODO: implement onSubmit
-    throw UnimplementedError();
-  }
-
-  @override
-  List<List<Map<String, dynamic>>> extractAllFields() {
-    // TODO: implement extractAllFields
-    throw UnimplementedError();
+    isSubmitting.value = true;
+    return "faild";
   }
 
   @override

@@ -25,6 +25,32 @@ class Field {
     this.placeholder,
     this.options,
   });
+  Map<String, dynamic> toJson() => {
+        'fieldtype': fieldtype,
+        'fieldname': fieldname,
+        'label': label,
+        'readOnly': readOnly,
+        'reqd': reqd,
+        'showDivider': showDivider,
+        'placeholder': placeholder,
+        'options': options,
+      };
+
+  factory Field.fromJson(Map<String, dynamic> json) {
+    int readOnly = json['readOnly'] ?? 0;
+    int reqd = json['reqd'] ?? 0;
+    String label = json['label'] ?? "";
+    return Field(
+      fieldtype: json['fieldtype'],
+      fieldname: json['fieldname'],
+      label: label,
+      readOnly: readOnly == 1 ? true : false,
+      reqd: reqd == 1 ? true : false,
+      showDivider: json['showDivider'] ?? true,
+      placeholder: json['placeholder'] ?? label,
+      options: json['options'] != null ? json['options'].split("\n") : [""],
+    );
+  }
 }
 
 /// Builder signature: create a widget for a field and bind it to `value.value`.

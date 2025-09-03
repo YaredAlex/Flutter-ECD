@@ -1,4 +1,4 @@
-import 'package:ecd/common/form/field.dart';
+import 'package:ecd/utils/parser/field.dart';
 import 'package:ecd/common/form/controller/form_layout_controller.dart';
 import 'package:flutter/material.dart';
 
@@ -21,7 +21,7 @@ class DynamicForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     //Initialize FieldsValue
-    controller.initFields(fields);
+    controller.initFieldsValue(fields);
 
     return Form(
       key: formKey,
