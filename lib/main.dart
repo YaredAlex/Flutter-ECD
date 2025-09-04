@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 void main() {
   Get.put(AuthController());
-  Get.put(AsideDrawerController());
+  // Get.put(AsideDrawerController());
   runApp(const APP());
 }
 

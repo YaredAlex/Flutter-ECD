@@ -3,31 +3,33 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 mixin FieldStorageMixin {
-  String _storageKey = "";
+  String get storageKey;
 
-  set docType(String value) {
-    _storageKey = value;
-  }
-
-  String get docType => _storageKey;
-
-  Future<void> saveForm(
-      List<Map<String, dynamic>> fields, String docType) async {
+  Future<void> saveForm(List<Map<String, dynamic>> fields) async {
     final prefs = await SharedPreferences.getInstance();
     final jsonData = jsonEncode(fields);
-    await prefs.setString(docType, jsonData);
+    await prefs.setString(storageKey, jsonData);
   }
 
-  Future<List<Map<String, dynamic>>> loadFormStorage(String docType) async {
+  Future<List<Map<String, dynamic>>> loadFormStorage() async {
     final prefs = await SharedPreferences.getInstance();
-    final jsonString = prefs.getString(docType);
+    final jsonString = prefs.getString(storageKey);
     if (jsonString == null) return [];
-    debugPrint("inside Loadfrom storage");
     final List<dynamic> decoded = jsonDecode(jsonString);
     return decoded.map((e) => Map<String, dynamic>.from(e)).toList();
   }
 
-  Future<bool> hasForm(String storageKey) async {
+  Future<void> removeFormStorage() async {
+    final prefs = await SharedPreferences.getInstance();
+    final removed = await prefs.remove(storageKey);
+    // if (removed) {
+    //   debugPrint("Form storage for $storageKey removed successfully.");
+    // } else {
+    //   debugPrint("No form storage found for $storageKey to remove.");
+    // }
+  }
+
+  Future<bool> hasData() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.containsKey(storageKey);
   }

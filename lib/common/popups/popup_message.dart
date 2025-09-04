@@ -35,8 +35,6 @@ class PopupMessage extends StatelessWidget {
     return PopScope(
       canPop: true,
       onPopInvoked: (didPop) {
-        // invoked when a pop happens (back button / gesture)
-        // allow the pop to continue; call onDismiss if needed.
         if (didPop) onDismiss?.call();
       },
       child: Material(

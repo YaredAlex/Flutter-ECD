@@ -1,5 +1,5 @@
-import 'package:ecd/features/auth/controller/api_service.dart';
 import 'package:ecd/features/home/view/home/home.dart';
+import 'package:ecd/utils/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,24 +11,17 @@ class AuthController extends GetxController {
   var isLoading = false.obs;
   var obscurePassword = true.obs;
 
-  final _api = ApiService();
-
   void toggleRemember() => rememberMe.value = !rememberMe.value;
   void toggleObscure() => obscurePassword.value = !obscurePassword.value;
 
   Future<void> login() async {
-    // if (emailCtrl.text.isEmpty || passwordCtrl.text.isEmpty) {
-    //   Get.snackbar("Error", "Email and password are required",
-    //       snackPosition: SnackPosition.BOTTOM);
-    //   return;
-    // }
-
     isLoading.value = true;
     try {
       final success =
-          await _api.login(emailCtrl.text.trim(), passwordCtrl.text.trim());
-      Get.to(HomePage());
+          await _login(emailCtrl.text.trim(), passwordCtrl.text.trim());
+
       if (success) {
+        Get.to(() => HomePage());
         Get.snackbar("Success", "Logged in successfully!",
             snackPosition: SnackPosition.BOTTOM,
             backgroundColor: Colors.green,
@@ -45,5 +38,15 @@ class AuthController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<bool> _login(String email, String password) async {
+    final res = await ApiService()
+        .post("/method/login", data: {'usr': email, 'pwd': password});
+    print(res);
+    if (res['message'] == "Logged In") {
+      return true;
+    }
+    return false;
   }
 }

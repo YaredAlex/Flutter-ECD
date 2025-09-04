@@ -1,7 +1,7 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
 import 'package:ecd/common/cliper/custom_cliper.dart';
 import 'package:ecd/common/header/header.dart';
-import 'package:ecd/common/icon/icon_wrappe.dart';
+import 'package:ecd/common/icons/logo/icon_wrapper/icon_wrappe.dart';
 import 'package:ecd/common/icons/logo/logo.dart';
 import 'package:ecd/features/home/controller/drawer/drawer_controller.dart';
 import 'package:ecd/features/home/controller/home_controller.dart';
@@ -18,7 +18,7 @@ class HomePage extends StatelessWidget {
   HomePage({Key? key}) : super(key: key);
 
   final homeController = Get.put(HomeController());
-  final drawerController = Get.find<AsideDrawerController>();
+  final drawerController = Get.put(AsideDrawerController());
   //floating action quick access
   final List<FabMenuItem> _menuItems = [
     FabMenuItem(
@@ -34,33 +34,6 @@ class HomePage extends StatelessWidget {
         label: "SHG meeting minutes Record",
         onTap: () => {}),
   ];
-  //Drawer list of action navigation
-  static final List<Map<String, dynamic>> modules = [
-    {
-      'title': 'Home',
-      'icon': Iconsax.home,
-    },
-    {
-      'title': 'ECD Management',
-      'icon': Iconsax.shop,
-      'subs': ['Center Administration', 'Child Profile', 'Monthly Visits'],
-    },
-    {
-      'title': 'Parenting Session',
-      'icon': Iconsax.profile_2user,
-      'subs': [
-        'Facilitators',
-        'Parenting Groups',
-        'Sessions',
-        'Sessions Quality'
-      ],
-    },
-    {
-      'title': 'SHG Management',
-      'icon': Iconsax.people,
-      'subs': ['SHG Administration', '', ''],
-    },
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -72,7 +45,7 @@ class HomePage extends StatelessWidget {
     const double fabSize = 56;
 
     return Scaffold(
-      endDrawer: RightAsideDrawer(modules: modules),
+      endDrawer: const RightAsideDrawer(),
       key: drawerController.scaffoldKey,
       body: Stack(
         children: [

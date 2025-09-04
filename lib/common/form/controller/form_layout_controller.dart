@@ -1,4 +1,4 @@
-import 'package:ecd/common/form/controller/any_form_controller.dart';
+import 'package:ecd/common/form/controller/base_form_controller.dart';
 import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +9,7 @@ class FormLayoutController extends GetxController {
   late List<String> stepTitles;
   GlobalKey<FormState>? currentFormKey;
   Map<String, GlobalKey<FormState>> formKeys = {};
-  final AnyFormController formContentController;
+  final BaseFormController formContentController;
   //Form input values
   final values = <String, dynamic>{}.obs;
 
@@ -128,14 +128,12 @@ class FormLayoutController extends GetxController {
       await PopupService.showSuccess(
         title: "Saved",
         message: "Your center has been created.",
-        duration: Duration(seconds: 2),
       );
     } else {
       // show error
       PopupService.showError(
         title: "Failed",
         message: "Unable to save. Check your network.",
-        duration: Duration(seconds: 3),
       );
     }
   }

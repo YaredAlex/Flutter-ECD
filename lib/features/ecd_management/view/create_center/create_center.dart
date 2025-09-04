@@ -1,4 +1,4 @@
-import 'package:ecd/common/form/form_layout.dart';
+import 'package:ecd/common/form/view/form_layout.dart';
 import 'package:ecd/features/ecd_management/controller/create_center/create_center.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

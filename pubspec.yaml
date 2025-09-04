@@ -19,6 +19,9 @@ dependencies:
   iconsax: ^0.0.8
   dropdown_button2: 2.3.9
   shared_preferences: ^2.2.3
+  dio: ^5.9.0
+  cookie_jar: ^4.0.8
+  dio_cookie_manager: ^3.3.0
 
 dev_dependencies:
   flutter_test:

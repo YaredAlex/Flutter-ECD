@@ -3,11 +3,38 @@ import 'package:ecd/features/home/controller/drawer/drawer_controller.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 
 class RightAsideDrawer extends StatelessWidget {
-  final List<Map<String, dynamic>> modules;
-  const RightAsideDrawer({super.key, required this.modules});
-
+  const RightAsideDrawer({
+    super.key,
+  });
+  static final List<Map<String, dynamic>> modules = [
+    {
+      'title': 'Home',
+      'icon': Iconsax.home,
+    },
+    {
+      'title': 'ECD Management',
+      'icon': Iconsax.shop,
+      'subs': ['Center Administration', 'Child Profile', 'Monthly Visits'],
+    },
+    {
+      'title': 'Parenting Session',
+      'icon': Iconsax.profile_2user,
+      'subs': [
+        'Facilitators',
+        'Parenting Groups',
+        'Sessions',
+        'Sessions Quality'
+      ],
+    },
+    {
+      'title': 'SHG Management',
+      'icon': Iconsax.people,
+      'subs': ['SHG Administration', '', ''],
+    },
+  ];
   @override
   Widget build(BuildContext context) {
     final drawerController = Get.find<AsideDrawerController>();

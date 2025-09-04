@@ -13,7 +13,7 @@ class HomeController extends GetxController {
           "icon": Iconsax.shop,
           "title": "Center Administration",
           "onTap": () {
-            Get.to(CenterAdministration());
+            Get.to(() => CenterAdministration());
           }
         },
         {

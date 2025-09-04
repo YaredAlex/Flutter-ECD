@@ -1,0 +1,35 @@
+import 'package:ecd/utils/services/api_service.dart';
+import 'package:flutter/material.dart';
+
+mixin DocumentLoaderMixin {
+  String get docType;
+  Future<List<Map<String, dynamic>>> fetchDocMetaData() async {
+    var res = await ApiService().get("/method/frappe.desk.form.meta.get_meta",
+        params: {"doctype": docType});
+    // debugPrint("Fields => docMetaData ${res['message']['fields'].length}");
+    List<dynamic> rawFields = res['message']['fields'];
+    List<Map<String, dynamic>> fields =
+        rawFields.map((e) => Map<String, dynamic>.from(e)).toList();
+    return Future.value(fields);
+  }
+
+  Future<List<Map<String, dynamic>>> fetchDocData() async {
+    var res = await ApiService()
+        .get("/resource/$docType", params: {"fields": '["*"]'});
+    // debugPrint("fetch result is $res");
+    // debugPrint("Data => docData ${res['data'].length}");
+    List<dynamic> rawFields = res['data'];
+    List<Map<String, dynamic>> data =
+        rawFields.map((e) => Map<String, dynamic>.from(e)).toList();
+
+    return Future.value(data);
+  }
+
+  Future<dynamic> deleteDocData(String id) async {
+    var res = await ApiService().delete(
+      "/resource/$docType/$id",
+    );
+
+    return Future.value(res);
+  }
+}

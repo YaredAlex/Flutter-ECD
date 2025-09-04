@@ -38,7 +38,7 @@ class DynamicForm extends StatelessWidget {
           }
           if (controller.values[field.fieldname] == null) {
             return Text(
-                "Value Null is not subtype of ValueNotifier ${controller.values[field.fieldname]}");
+                "Value Null is not subtype of Rxn<dynamic> ${controller.values[field.fieldname]}");
           }
 
           return builder(

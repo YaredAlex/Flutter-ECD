@@ -1,8 +1,8 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
-import 'package:ecd/common/form/controller/any_form_controller.dart';
-import 'package:ecd/common/form/dynamic_form.dart';
+import 'package:ecd/common/form/controller/base_form_controller.dart';
 import 'package:ecd/common/form/controller/form_layout_controller.dart';
-import 'package:ecd/common/form/form_step_tracker.dart';
+import 'package:ecd/common/form/view/dynamic_form.dart';
+import 'package:ecd/common/form/view/form_step_tracker.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,7 +15,7 @@ class FormLayout extends StatelessWidget {
       required this.formTitle,
       required this.formContentController});
   final String formTitle;
-  final AnyFormController formContentController;
+  final BaseFormController formContentController;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +78,8 @@ class FormLayout extends StatelessWidget {
               child: PageView.builder(
                 controller: ctrl.pageController,
                 itemCount: ctrl.stepTitles.length,
-                onPageChanged: (i) => ctrl.current.value = i,
+                physics: const NeverScrollableScrollPhysics(),
+                onPageChanged: (i) => ctrl.goTo(i),
                 itemBuilder: (context, index) {
                   return SingleChildScrollView(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -94,17 +95,19 @@ class FormLayout extends StatelessWidget {
             ),
 
             // Bottom Action
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-              decoration: const BoxDecoration(color: Colors.white),
-              child: SizedBox(
-                width: double.infinity,
-                child: Obx(() => Actions(
-                      ctrl: ctrl,
-                      index: ctrl.current.value,
-                    )),
-              ),
-            )
+            if (ctrl.stepTitles.isNotEmpty)
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                decoration: const BoxDecoration(color: Colors.white),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Obx(() => Actions(
+                        ctrl: ctrl,
+                        index: ctrl.current.value,
+                      )),
+                ),
+              )
           ],
         );
       }),
