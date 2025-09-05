@@ -10,7 +10,7 @@ class ContainerWithShadow extends StatelessWidget {
         // margin: const EdgeInsets.fromLTRB(0, 0, 0, 4),
         width: 174,
         decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
+          color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           boxShadow: const [
             BoxShadow(

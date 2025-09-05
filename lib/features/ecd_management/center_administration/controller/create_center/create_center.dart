@@ -17,4 +17,5 @@ class CreateCenterController extends BaseFormController {
 
     return "faild";
   }
+  
 }

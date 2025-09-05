@@ -1,5 +1,5 @@
-import 'package:ecd/features/ecd_management/model/center_detail.dart';
-import 'package:ecd/features/ecd_management/view/center_detail/center_detail.dart';
+import 'package:ecd/features/ecd_management/center_administration/model/center_detail.dart';
+import 'package:ecd/features/ecd_management/center_administration/view/center_detail/center_detail.dart';
 import 'package:ecd/utils/mixin_consumer/base_list_controller.dart';
 import 'package:get/get.dart';
 

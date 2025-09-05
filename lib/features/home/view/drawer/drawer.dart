@@ -157,7 +157,8 @@ class RightAsideDrawer extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   module['title'] as String,
-                                  style: Theme.of(context).textTheme.titleLarge,
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium,
                                 ),
                               ),
                               AnimatedRotation(
@@ -225,7 +226,7 @@ class RightAsideDrawer extends StatelessWidget {
                     child: Text('Logout',
                         style: Theme.of(context)
                             .textTheme
-                            .titleLarge
+                            .titleMedium
                             ?.copyWith(color: CColors.stateError)),
                   ),
                 ),

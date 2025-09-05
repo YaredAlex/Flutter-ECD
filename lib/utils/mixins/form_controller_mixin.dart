@@ -1,3 +1,4 @@
+import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/common/form/controller/any_form_controller.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';
@@ -52,4 +53,20 @@ mixin FormControllerMixin
 
   @override
   List<String> getStepTitles() => stepTitles;
+  @override
+  Future<void> formRefresh()async{
+   final res = await showConfirmationDialog();
+   if(!res) return;
+   isLoading.value = true;
+   try{
+    //fetchForm also saves form
+    await fetchForm();
+    initializeForm(docType);
+   }catch(e){
+    isLoading.value = false;
+    showApiError(e);
+   }finally{
+    isLoading.value = false;
+   }
+  }
 }

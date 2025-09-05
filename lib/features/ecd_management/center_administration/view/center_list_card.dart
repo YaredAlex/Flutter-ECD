@@ -1,5 +1,5 @@
 import 'package:ecd/common/dialog/delete_dialog.dart';
-import 'package:ecd/features/ecd_management/model/center_detail.dart';
+import 'package:ecd/features/ecd_management/center_administration/model/center_detail.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';

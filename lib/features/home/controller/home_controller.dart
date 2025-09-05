@@ -1,4 +1,4 @@
-import 'package:ecd/features/ecd_management/view/center_administration.dart';
+import 'package:ecd/features/ecd_management/center_administration/view/center_administration.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -16,11 +16,7 @@ class HomeController extends GetxController {
             Get.to(() => CenterAdministration());
           }
         },
-        {
-          "icon": Iconsax.happyemoji,
-          "title": "Center Administration",
-          "onTap": () {}
-        },
+        {"icon": Iconsax.happyemoji, "title": "Child Profile", "onTap": () {}},
         {
           "icon": Iconsax.task_square,
           "title": "Attendance Tracking",

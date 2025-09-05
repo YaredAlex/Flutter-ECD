@@ -11,4 +11,5 @@ abstract class AnyFormController extends GetxController {
 
   List<String> getStepTitles();
   List<Field> getField(int index);
+  Future<void> formRefresh();
 }

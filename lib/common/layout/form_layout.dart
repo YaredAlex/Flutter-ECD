@@ -81,13 +81,17 @@ class FormLayout extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 onPageChanged: (i) => ctrl.goTo(i),
                 itemBuilder: (context, index) {
-                  return SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    child: DynamicForm(
-                      formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
-                      controller: ctrl,
-                      fields: formContentController.getField(index),
-                      onSubmit: (data) {},
+                  return RefreshIndicator(
+                    onRefresh: formContentController.formRefresh,
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: DynamicForm(
+                        formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
+                        controller: ctrl,
+                        fields: formContentController.getField(index),
+                        onSubmit: (data) {},
+                      ),
                     ),
                   );
                 },

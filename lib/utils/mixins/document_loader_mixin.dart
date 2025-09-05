@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 mixin DocumentLoaderMixin {
   String get docType;
   Future<List<Map<String, dynamic>>> fetchDocMetaData() async {
-    var res = await ApiService().get("/method/frappe.desk.form.meta.get_meta",
+    // final encodedDoctype = Uri.encodeQueryComponent(docType);
+    var res = await ApiService().get("/method/frappe.desk.form.load.getdoctype",
         params: {"doctype": docType});
-    // debugPrint("Fields => docMetaData ${res['message']['fields'].length}");
-    List<dynamic> rawFields = res['message']['fields'];
+    List<dynamic> rawFields = res['docs'][0]['fields'];
+    // debugPrint("Fields => docMetaData $rawFields");
+    
     List<Map<String, dynamic>> fields =
         rawFields.map((e) => Map<String, dynamic>.from(e)).toList();
     return Future.value(fields);
