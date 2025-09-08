@@ -10,8 +10,8 @@ class Field {
   final bool readOnly;
   final bool reqd;
   final String? placeholder;
+  final List<String>? optionsData;
 
-  /// For Select/MultiSelect/Link etc. You can pass "\n" or "," separated items or fetch dynamically.
   final List<String>? options;
   bool showDivider = true;
 
@@ -24,22 +24,35 @@ class Field {
     this.showDivider = true,
     this.placeholder,
     this.options,
+    this.optionsData,
   });
-  Map<String, dynamic> toJson() => {
-        'fieldtype': fieldtype,
-        'fieldname': fieldname,
-        'label': label,
-        'readOnly': readOnly,
-        'reqd': reqd,
-        'showDivider': showDivider,
-        'placeholder': placeholder,
-        'options': options,
-      };
+  Map<String, dynamic> toJson() {
+    int readOnly = this.readOnly ? 1 : 0;
+    int reqd = this.reqd ? 1 : 0;
+    String options = this.options?.join("\n") ?? "";
+    return {
+      'fieldtype': fieldtype,
+      'fieldname': fieldname,
+      'label': label,
+      'readOnly': readOnly,
+      'reqd': reqd,
+      'showDivider': showDivider,
+      'placeholder': placeholder,
+      'options': options,
+      'optionsData': optionsData,
+    };
+  }
 
   factory Field.fromJson(Map<String, dynamic> json) {
     int readOnly = json['readOnly'] ?? 0;
     int reqd = json['reqd'] ?? 0;
     String label = json['label'] ?? "";
+    List<String>? optionsData;
+    if (json['optionsData'] != null) {
+      optionsData = (json['optionsData'] as List<dynamic>?)
+          ?.map((e) => e.toString())
+          .toList();
+    }
     return Field(
       fieldtype: json['fieldtype'],
       fieldname: json['fieldname'],
@@ -49,6 +62,7 @@ class Field {
       showDivider: json['showDivider'] ?? true,
       placeholder: json['placeholder'] ?? label,
       options: json['options'] != null ? json['options'].split("\n") : [""],
+      optionsData: optionsData,
     );
   }
 }
@@ -393,16 +407,30 @@ Widget _buildReadOnlyField(BuildContext ctx, Field f, Rxn<dynamic> v) {
 
 Widget _buildLinkField(BuildContext ctx, Field f, Rxn<dynamic> v) {
   // Basic text; replace with Autocomplete/search against your backend
+  final opts =
+      (f.optionsData ?? const []).where((o) => o.trim().isNotEmpty).toList();
   return _labelWrap(
     f,
-    TextFormField(
-      enabled: !f.readOnly,
-      initialValue: (v.value ?? '').toString(),
-      decoration: _dec(f).copyWith(suffixIcon: const Icon(Icons.search)),
-      onChanged: (s) => v.value = s,
+    DropdownButtonFormField2<String>(
+      value: (v.value is String && opts.contains(v.value))
+          ? v.value as String
+          : null,
+      isExpanded: true,
+      items:
+          opts.map((o) => DropdownMenuItem(value: o, child: Text(o))).toList(),
+      onChanged: f.readOnly ? null : (val) => v.value = val,
+      decoration: _dec(f),
       validator:
           f.reqd ? (s) => (s == null || s.isEmpty) ? 'Required' : null : null,
     ),
+    // TextFormField(
+    //   enabled: !f.readOnly,
+    //   initialValue: (v.value ?? '').toString(),
+    //   decoration: _dec(f).copyWith(suffixIcon: const Icon(Icons.search)),
+    //   onChanged: (s) => v.value = s,
+    //   validator:
+    //       f.reqd ? (s) => (s == null || s.isEmpty) ? 'Required' : null : null,
+    // ),
   );
 }
 

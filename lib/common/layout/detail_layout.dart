@@ -1,5 +1,6 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
 import 'package:ecd/utils/device/colors.dart';
+import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -66,7 +67,13 @@ class DetailViewLayout extends StatelessWidget {
                         size: 16,
                         color: CColors.primary200,
                       ),
-                      Text(address)
+                      SizedBox(
+                        width: DeviceUtils.getWidth(context) * 0.6,
+                        child: Text(
+                          address,
+                          softWrap: true,
+                        ),
+                      )
                     ]),
                   ],
                 ),

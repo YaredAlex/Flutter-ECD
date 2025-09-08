@@ -9,15 +9,15 @@ mixin DocumentLoaderMixin {
         params: {"doctype": docType});
     List<dynamic> rawFields = res['docs'][0]['fields'];
     // debugPrint("Fields => docMetaData $rawFields");
-    
+
     List<Map<String, dynamic>> fields =
         rawFields.map((e) => Map<String, dynamic>.from(e)).toList();
     return Future.value(fields);
   }
 
-  Future<List<Map<String, dynamic>>> fetchDocData() async {
+  Future<List<Map<String, dynamic>>> fetchDocData({String? doc}) async {
     var res = await ApiService()
-        .get("/resource/$docType", params: {"fields": '["*"]'});
+        .get("/resource/${doc ?? docType}", params: {"fields": '["*"]'});
     // debugPrint("fetch result is $res");
     // debugPrint("Data => docData ${res['data'].length}");
     List<dynamic> rawFields = res['data'];

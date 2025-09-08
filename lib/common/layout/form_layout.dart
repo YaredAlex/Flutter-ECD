@@ -82,7 +82,8 @@ class FormLayout extends StatelessWidget {
                 onPageChanged: (i) => ctrl.goTo(i),
                 itemBuilder: (context, index) {
                   return RefreshIndicator(
-                    onRefresh: formContentController.formRefresh,
+                    onRefresh: () =>
+                        formContentController.formRefresh(ctrl.current),
                     child: SingleChildScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -107,6 +108,7 @@ class FormLayout extends StatelessWidget {
                 child: SizedBox(
                   width: double.infinity,
                   child: Obx(() => Actions(
+                        isSubmitting: ctrl.isSubmitting.value,
                         ctrl: ctrl,
                         index: ctrl.current.value,
                       )),
@@ -122,7 +124,12 @@ class FormLayout extends StatelessWidget {
 class Actions extends StatelessWidget {
   final int index;
   final FormLayoutController ctrl;
-  const Actions({super.key, required this.index, required this.ctrl});
+  final bool isSubmitting;
+  const Actions(
+      {super.key,
+      required this.index,
+      required this.ctrl,
+      required this.isSubmitting});
   @override
   Widget build(BuildContext context) {
     if (index > 0) {
@@ -134,7 +141,7 @@ class Actions extends StatelessWidget {
                 const SizedBox(width: 16),
                 Expanded(
                   child: OutlinedButton(
-                    onPressed: () => ctrl.movePrev(),
+                    onPressed: isSubmitting ? null : () => ctrl.movePrev(),
                     style: ElevatedButton.styleFrom(
                         side: const BorderSide(color: CColors.primary)),
                     child: const Row(
@@ -163,21 +170,33 @@ class Actions extends StatelessWidget {
           ),
           Expanded(
             child: ElevatedButton(
-              onPressed: () {
-                index == ctrl.stepTitles.length - 1
-                    ? ctrl.onSubmit()
-                    : ctrl.moveNext();
-              },
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(index == ctrl.stepTitles.length - 1 ? "Submit" : "Next"),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  const Icon(Iconsax.arrow_right_1)
-                ],
-              ),
+              onPressed: isSubmitting
+                  ? null
+                  : () {
+                      index == ctrl.stepTitles.length - 1
+                          ? ctrl.onSubmit()
+                          : ctrl.moveNext();
+                    },
+              child: isSubmitting
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation(Colors.white)),
+                    )
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(index == ctrl.stepTitles.length - 1
+                            ? "Submit"
+                            : "Next"),
+                        const SizedBox(
+                          width: 8,
+                        ),
+                        const Icon(Iconsax.arrow_right_1)
+                      ],
+                    ),
             ),
           ),
         ],

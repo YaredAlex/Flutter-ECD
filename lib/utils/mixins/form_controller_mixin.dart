@@ -6,18 +6,21 @@ import 'package:ecd/utils/mixins/serializer/field_serializer_mixin.dart';
 import 'package:ecd/utils/mixins/tab_creation_mixin.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:ecd/utils/snackbar/api_error.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 mixin FormControllerMixin
     on
         AnyFormController,
         FieldStorageMixin,
         TabCreationMixin,
-        FieldSerializerMixin,
-        DocumentLoaderMixin {
+        DocumentLoaderMixin,
+        FieldSerializerMixin {
   List<List<Field>> tabs = [];
   List<String> stepTitles = [];
 
   Future<void> init(String docType) async {
+    // removeFormStorage();
     isLoading.value = true;
     try {
       if (await hasData()) {
@@ -27,6 +30,7 @@ mixin FormControllerMixin
         await initializeForm(docType);
       }
     } catch (e) {
+      debugPrint("$e");
       showApiError(e);
     } finally {
       isLoading.value = false;
@@ -35,14 +39,14 @@ mixin FormControllerMixin
   }
 
   Future<void> fetchForm() async {
-    List<Map<String, dynamic>> fields = await fetchDocMetaData();
+    List<Map<String, dynamic>> jsonData = await fetchDocMetaData();
+    List<Field> fields = await fromJsonToListWithOptionsFetch(jsonData);
     await saveForm(fields);
   }
 
   /// Load a stored form and create tabs + step titles.
   Future<void> initializeForm(String docType) async {
-    List<Map<String, dynamic>> jsonData = await loadFormStorage();
-    List<Field> fields = fromJsonToList(jsonData);
+    List<Field> fields = await loadFormStorage();
     TabsWithStepTitle tabsWithStepTitle = getTabsWithStepTitle(fields);
     tabs = tabsWithStepTitle.tabs;
     stepTitles = tabsWithStepTitle.stepTitles;
@@ -54,19 +58,21 @@ mixin FormControllerMixin
   @override
   List<String> getStepTitles() => stepTitles;
   @override
-  Future<void> formRefresh()async{
-   final res = await showConfirmationDialog();
-   if(!res) return;
-   isLoading.value = true;
-   try{
-    //fetchForm also saves form
-    await fetchForm();
-    initializeForm(docType);
-   }catch(e){
-    isLoading.value = false;
-    showApiError(e);
-   }finally{
-    isLoading.value = false;
-   }
+  Future<void> formRefresh(RxInt current) async {
+    final res = await showConfirmationDialog();
+    if (!res) return;
+    isLoading.value = true;
+    try {
+      //fetchForm also saves form
+      await fetchForm();
+      // debugPrint("form fetched");
+      initializeForm(docType);
+      current.value = 0;
+    } catch (e) {
+      isLoading.value = false;
+      showApiError(e);
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

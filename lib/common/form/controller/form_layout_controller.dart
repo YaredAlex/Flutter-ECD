@@ -11,8 +11,8 @@ class FormLayoutController extends GetxController {
   Map<String, GlobalKey<FormState>> formKeys = {};
   final BaseFormController formContentController;
   //Form input values
-  final values = <String, dynamic>{}.obs;
-
+  final fieldValues = <String, dynamic>{}.obs;
+  final RxBool isSubmitting = false.obs;
   FormLayoutController({
     required this.formContentController,
   });
@@ -57,7 +57,9 @@ class FormLayoutController extends GetxController {
   /// This initialization happens when DynamicForm is created!
   void initFieldsValue(List<Field> fields) {
     for (final f in fields) {
-      values[f.fieldname] = Rxn<dynamic>();
+      if (!fieldValues.containsKey(f.fieldname)) {
+        fieldValues[f.fieldname] = Rxn<dynamic>();
+      }
     }
   }
 
@@ -73,7 +75,7 @@ class FormLayoutController extends GetxController {
   void moveNext() {
     if (!(currentFormKey!.currentState?.validate() ?? false)) return;
 
-    if (current.value == totalSteps) formContentController.onSubmit();
+    if (current.value == totalSteps) return;
     if (current.value < totalSteps - 1) {
       current.value++;
       pageController.animateToPage(
@@ -93,7 +95,7 @@ class FormLayoutController extends GetxController {
         curve: Curves.easeInOut,
       );
     }
-    //changecurrent formkey
+    //
     String step = stepTitles[current.value];
     currentFormKey = formKeys[step];
   }
@@ -118,23 +120,27 @@ class FormLayoutController extends GetxController {
 
   /// update field value
   void updateValue(String fieldname, dynamic val) {
-    values[fieldname] = val;
+    fieldValues[fieldname] = val;
   }
 
   void onSubmit() async {
-    String res = formContentController.onSubmit();
-    if (res == "success") {
-      // show success
+    isSubmitting.value = true;
+    // debugPrint("from form controller $fieldValues");
+    try {
+      String res = await formContentController.onSubmit(fieldValues);
+
       await PopupService.showSuccess(
         title: "Saved",
         message: "Your center has been created.",
       );
-    } else {
-      // show error
+      Get.back();
+    } catch (e) {
       PopupService.showError(
         title: "Failed",
-        message: "Unable to save. Check your network.",
+        message: "$e",
       );
+    } finally {
+      isSubmitting.value = false;
     }
   }
 

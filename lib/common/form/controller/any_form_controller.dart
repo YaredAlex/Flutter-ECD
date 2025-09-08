@@ -7,9 +7,9 @@ abstract class AnyFormController extends GetxController {
   final RxBool isLoading = true.obs;
   final RxBool isSubmitting = false.obs;
   final RxBool isReady = false.obs;
-  String onSubmit();
+  Future<String> onSubmit(RxMap<String, dynamic> fieldValues);
 
   List<String> getStepTitles();
   List<Field> getField(int index);
-  Future<void> formRefresh();
+  Future<void> formRefresh(RxInt current);
 }

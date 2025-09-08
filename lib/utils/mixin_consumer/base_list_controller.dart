@@ -21,7 +21,7 @@ abstract class BaseListController<T> extends GetxController
   List<T> convert(List<Map<String, dynamic>> data);
 
   bool matchesQuery(T item, String query);
-
+  List<FilterField> get getFilterFields;
   void initializeData() async {
     List<Map<String, dynamic>> res = await getData();
     data.value = convert(res);
@@ -34,10 +34,10 @@ abstract class BaseListController<T> extends GetxController
     try {
       bool hasStoredData = await hasData();
       if (hasStoredData) {
-        res = await loadFormStorage();
+        res = await loadDocDataStorage();
       } else {
         res = await fetchDocData();
-        saveForm(res);
+        saveDocData(res);
       }
     } catch (e) {
       showApiError(e);
@@ -60,33 +60,35 @@ abstract class BaseListController<T> extends GetxController
       showLoadingDialog(message: "Deleting...");
       await deleteDocData(id);
       // success
+      hideLoadingDialog();
       Get.snackbar("Success", "Item deleted successfully",
           backgroundColor: Colors.green, colorText: Colors.white);
+      await reload();
     } catch (e) {
       hideLoadingDialog();
       showApiError(e);
-    } finally {
-      hideLoadingDialog();
-      debugPrint("finally is called");
     }
   }
 
-  Future<void> refresh() async {
-    final confirm = await showConfirmationDialog();
-    if (!confirm) return;
-
+  Future<void> reload() async {
     isLoading.value = true;
     try {
       List<Map<String, dynamic>> res = await fetchDocData();
       // debugPrint("childrens are $res");
       data.value = convert(res);
       allData = data.toList();
-      saveForm(res);
+      saveDocData(res);
     } catch (e) {
       showApiError(e);
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<void> refresh() async {
+    final confirm = await showConfirmationDialog();
+    if (!confirm) return;
+    await reload();
   }
 
   void showSort(BuildContext context) async {
@@ -102,17 +104,8 @@ abstract class BaseListController<T> extends GetxController
   }
 
   void showFilter(BuildContext context) async {
-    final result = await showFilterBottomSheet(
-      context,
-      fields: [
-        FilterField(
-            label: "Region", options: ["Region 1", "Region 2", "Region 3"]),
-        FilterField(label: "Wereda", options: ["Wereda A", "Wereda B"]),
-        FilterField(label: "Kebele", options: ["Kebele X", "Kebele Y"]),
-        FilterField(label: "Partner", options: ["Partner 1", "Partner 2"]),
-        FilterField(label: "Status", options: ["Active", "Inactive"]),
-      ],
-    );
+    final result =
+        await showFilterBottomSheet(context, fields: getFilterFields);
 
     if (result != null) {
       for (var f in result) {

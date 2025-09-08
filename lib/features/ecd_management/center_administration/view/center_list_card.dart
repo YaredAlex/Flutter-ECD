@@ -1,7 +1,9 @@
 import 'package:ecd/common/dialog/delete_dialog.dart';
 import 'package:ecd/features/ecd_management/center_administration/model/center_detail.dart';
+import 'package:ecd/features/ecd_management/center_administration/view/center_detail/center_detail.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class CenterListCard extends StatelessWidget {
@@ -34,7 +36,10 @@ class CenterListCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
-          onTap: center.onTap,
+          onTap: () {
+            Get.to(CenterDetail(
+                center: center, onEditCenter: (c) {}, onDeleteCenter: (c) {}));
+          },
           child: Padding(
             padding: const EdgeInsets.all(14.0),
             child: Column(
@@ -124,7 +129,7 @@ class CenterListCard extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        center.location,
+                        center.getAddress(),
                         style: TextStyle(color: Colors.grey.shade700),
                       ),
                     ),

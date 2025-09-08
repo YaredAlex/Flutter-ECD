@@ -9,6 +9,6 @@ abstract class BaseFormController extends AnyFormController
     with
         FieldStorageMixin,
         TabCreationMixin,
-        FieldSerializerMixin,
         DocumentLoaderMixin,
+        FieldSerializerMixin,
         FormControllerMixin {}

@@ -36,15 +36,15 @@ class DynamicForm extends StatelessWidget {
           if (builder == null) {
             return Text("Unsupported fieldtype: ${field.fieldtype}");
           }
-          if (controller.values[field.fieldname] == null) {
+          if (controller.fieldValues[field.fieldname] == null) {
             return Text(
-                "Value Null is not subtype of Rxn<dynamic> ${controller.values[field.fieldname]}");
+                "Value Null is not subtype of Rxn<dynamic> ${controller.fieldValues[field.fieldname]}");
           }
 
           return builder(
             ctx,
             field,
-            controller.values[field.fieldname],
+            controller.fieldValues[field.fieldname],
           );
         },
       ),

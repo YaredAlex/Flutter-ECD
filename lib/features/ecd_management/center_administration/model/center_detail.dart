@@ -3,61 +3,79 @@ import 'package:flutter/material.dart';
 class CenterDetailModel {
   final String name;
   final String centerName;
-  final String location;
-  final String status;
-  final VoidCallback? onTap;
+  final String? status;
+  final String? localPartner;
+
+  final String? region;
+  final String? zone;
+  final String? woreda;
+  final String? kebele;
+  final String? locationDescription;
+
   final String? facilitatorName;
-  final double? numberOfChildren;
-  final DateTime? startData;
+  final DateTime? startDate;
+
   final List<String>? images;
 
   CenterDetailModel({
     required this.name,
     required this.centerName,
-    required this.location,
-    this.status = "Active",
-    this.onTap,
+    this.status,
+    this.localPartner,
+    this.region,
+    this.zone,
+    this.woreda,
+    this.kebele,
+    this.locationDescription,
     this.facilitatorName,
-    this.numberOfChildren,
-    this.startData,
+    this.startDate,
     this.images,
   });
 
   factory CenterDetailModel.fromJson(
-    Map<String, dynamic> json, {
-    VoidCallback? onTap,
-  }) {
+    Map<String, dynamic> json,
+  ) {
     return CenterDetailModel(
       name: json['name'],
-      centerName: json['center_name']?.toString() ?? '',
-      location:
-          "${json['region'] ?? ""} ${json['zone'] ?? ""} ${json['kebele'] ?? ""}",
+      centerName: json['center_name'] ?? '',
       status: json['status'],
-      startData: DateTime.tryParse(json['start_date']),
-      onTap: onTap,
+      localPartner: json['local_partner'],
+      region: json['region'],
+      zone: json['zone'],
+      woreda: json['woreda'],
+      kebele: json['kebele'],
+      locationDescription: json['location_description'],
+      facilitatorName: json['facilitator_name'],
+      startDate: json['start_date'] != null
+          ? DateTime.tryParse(json['start_date'])
+          : null,
+      images: (json['center_photo'] as List?)
+          ?.map((item) => item['photo_url'] as String)
+          .toList(),
     );
   }
 
-  /// Convert to JSON-serializable map (onTap is omitted because it can't be serialized).
   Map<String, dynamic> toJson() => {
-        'title': centerName,
-        'location': location,
-        'Active': status,
+        'name': name,
+        'center_name': centerName,
+        'status': status,
+        'local_partner': localPartner,
+        'region': region,
+        'zone': zone,
+        'woreda': woreda,
+        'kebele': kebele,
+        'location_description': locationDescription,
+        'facilitator_name': facilitatorName,
+        'start_date': startDate?.toIso8601String(),
+        'center_photo': images,
       };
 
-  CenterDetailModel copyWith({
-    String? name,
-    String? centerName,
-    String? location,
-    String? status,
-    VoidCallback? onTap,
-  }) {
-    return CenterDetailModel(
-      name: name ?? this.name,
-      centerName: centerName ?? this.centerName,
-      location: location ?? this.location,
-      status: status ?? this.status,
-      onTap: onTap ?? this.onTap,
-    );
+  String getAddress() {
+    return [
+      region,
+      zone,
+      woreda,
+      kebele,
+    ].where((e) => e != null && e.isNotEmpty).join(", ");
   }
 }
