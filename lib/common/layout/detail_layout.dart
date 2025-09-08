@@ -6,16 +6,20 @@ import 'package:iconsax/iconsax.dart';
 
 class DetailViewLayout extends StatelessWidget {
   final String title;
-  final String address;
+  final String? address;
   final Widget content;
   final IconData titleIcon;
   final String? centerName;
+  final String? calender;
+  final String? submittedBy;
   DetailViewLayout(
       {required this.title,
-      required this.address,
+      this.address,
       required this.content,
       required this.titleIcon,
-      this.centerName});
+      this.centerName,
+      this.calender,
+      this.submittedBy});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -61,20 +65,63 @@ class DetailViewLayout extends StatelessWidget {
                             Text(centerName!)
                           ])
                         : SizedBox(),
-                    Row(children: [
-                      const Icon(
-                        Iconsax.location,
-                        size: 16,
-                        color: CColors.primary200,
-                      ),
-                      SizedBox(
-                        width: DeviceUtils.getWidth(context) * 0.6,
-                        child: Text(
-                          address,
-                          softWrap: true,
-                        ),
-                      )
-                    ]),
+                    address != null
+                        ? Row(children: [
+                            const Icon(
+                              Iconsax.location,
+                              size: 16,
+                              color: CColors.primary200,
+                            ),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            SizedBox(
+                              width: DeviceUtils.getWidth(context) * 0.6,
+                              child: Text(
+                                address!,
+                                softWrap: true,
+                              ),
+                            )
+                          ])
+                        : const SizedBox(),
+                    calender != null
+                        ? Row(children: [
+                            const Icon(
+                              Iconsax.calendar,
+                              size: 16,
+                              color: CColors.primary200,
+                            ),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            SizedBox(
+                              width: DeviceUtils.getWidth(context) * 0.6,
+                              child: Text(
+                                calender!,
+                                softWrap: true,
+                              ),
+                            )
+                          ])
+                        : const SizedBox(),
+                    submittedBy != null
+                        ? Row(children: [
+                            const Icon(
+                              Iconsax.user,
+                              size: 16,
+                              color: CColors.primary200,
+                            ),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            SizedBox(
+                              width: DeviceUtils.getWidth(context) * 0.6,
+                              child: Text(
+                                "Submitted by $submittedBy",
+                                softWrap: true,
+                              ),
+                            )
+                          ])
+                        : const SizedBox(),
                   ],
                 ),
               )),

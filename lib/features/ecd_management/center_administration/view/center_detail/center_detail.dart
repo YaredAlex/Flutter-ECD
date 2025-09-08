@@ -2,6 +2,7 @@ import 'package:ecd/common/container/shadow_container.dart';
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/center_administration/model/center_detail.dart';
 import 'package:ecd/utils/device/colors.dart';
+import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -44,7 +45,9 @@ class CenterDetail extends StatelessWidget {
             CenterDetailCard(
               icon: Iconsax.calendar,
               label: "Start Date",
-              data: center.startDate.toString(),
+              data: center.startDate != null
+                  ? DeviceUtils.dateFormat(center.startDate!)
+                  : "N/A",
             ),
             const SizedBox(
               height: itemGap,

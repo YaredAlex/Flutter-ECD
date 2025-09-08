@@ -22,6 +22,7 @@ abstract class BaseListController<T> extends GetxController
 
   bool matchesQuery(T item, String query);
   List<FilterField> get getFilterFields;
+
   void initializeData() async {
     List<Map<String, dynamic>> res = await getData();
     data.value = convert(res);

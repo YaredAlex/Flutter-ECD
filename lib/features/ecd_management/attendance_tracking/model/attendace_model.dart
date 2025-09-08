@@ -1,0 +1,79 @@
+class AttendanceModel {
+  final String name;
+  final String ecdCenter; // Link
+  final List<ChildAttendanceModel> child; // Table
+  final DateTime date; // Date
+  final String submittedBy; // Link
+  final String? remark; // Small Text
+
+  AttendanceModel({
+    required this.name,
+    required this.ecdCenter,
+    required this.child,
+    required this.date,
+    required this.submittedBy,
+    this.remark,
+  });
+
+  factory AttendanceModel.fromJson(Map<String, dynamic> json) {
+    return AttendanceModel(
+      name: json['name'],
+      ecdCenter: json['ecd_center'] ?? '',
+      child: (json['child'] as List<dynamic>? ?? [])
+          .map((c) => ChildAttendanceModel.fromJson(c))
+          .toList(),
+      date: DateTime.tryParse(json['date'] ?? '') ?? DateTime.now(),
+      submittedBy: json['submitted_by'] ?? '',
+      remark: json['remark'],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'ecd_center': ecdCenter,
+      'child': child.map((c) => c.toJson()).toList(),
+      'date': date.toIso8601String(),
+      'submitted_by': submittedBy,
+      'remark': remark,
+    };
+  }
+}
+
+class ChildAttendanceModel {
+  final String fullName; // Data
+  final String id; // Link
+  final String sex; // Select
+  final int age; // Int
+  final String status; // Select
+
+  ChildAttendanceModel({
+    required this.fullName,
+    required this.id,
+    required this.sex,
+    required this.age,
+    required this.status,
+  });
+
+  factory ChildAttendanceModel.fromJson(Map<String, dynamic> json) {
+    return ChildAttendanceModel(
+      fullName: json['full_name'] ?? '',
+      id: json['id'] ?? '',
+      sex: json['sex'] ?? '',
+      age: (json['age'] is int)
+          ? json['age']
+          : int.tryParse(json['age']?.toString() ?? '0') ?? 0,
+      status: json['status'] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'full_name': fullName,
+      'id': id,
+      'sex': sex,
+      'age': age,
+      'status': status,
+    };
+  }
+}

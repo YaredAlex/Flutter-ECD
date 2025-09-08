@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class DeviceUtils {
   DeviceUtils._();
@@ -16,5 +17,9 @@ class DeviceUtils {
   /// Optional: Get device orientation
   static Orientation getOrientation(BuildContext context) {
     return MediaQuery.of(context).orientation;
+  }
+
+  static String dateFormat(DateTime date) {
+    return DateFormat("MMM d, y").format(date);
   }
 }

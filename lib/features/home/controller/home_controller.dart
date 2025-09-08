@@ -1,3 +1,4 @@
+import 'package:ecd/features/ecd_management/attendance_tracking/view/attendance_list.dart';
 import 'package:ecd/features/ecd_management/center_administration/view/center_administration.dart';
 import 'package:ecd/features/ecd_management/child_profile/view/child_profile_list.dart';
 import 'package:get/get.dart';
@@ -27,7 +28,9 @@ class HomeController extends GetxController {
         {
           "icon": Iconsax.task_square,
           "title": "Attendance Tracking",
-          "onTap": () {}
+          "onTap": () {
+            Get.to(() => AttendancesList());
+          }
         },
         {"icon": Iconsax.calendar_1, "title": "Monthly Visit", "onTap": () {}},
       ]

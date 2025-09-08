@@ -1,5 +1,6 @@
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/child_profile/model/child_profile.dart';
+import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -13,8 +14,12 @@ class ChildProfileDetail extends StatelessWidget {
       {
         "Gender": child.sex,
         "Age": child.age ?? "N/A",
-        "Date Of Birth": child.dateOfBirth?.toString() ?? "N/A",
-        "Enrolment Date": child.enrollmentDate?.toString() ?? "N/A"
+        "Date Of Birth": child.dateOfBirth != null
+            ? DeviceUtils.dateFormat(child.dateOfBirth!)
+            : "N/A",
+        "Enrolment Date": child.enrollmentDate != null
+            ? DeviceUtils.dateFormat(child.enrollmentDate!)
+            : "N/A",
       },
       {
         "Mother's Name": child.motherName ?? "N/A",
