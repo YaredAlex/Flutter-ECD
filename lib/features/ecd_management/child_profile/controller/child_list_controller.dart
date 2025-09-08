@@ -15,9 +15,6 @@ class ChildListController extends BaseListController<ChildProfileModel> {
     return data
         .map((json) => ChildProfileModel.fromJson(
               json,
-              onTap: () {
-                Get.to(() => ChildProfileDetail());
-              },
             ))
         .toList();
   }

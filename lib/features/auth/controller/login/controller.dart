@@ -28,6 +28,10 @@ class AuthController extends GetxController {
     rememberMe.value = !rememberMe.value;
   }
 
+  void togglePassword() {
+    obscurePassword.value = !obscurePassword.value;
+  }
+
   void _loadUserFromStorage() {
     final storedUser = storage.read("user");
     if (storedUser != null) {
@@ -49,8 +53,8 @@ class AuthController extends GetxController {
   Future<void> login() async {
     isLoading.value = true;
     try {
-      Get.offAll(() => HomePage());
-      return;
+      // Get.offAll(() => HomePage());
+      // return;
       final res = await ApiService().post("/method/login", data: {
         'usr': emailCtrl.text.trim(),
         'pwd': passwordCtrl.text.trim()

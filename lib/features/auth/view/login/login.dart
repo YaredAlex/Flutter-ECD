@@ -62,9 +62,9 @@ class LoginPage extends StatelessWidget {
                         }
                         final emailRegex =
                             RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-                        if (!emailRegex.hasMatch(value)) {
-                          return "Enter a valid email";
-                        }
+                        // if (!emailRegex.hasMatch(value)) {
+                        //   return "Enter a valid email";
+                        // }
                         return null;
                       },
                     ),
@@ -83,7 +83,7 @@ class LoginPage extends StatelessWidget {
                             icon: Icon(auth.obscurePassword.value
                                 ? Icons.visibility_off
                                 : Icons.visibility),
-                            onPressed: auth.obscurePassword,
+                            onPressed: auth.togglePassword,
                           ),
                         ),
                         validator: (value) {

@@ -14,9 +14,10 @@ class CenterAdministration extends StatelessWidget {
     return ListContentLayout(
       title: "ECD Center",
       tag: "ECD Center List",
+      createBtnText: "Create New Center",
       onSearch: centerListController.onSearch,
       showFilter: centerListController.showFilter,
-      showSort: centerListController.showFilter,
+      showSort: centerListController.showSort,
       onCreateNew: () => Get.to(() => CreateCenter()),
       content: Expanded(
         child: RefreshIndicator(

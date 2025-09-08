@@ -128,12 +128,11 @@ class ApiService {
         return "Server error. Please try again later.";
       } else if (error.response?.statusCode == 401) {
         return "Unauthorized. Please login again.";
-      } 
-      else if(error.response?.statusCode == 404){
- return "Resource Not found";
-      }
-      
-      else {
+      } else if (error.response?.statusCode == 403) {
+        return "Not enought permission to access.";
+      } else if (error.response?.statusCode == 404) {
+        return "Resource Not found";
+      } else {
         // debugPrint("${error.response}");
         return error.response?.data["exception"].split(":")[1] ??
             "Something went wrong. (${error.response?.statusCode})";

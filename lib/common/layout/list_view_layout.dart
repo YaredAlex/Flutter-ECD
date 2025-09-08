@@ -15,6 +15,7 @@ class ListContentLayout extends StatelessWidget {
   final Function(BuildContext) showFilter;
   final Function(BuildContext) showSort;
   final Function onCreateNew;
+  final String createBtnText;
   ListContentLayout(
       {super.key,
       required this.content,
@@ -23,7 +24,8 @@ class ListContentLayout extends StatelessWidget {
       required this.tag,
       required this.showFilter,
       required this.showSort,
-      required this.onCreateNew});
+      required this.onCreateNew,
+      required this.createBtnText});
 
   @override
   Widget build(BuildContext context) {
@@ -60,14 +62,14 @@ class ListContentLayout extends StatelessWidget {
                 onPressed: () {
                   onCreateNew();
                 },
-                child: const Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("Create New Center "),
-                    SizedBox(
+                    Text(createBtnText),
+                    const SizedBox(
                       width: 4,
                     ),
-                    Icon(Iconsax.add)
+                    const Icon(Iconsax.add)
                   ],
                 ),
               ),
