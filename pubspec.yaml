@@ -23,6 +23,7 @@ dependencies:
   cookie_jar: ^4.0.8
   dio_cookie_manager: ^3.3.0
   get_storage: ^2.1.1
+  intl:
 
 dev_dependencies:
   flutter_test:
