@@ -4,6 +4,12 @@ import 'package:ecd/utils/mixin_consumer/base_list_controller.dart';
 
 class CenterListController extends BaseListController<CenterDetailModel> {
   @override
+  void onInit() {
+    super.onInit();
+    initializeData();
+  }
+
+  @override
   String get storageKey => "ECD Center Data";
 
   @override

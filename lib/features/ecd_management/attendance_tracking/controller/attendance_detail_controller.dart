@@ -53,8 +53,10 @@ class AttendanceDetailController
       if (hasStoredData) {
         res = await loadDocDataStorage();
       } else {
-        res = await fetchSingleDocData(name: this.id);
-        debugPrint("childrens are $res");
+        Map<String, dynamic> rawFields =
+            await fetchSingleDocData(name: this.id);
+        List<dynamic> childData = rawFields['data']['child'];
+        res = childData.map((e) => Map<String, dynamic>.from(e)).toList();
         saveDocData(res);
       }
     } catch (e) {
@@ -86,8 +88,11 @@ class AttendanceDetailController
   Future<void> reload() async {
     isLoading.value = true;
     try {
-      List<Map<String, dynamic>> res = await fetchSingleDocData(name: this.id);
-      // debugPrint("childrens are $res");
+      Map<String, dynamic> rawFields = await fetchSingleDocData(name: this.id);
+      List<dynamic> childData = rawFields['data']['child'];
+      List<Map<String, dynamic>> res =
+          childData.map((e) => Map<String, dynamic>.from(e)).toList();
+
       data.value = convert(res);
       allData = data.toList();
       saveDocData(res);

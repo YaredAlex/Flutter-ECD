@@ -1,6 +1,7 @@
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_detail_controller.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/model/attendace_model.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/view/child_attendance_card.dart';
 import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -38,6 +39,32 @@ class AttendanceDetail extends StatelessWidget {
             const SizedBox(
               height: 16,
             ),
+            // List of children
+            Obx(() {
+              if (detailController.isLoading.value) {
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              }
+              if (detailController.data.isEmpty) {
+                return const Center(
+                  child: Text("No children data available."),
+                );
+              }
+              return ListView.separated(
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemCount: detailController.data.length,
+                  separatorBuilder: (context, index) =>
+                      SizedBox(height: itemGap),
+                  itemBuilder: (context, index) {
+                    final child = detailController.data[index];
+                    return ChildAttendanceCard(
+                      child: child,
+                      checkable: false,
+                    );
+                  });
+            })
           ],
         ),
       ),

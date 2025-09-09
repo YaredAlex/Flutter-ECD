@@ -4,6 +4,10 @@ import 'package:ecd/utils/mixin_consumer/base_list_controller.dart';
 import 'package:get/get.dart';
 
 class ChildListController extends BaseListController<ChildProfileModel> {
+  ChildListController() {
+    initializeData();
+  }
+
   @override
   String get storageKey => "Child Profile Data";
 

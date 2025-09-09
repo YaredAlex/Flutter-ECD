@@ -57,13 +57,13 @@ class ChildAttendanceModel {
 
   factory ChildAttendanceModel.fromJson(Map<String, dynamic> json) {
     return ChildAttendanceModel(
-      fullName: json['full_name'] ?? '',
-      id: json['id'] ?? '',
+      fullName: json['full_name'] ?? json['child_full_name'] ?? '',
+      id: json['id'] ?? json['name'] ?? '',
       sex: json['sex'] ?? '',
       age: (json['age'] is int)
           ? json['age']
           : int.tryParse(json['age']?.toString() ?? '0') ?? 0,
-      status: json['status'] ?? '',
+      status: json['status'] ?? 'Present',
     );
   }
 
@@ -75,5 +75,21 @@ class ChildAttendanceModel {
       'age': age,
       'status': status,
     };
+  }
+
+  ChildAttendanceModel copyWith({
+    String? fullName,
+    String? id,
+    String? sex,
+    int? age,
+    String? status,
+  }) {
+    return ChildAttendanceModel(
+      fullName: fullName ?? this.fullName,
+      id: id ?? this.id,
+      sex: sex ?? this.sex,
+      age: age ?? this.age,
+      status: status ?? this.status,
+    );
   }
 }

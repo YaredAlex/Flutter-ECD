@@ -14,7 +14,7 @@ class CreateCenterController extends BaseFormController {
   @override
   String get storageKey => "ECD Center Form";
   @override
-  Future<String> onSubmit(RxMap<String, dynamic> fieldValues) async {
+  Future<String> onSubmit(Map<String, dynamic> fieldValues) async {
     try {
       final values = fieldValues.map(
           (key, value) => MapEntry(key, value is Rx ? value.value : value));

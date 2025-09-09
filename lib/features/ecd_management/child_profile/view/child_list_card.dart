@@ -139,7 +139,6 @@ class ChildListCard extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 8),
-
                 // Location row
                 Row(
                   children: [
@@ -152,6 +151,23 @@ class ChildListCard extends StatelessWidget {
                     Expanded(
                       child: Text(
                         child.getAddress(),
+                        style: TextStyle(color: Colors.grey.shade700),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    const Icon(
+                      Iconsax.shop,
+                      size: 16,
+                      color: Colors.grey,
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        child.centerName,
                         style: TextStyle(color: Colors.grey.shade700),
                       ),
                     ),

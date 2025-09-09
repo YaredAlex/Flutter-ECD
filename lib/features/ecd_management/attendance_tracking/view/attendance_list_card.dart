@@ -35,7 +35,7 @@ class AttendanceListCard extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: () {
-            Get.to(AttendanceDetail(
+            Get.to(() => AttendanceDetail(
                 attendance: attendance,
                 onEditAttendance: (c) {},
                 onDeleteAttendance: (c) {}));
