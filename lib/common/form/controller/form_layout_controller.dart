@@ -75,8 +75,8 @@ class FormLayoutController extends GetxController {
 
   void moveNext() {
     if (!(currentFormKey!.currentState?.validate() ?? false)) return;
-
     if (current.value == totalSteps) return;
+
     if (current.value < totalSteps - 1) {
       current.value++;
       pageController.animateToPage(
@@ -84,6 +84,9 @@ class FormLayoutController extends GetxController {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+    }
+    if (current.value > 0) {
+      formContentController.fetchDynamicData(fieldValues);
     }
   }
 
