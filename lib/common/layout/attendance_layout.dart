@@ -72,8 +72,8 @@ class AttendanceLayout<T> extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return RefreshIndicator(
-                    onRefresh: () => attendanceContentController
-                        .formRefresh(ctrl.current.value),
+                    onRefresh: () =>
+                        attendanceContentController.formRefresh(ctrl.current),
                     child: SingleChildScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.symmetric(horizontal: 16),
