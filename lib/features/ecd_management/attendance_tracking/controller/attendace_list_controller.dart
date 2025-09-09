@@ -3,6 +3,10 @@ import 'package:ecd/features/ecd_management/attendance_tracking/model/attendace_
 import 'package:ecd/utils/mixin_consumer/base_list_controller.dart';
 
 class AttendancesListController extends BaseListController<AttendanceModel> {
+  AttendancesListController() {
+    initializeData();
+  }
+
   @override
   String get storageKey => "Attendance Tracking Data";
 
