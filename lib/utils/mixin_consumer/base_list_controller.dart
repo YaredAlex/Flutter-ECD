@@ -14,10 +14,6 @@ abstract class BaseListController<T> extends GetxController
   RxList<T> data = <T>[].obs;
   List<T> allData = [];
 
-  BaseListController() {
-    initializeData();
-  }
-
   List<T> convert(List<Map<String, dynamic>> data);
 
   bool matchesQuery(T item, String query);
