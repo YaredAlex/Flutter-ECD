@@ -27,17 +27,14 @@ mixin DocumentLoaderMixin {
     return Future.value(data);
   }
 
-  Future<List<Map<String, dynamic>>> fetchSingleDocData(
+  Future<Map<String, dynamic>> fetchSingleDocData(
       {required String name, String? doc}) async {
     var res = await ApiService()
         .get("/resource/${doc ?? docType}/$name", params: {"fields": '["*"]'});
     // debugPrint("fetch result is $res");
-    // debugPrint("Data => docData ${res['data'].length}");
-    List<dynamic> rawFields = res['data'];
-    List<Map<String, dynamic>> data =
-        rawFields.map((e) => Map<String, dynamic>.from(e)).toList();
+    // debugPrint("Data => docData ${res}");
 
-    return Future.value(data);
+    return Future.value(res);
   }
 
   Future<dynamic> deleteDocData(String id) async {
