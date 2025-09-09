@@ -15,6 +15,7 @@ class AttendanceDetailController
   @override
   void onInit() {
     super.onInit();
+    initializeData();
   }
 
   @override
@@ -22,6 +23,20 @@ class AttendanceDetailController
 
   @override
   String get docType => "Attendance Tracking";
+
+  // Map<childId, isChecked>
+  final checkedChildren = <String, bool>{}.obs;
+
+  void toggleCheck(String childId) {
+    checkedChildren[childId] = !(checkedChildren[childId] ?? false);
+  }
+
+  bool isChecked(String childId) {
+    return checkedChildren[childId] ?? false;
+  }
+
+  List<String> get selectedChildren =>
+      checkedChildren.entries.where((e) => e.value).map((e) => e.key).toList();
 
   @override
   List<ChildAttendanceModel> convert(List<Map<String, dynamic>> data) {
@@ -33,16 +48,21 @@ class AttendanceDetailController
     isLoading.value = true;
     List<Map<String, dynamic>> res = [];
     try {
+      await removeFormStorage();
       bool hasStoredData = await hasData();
       if (hasStoredData) {
         res = await loadDocDataStorage();
       } else {
         res = await fetchSingleDocData(name: this.id);
+        debugPrint("childrens are $res");
         saveDocData(res);
       }
     } catch (e) {
       showApiError(e);
     } finally {
+      for (var element in data) {
+        checkedChildren[element.id] = false; // initialize all to false
+      }
       isLoading.value = false;
     }
     return res;
@@ -85,18 +105,12 @@ class AttendanceDetailController
   }
 
   @override
-  bool matchesQuery(ChildAttendanceModel item, String query) {
-    return item.fullName.toLowerCase().contains(query.toLowerCase());
-  }
+  // TODO: implement getFilterFields
+  List<FilterField> get getFilterFields => throw UnimplementedError();
 
   @override
-  // TODO: implement getFilterFields
-  List<FilterField> get getFilterFields => [
-        FilterField(
-            label: "Region", options: ["Region 1", "Region 2", "Region 3"]),
-        FilterField(label: "Wereda", options: ["Wereda A", "Wereda B"]),
-        FilterField(label: "Kebele", options: ["Kebele X", "Kebele Y"]),
-        FilterField(label: "Partner", options: ["Partner 1", "Partner 2"]),
-        FilterField(label: "Status", options: ["Active", "Inactive"]),
-      ];
+  bool matchesQuery(ChildAttendanceModel item, String query) {
+    // TODO: implement matchesQuery
+    throw UnimplementedError();
+  }
 }
