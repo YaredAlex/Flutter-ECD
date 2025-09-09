@@ -1,3 +1,4 @@
+import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/common/form/controller/base_form_controller.dart';
 import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/utils/parser/field.dart';
@@ -126,14 +127,18 @@ class FormLayoutController extends GetxController {
   void onSubmit() async {
     isSubmitting.value = true;
     // debugPrint("from form controller $fieldValues");
+    final sub = await showConfirmationDialog(
+      title: "Submit",
+      middleText: "Are you sure you want to submit?",
+    );
+    if (!sub) {
+      isSubmitting.value = false;
+      return;
+    }
     try {
-      String res = await formContentController.onSubmit(fieldValues);
-
-      await PopupService.showSuccess(
-        title: "Saved",
-        message: "Your center has been created.",
-      );
-      Get.back();
+      final values = fieldValues.map(
+          (key, value) => MapEntry(key, value is Rx ? value.value : value));
+      String res = await formContentController.onSubmit(values);
     } catch (e) {
       PopupService.showError(
         title: "Failed",
