@@ -80,7 +80,7 @@ abstract class BaseAttendanceController<T> extends AnyFormController
   Future<List<T>> populateData(RxMap<String, dynamic> fieldValues);
 
   @override
-  Future<void> formRefresh(int current) async {
+  Future<void> formRefresh(RxInt current) async {
     final res = await showConfirmationDialog();
     if (!res) return;
     isLoading.value = true;
@@ -89,7 +89,7 @@ abstract class BaseAttendanceController<T> extends AnyFormController
       await fetchForm();
       // debugPrint("form fetched");
       initializeForm(docType);
-      current = 0;
+      current.value = 0;
     } catch (e) {
       isLoading.value = false;
       showApiError(e);
