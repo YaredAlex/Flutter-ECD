@@ -83,7 +83,7 @@ class FormLayout extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return RefreshIndicator(
                     onRefresh: () =>
-                        formContentController.formRefresh(ctrl.current),
+                        formContentController.formRefresh(ctrl.current.value),
                     child: SingleChildScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
