@@ -1,3 +1,6 @@
+import 'package:ecd/common/abstact_base/base_model.dart';
+import 'package:uuid/uuid.dart';
+
 class VisitModel {
   final String centerName; // Link
   final DateTime? visitDate; // Date
@@ -67,12 +70,13 @@ class VisitModel {
   }
 }
 
-class QuestionModel {
+class QuestionModel extends BaseModel {
   final String question;
   final String response;
   final String category;
   final String? remarks;
   final String? recommendedAction;
+  final String? id;
 
   QuestionModel({
     required this.question,
@@ -80,10 +84,12 @@ class QuestionModel {
     required this.category,
     this.remarks,
     this.recommendedAction,
+    this.id,
   });
 
   factory QuestionModel.fromJson(Map<String, dynamic> json) {
     return QuestionModel(
+      id: json['name'] ?? Uuid().v4(),
       question: json['question'] ?? '',
       response: json['response'] ?? '',
       category: json['category'] ?? '',
@@ -100,6 +106,17 @@ class QuestionModel {
       'remarks': remarks,
       'recommended_action': recommendedAction,
     };
+  }
+
+  @override
+  fromJson(Map<String, dynamic> json) {
+    return QuestionModel(
+      question: json['question'] ?? '',
+      response: json['response'] ?? '',
+      category: json['category'] ?? '',
+      remarks: json['remarks'],
+      recommendedAction: json['recommended_action'],
+    );
   }
 }
 

@@ -1,4 +1,4 @@
-import 'package:ecd/common/form/controller/any_form_controller.dart';
+import 'package:ecd/common/abstact_base/any_form_controller.dart';
 import 'package:ecd/utils/mixins/form_controller_mixin.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';

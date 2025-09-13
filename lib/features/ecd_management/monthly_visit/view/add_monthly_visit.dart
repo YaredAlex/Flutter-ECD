@@ -5,11 +5,11 @@ import 'package:get/get.dart';
 
 class AddMonthlyVisit extends StatelessWidget {
   AddMonthlyVisit({super.key});
-  final centerController = Get.put(AddMonthlyVisitController());
+  final visitController = Get.put(AddMonthlyVisitController());
   @override
   Widget build(BuildContext context) {
     return FormLayout(
-      formContentController: centerController,
+      formContentController: visitController,
       formTitle: "Register Monthly Visit",
     );
   }

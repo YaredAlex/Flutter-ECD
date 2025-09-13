@@ -1,5 +1,5 @@
 import 'package:ecd/common/dialog/confirmation.dart';
-import 'package:ecd/common/form/controller/any_form_controller.dart';
+import 'package:ecd/common/abstact_base/any_form_controller.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';
 import 'package:ecd/utils/mixins/serializer/field_serializer_mixin.dart';
@@ -37,15 +37,15 @@ abstract class BaseAttendanceController<T> extends AnyFormController
 
   void toggleAll(bool? value);
 
-  Future<void> init(String docType) async {
+  Future<void> init() async {
     // removeFormStorage();
     isLoading.value = true;
     try {
       if (await hasData()) {
-        await initializeForm(docType);
+        await initializeForm();
       } else {
         await fetchForm();
-        await initializeForm(docType);
+        await initializeForm();
       }
     } catch (e) {
       showApiError(e);
@@ -62,7 +62,7 @@ abstract class BaseAttendanceController<T> extends AnyFormController
   }
 
   /// Load a stored form and create tabs + step titles.
-  Future<void> initializeForm(String docType) async {
+  Future<void> initializeForm() async {
     List<Field> fields = await loadFormStorage();
     TabsWithStepTitle tabsWithStepTitle = getTabsWithStepTitle(fields);
     tabs = tabsWithStepTitle.tabs;
@@ -88,7 +88,7 @@ abstract class BaseAttendanceController<T> extends AnyFormController
       //fetchForm also saves form
       await fetchForm();
       // debugPrint("form fetched");
-      initializeForm(docType);
+      initializeForm();
       current.value = 0;
     } catch (e) {
       isLoading.value = false;

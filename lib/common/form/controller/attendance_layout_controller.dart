@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AttendanceLayoutController extends GetxController {
-  late int totalSteps;
-  late List<String> stepTitles;
+  int totalSteps = 0;
+  RxList<String> stepTitles = <String>[].obs;
   GlobalKey<FormState>? currentFormKey;
   Map<String, GlobalKey<FormState>> formKeys = {};
   final BaseAttendanceController attendanceContentController;
@@ -18,8 +18,18 @@ class AttendanceLayoutController extends GetxController {
     required this.attendanceContentController,
   });
 
+  @override
+  void onInit() {
+    ever(attendanceContentController.isLoading, (loading) {
+      if (loading == false) {
+        initForm();
+      }
+    });
+    super.onInit();
+  }
+
   void initForm() {
-    stepTitles = attendanceContentController.getStepTitles();
+    stepTitles.value = attendanceContentController.getStepTitles();
     totalSteps = 2;
     debugPrint("Step titles are $stepTitles");
     valid.assignAll(List<bool>.filled(totalSteps, false));
@@ -65,19 +75,23 @@ class AttendanceLayoutController extends GetxController {
     }
   }
 
-  void moveNext() {
+  void moveNext() async {
     if (!(currentFormKey!.currentState?.validate() ?? false)) return;
     if (current.value == totalSteps) return;
 
     //fetch and populate data from current attendanceContentController
-    attendanceContentController.populateData(fieldValues);
+    await attendanceContentController.populateData(fieldValues);
     if (current.value < totalSteps - 1) {
       current.value++;
-      pageController.animateToPage(
-        current.value,
+      pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+      // pageController.animateToPage(
+      //   current.value,
+      //   duration: const Duration(milliseconds: 300),
+      //   curve: Curves.easeInOut,
+      // );
     }
   }
 

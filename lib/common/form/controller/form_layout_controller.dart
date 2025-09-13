@@ -1,13 +1,14 @@
 import 'package:ecd/common/dialog/confirmation.dart';
-import 'package:ecd/common/form/controller/base_form_controller.dart';
+import 'package:ecd/common/abstact_base/base_form_controller.dart';
 import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class FormLayoutController extends GetxController {
-  late int totalSteps;
-  late List<String> stepTitles;
+  int totalSteps = 0;
+  bool isInitialized = false;
+  RxList<String> stepTitles = <String>[].obs;
   GlobalKey<FormState>? currentFormKey;
   Map<String, GlobalKey<FormState>> formKeys = {};
   final BaseFormController formContentController;
@@ -17,20 +18,31 @@ class FormLayoutController extends GetxController {
   FormLayoutController({
     required this.formContentController,
   });
+  @override
+  void onInit() {
+    ever(formContentController.isLoading, (loading) {
+      if (loading == false) {
+        initForm();
+      }
+    });
+    super.onInit();
+  }
 
   void initForm() {
-    stepTitles = formContentController.getStepTitles();
+    if (isInitialized) return;
+    stepTitles.value = formContentController.getStepTitles();
     totalSteps = stepTitles.length;
     valid.assignAll(List<bool>.filled(totalSteps, false));
     //track completed form
     completed.assignAll(List<bool>.filled(totalSteps, false));
+    isInitialized = true;
   }
 
   final current = 0.obs;
   final RxList<bool> valid = <bool>[].obs;
   final RxList<bool> completed = <bool>[].obs;
 
-  late final PageController pageController = PageController();
+  final PageController pageController = PageController();
 
   bool get isLast => current.value == totalSteps - 1;
 
@@ -73,21 +85,31 @@ class FormLayoutController extends GetxController {
     pageController.jumpToPage(index);
   }
 
-  void moveNext() {
+  void moveNext() async {
     if (!(currentFormKey!.currentState?.validate() ?? false)) return;
     if (current.value == totalSteps) return;
 
+    if (current.value + 1 == 1) {
+      formContentController.fetchDynamicData(
+        fieldValues,
+      );
+    }
     if (current.value < totalSteps - 1) {
       current.value++;
-      pageController.animateToPage(
-        current.value,
+
+      await pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+      // await pageController.animateToPage(
+      //   current.value++,
+      //   duration: const Duration(milliseconds: 300),
+      //   curve: Curves.easeInOut,
+      // );
     }
-    if (current.value > 0) {
-      formContentController.fetchDynamicData(fieldValues);
-    }
+    //You need to detach
+
+    debugPrint("current.value => ${current.value}");
   }
 
   void movePrev() {

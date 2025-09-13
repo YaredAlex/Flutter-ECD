@@ -51,15 +51,6 @@ class AttendanceLayout<T> extends StatelessWidget {
         ],
       ),
       body: Obx(() {
-        if (attendanceContentController.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
-        if (ctrl.current.value > 0) {
-          attendanceContentController.buildAttendanceHeader();
-        }
-        ctrl.initForm();
-
         return Column(
           children: [
             if (ctrl.current.value > 0)
@@ -68,23 +59,30 @@ class AttendanceLayout<T> extends StatelessWidget {
             Expanded(
               child: PageView.builder(
                 controller: ctrl.pageController,
-                itemCount: ctrl.totalSteps,
+                itemCount: ctrl.stepTitles.length,
                 physics: const NeverScrollableScrollPhysics(),
+                onPageChanged: (i) => ctrl.current.value = i,
                 itemBuilder: (context, index) {
-                  return RefreshIndicator(
-                    onRefresh: () =>
-                        attendanceContentController.formRefresh(ctrl.current),
-                    child: SingleChildScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: DynamicAttendanceForm<T>(
-                        formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
-                        controller: ctrl,
-                        fields: attendanceContentController.getField(index),
-                        data: attendanceContentController.data as RxList<T>?,
+                  debugPrint("index is $index");
+                  return Obx(() {
+                    if (attendanceContentController.isLoading.value) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    return RefreshIndicator(
+                      onRefresh: () =>
+                          attendanceContentController.formRefresh(ctrl.current),
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: DynamicAttendanceForm(
+                          formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
+                          controller: ctrl,
+                          data: attendanceContentController.data,
+                          fields: attendanceContentController.getField(index),
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  });
                 },
               ),
             ),

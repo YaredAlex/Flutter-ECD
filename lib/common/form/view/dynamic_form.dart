@@ -1,9 +1,10 @@
+import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:ecd/common/form/controller/form_layout_controller.dart';
 import 'package:flutter/material.dart';
 
 class DynamicForm extends StatelessWidget {
-  final List<Field> fields;
+  final List<dynamic> fields;
   final void Function(Map<String, dynamic>) onSubmit;
 
   DynamicForm(
@@ -21,33 +22,45 @@ class DynamicForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     //Initialize FieldsValue
-    controller.initFieldsValue(fields);
+    if (isListOfField(fields)) {
+      controller.initFieldsValue(fields as List<Field>);
 
+      return Form(
+        key: formKey,
+        child: ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: fields.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 16),
+          itemBuilder: (ctx, i) {
+            final field = fields[i];
+            final builder = fieldtypeWidgetMap[field.fieldtype];
+            if (builder == null) {
+              return Text("Unsupported fieldtype: ${field.fieldtype}");
+            }
+            if (controller.fieldValues[field.fieldname] == null) {
+              return Text(
+                  "Value Null is not subtype of Rxn<dynamic> ${controller.fieldValues[field.fieldname]}");
+            }
+
+            return builder(
+              ctx,
+              field,
+              controller.fieldValues[field.fieldname],
+            );
+          },
+        ),
+      );
+    }
+
+    FormValueView formValue = fields[0] as FormValueView;
     return Form(
       key: formKey,
-      child: ListView.separated(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: fields.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 16),
-        itemBuilder: (ctx, i) {
-          final field = fields[i];
-          final builder = fieldtypeWidgetMap[field.fieldtype];
-          if (builder == null) {
-            return Text("Unsupported fieldtype: ${field.fieldtype}");
-          }
-          if (controller.fieldValues[field.fieldname] == null) {
-            return Text(
-                "Value Null is not subtype of Rxn<dynamic> ${controller.fieldValues[field.fieldname]}");
-          }
-
-          return builder(
-            ctx,
-            field,
-            controller.fieldValues[field.fieldname],
-          );
-        },
-      ),
+      child: formValue.buildView(context),
     );
+  }
+
+  bool isListOfField(dynamic value) {
+    return value is List && value.every((e) => e is Field);
   }
 }

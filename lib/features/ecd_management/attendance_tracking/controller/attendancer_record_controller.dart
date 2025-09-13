@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:ecd/common/layout/attendance_layout.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/model/attendace_model.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/child_attendance_card.dart';
@@ -12,7 +10,7 @@ import 'package:get/get.dart';
 class AttendanceRecordController
     extends BaseAttendanceController<ChildAttendanceModel> {
   AttendanceRecordController() {
-    init("Attendance Tracking");
+    init();
   }
 
   @override
@@ -53,14 +51,14 @@ class AttendanceRecordController
         debugPrint("fetch result is $res");
         List<dynamic> children = res['data'];
 
-        List<ChildAttendanceModel> children_model = children
+        List<ChildAttendanceModel> childrenModel = children
             .map((json) => ChildAttendanceModel.fromJson(json))
             .toList();
 
-        for (var element in children_model) {
+        for (var element in childrenModel) {
           checkedItem[element.id] = false;
         }
-        data.value = children_model;
+        data.value = childrenModel;
       } catch (e) {
         debugPrint("Error fetching children: $e");
         isLoading.value = false;

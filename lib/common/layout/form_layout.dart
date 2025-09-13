@@ -1,5 +1,5 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
-import 'package:ecd/common/form/controller/base_form_controller.dart';
+import 'package:ecd/common/abstact_base/base_form_controller.dart';
 import 'package:ecd/common/form/controller/form_layout_controller.dart';
 import 'package:ecd/common/form/view/dynamic_form.dart';
 import 'package:ecd/common/form/view/form_step_tracker.dart';
@@ -52,49 +52,44 @@ class FormLayout extends StatelessWidget {
         ],
       ),
       body: Obx(() {
-        if (formContentController.isLoading.value) {
-          return const Center(child: CircularProgressIndicator());
-        }
-
-        ctrl.initForm();
         return Column(
           children: [
-            // Tracker
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: const BoxDecoration(color: Colors.white),
-              child: Obx(() {
-                return StepTracker(
-                  titles: ctrl.stepTitles,
-                  currentIndex: ctrl.current.value,
-                  completed: ctrl.completed,
-                  onTap: (i) => ctrl.goTo(i),
-                );
-              }),
+              child: StepTracker(
+                titles: ctrl.stepTitles.value,
+                currentIndex: ctrl.current.value,
+                completed: ctrl.completed,
+                onTap: (i) => ctrl.goTo(i),
+              ),
             ),
-
-            // PageView with controller
             Expanded(
               child: PageView.builder(
                 controller: ctrl.pageController,
                 itemCount: ctrl.stepTitles.length,
                 physics: const NeverScrollableScrollPhysics(),
-                onPageChanged: (i) => ctrl.goTo(i),
+                onPageChanged: (i) => ctrl.current.value = i,
                 itemBuilder: (context, index) {
-                  return RefreshIndicator(
-                    onRefresh: () =>
-                        formContentController.formRefresh(ctrl.current),
-                    child: SingleChildScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: DynamicForm(
-                        formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
-                        controller: ctrl,
-                        fields: formContentController.getField(index),
-                        onSubmit: (data) {},
+                  return Obx(() {
+                    if (formContentController.isLoading.value) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    return RefreshIndicator(
+                      onRefresh: () =>
+                          formContentController.formRefresh(ctrl.current),
+                      child: SingleChildScrollView(
+                        physics: const AlwaysScrollableScrollPhysics(),
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: DynamicForm(
+                          formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
+                          controller: ctrl,
+                          fields: formContentController.getField(index),
+                          onSubmit: (data) {},
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  });
                 },
               ),
             ),
@@ -111,6 +106,7 @@ class FormLayout extends StatelessWidget {
                         isSubmitting: ctrl.isSubmitting.value,
                         ctrl: ctrl,
                         index: ctrl.current.value,
+                        isLoading: formContentController.isLoading.value,
                       )),
                 ),
               )
@@ -125,11 +121,14 @@ class Actions extends StatelessWidget {
   final int index;
   final FormLayoutController ctrl;
   final bool isSubmitting;
-  const Actions(
-      {super.key,
-      required this.index,
-      required this.ctrl,
-      required this.isSubmitting});
+  final bool isLoading;
+  const Actions({
+    super.key,
+    required this.index,
+    required this.ctrl,
+    required this.isSubmitting,
+    required this.isLoading,
+  });
   @override
   Widget build(BuildContext context) {
     if (index > 0) {
@@ -177,7 +176,7 @@ class Actions extends StatelessWidget {
                           ? ctrl.onSubmit()
                           : ctrl.moveNext();
                     },
-              child: isSubmitting
+              child: isSubmitting || isLoading
                   ? const SizedBox(
                       height: 20,
                       width: 20,

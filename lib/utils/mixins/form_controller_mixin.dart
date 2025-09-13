@@ -1,5 +1,5 @@
 import 'package:ecd/common/dialog/confirmation.dart';
-import 'package:ecd/common/form/controller/any_form_controller.dart';
+import 'package:ecd/common/abstact_base/any_form_controller.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';
 import 'package:ecd/utils/mixins/serializer/field_serializer_mixin.dart';
@@ -16,18 +16,18 @@ mixin FormControllerMixin
         TabCreationMixin,
         DocumentLoaderMixin,
         FieldSerializerMixin {
-  List<List<Field>> tabs = [];
+  List<List<dynamic>> tabs = [];
   List<String> stepTitles = [];
 
-  Future<void> init(String docType) async {
+  Future<void> init() async {
     // removeFormStorage();
     isLoading.value = true;
     try {
       if (await hasData()) {
-        await initializeForm(docType);
+        await initializeForm();
       } else {
         await fetchForm();
-        await initializeForm(docType);
+        await initializeForm();
       }
     } catch (e) {
       debugPrint("$e");
@@ -45,7 +45,7 @@ mixin FormControllerMixin
   }
 
   /// Load a stored form and create tabs + step titles.
-  Future<void> initializeForm(String docType) async {
+  Future<void> initializeForm() async {
     List<Field> fields = await loadFormStorage();
     TabsWithStepTitle tabsWithStepTitle = getTabsWithStepTitle(fields);
     tabs = tabsWithStepTitle.tabs;
@@ -53,7 +53,7 @@ mixin FormControllerMixin
   }
 
   @override
-  List<Field> getField(int index) => tabs[index];
+  List<dynamic> getField(int index) => tabs[index];
 
   @override
   List<String> getStepTitles() => stepTitles;
@@ -66,7 +66,7 @@ mixin FormControllerMixin
       //fetchForm also saves form
       await fetchForm();
       // debugPrint("form fetched");
-      initializeForm(docType);
+      initializeForm();
       current.value = 0;
     } catch (e) {
       isLoading.value = false;

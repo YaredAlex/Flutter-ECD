@@ -18,7 +18,7 @@ class MonthlyVisit extends StatelessWidget {
       onSearch: visitListController.onSearch,
       showFilter: visitListController.showFilter,
       showSort: visitListController.showSort,
-      onCreateNew: () => Get.to(AddMonthlyVisit()),
+      onCreateNew: () => Get.to(() => AddMonthlyVisit()),
       content: Expanded(
         child: RefreshIndicator(
           onRefresh: visitListController.refresh,

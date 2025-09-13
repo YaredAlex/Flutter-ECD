@@ -1,17 +1,26 @@
+import 'package:ecd/features/ecd_management/monthly_visit/controller/question_controller.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/model/visit_list_model.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class GroupedQuestions extends StatelessWidget {
   final List<QuestionModel> questions;
-
-  const GroupedQuestions({super.key, required this.questions});
+  final bool editable;
+  const GroupedQuestions({
+    super.key,
+    required this.questions,
+    this.editable = false,
+  });
   final itemGap = 16.0;
+  @override
   @override
   Widget build(BuildContext context) {
     final Map<String, List<QuestionModel>> grouped = {};
     for (var q in questions) {
       grouped.putIfAbsent(q.category, () => []).add(q);
     }
+
+    final ctrl = Get.put(QuestionController());
 
     return ListView.separated(
       separatorBuilder: (context, index) => SizedBox(height: itemGap),
@@ -38,111 +47,138 @@ class GroupedQuestions extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
+
             // List of questions under category
-            ...items.map((q) => Container(
-                  padding: const EdgeInsets.all(12),
-                  margin: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(12),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 6,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Question text
-                      Text(
-                        q.question,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
+            ...items.map((q) => Obx(() {
+                  final response =
+                      ctrl.responses[q.id]?["response"] ?? q.response;
+
+                  return Container(
+                    padding: const EdgeInsets.all(12),
+                    margin: const EdgeInsets.symmetric(vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.05),
+                          blurRadius: 6,
+                          offset: const Offset(0, 3),
                         ),
-                      ),
-                      const SizedBox(height: 12),
-
-                      // Radio buttons: Yes, Partial, No
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Row(
-                              children: [
-                                Radio<String>(
-                                  value: "Yes",
-                                  groupValue:
-                                      q.response, // <- bind to your model
-                                  onChanged:
-                                      (val) {}, // <- handle change if editable
-                                ),
-                                const Text("Yes"),
-                              ],
-                            ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Question text
+                        Text(
+                          q.question,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
                           ),
-                          Expanded(
-                            child: Row(
-                              children: [
-                                Radio<String>(
-                                  value: "Partially",
-                                  groupValue: q.response,
-                                  onChanged: (val) {},
-                                ),
-                                const Text("Partially"),
-                              ],
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Radio buttons
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  Radio<String>(
+                                    value: "Yes",
+                                    groupValue: response,
+                                    onChanged: editable
+                                        ? (val) => ctrl.updateResponse(
+                                            q, {"response": val})
+                                        : null,
+                                  ),
+                                  const Text("Yes"),
+                                ],
+                              ),
                             ),
-                          ),
-                          Expanded(
-                            child: Row(
-                              children: [
-                                Radio<String>(
-                                  value: "No",
-                                  groupValue: q.response,
-                                  onChanged: (val) {},
-                                ),
-                                const Text("No"),
-                              ],
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  Radio<String>(
+                                    value: "Partially",
+                                    groupValue: response,
+                                    onChanged: editable
+                                        ? (val) => ctrl.updateResponse(
+                                            q, {"response": val})
+                                        : null,
+                                  ),
+                                  const Text("Partially"),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  Radio<String>(
+                                    value: "No",
+                                    groupValue: response,
+                                    onChanged: editable
+                                        ? (val) => ctrl.updateResponse(
+                                            q, {"response": val})
+                                        : null,
+                                  ),
+                                  const Text("No"),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
 
-                      // Remark (readonly)
-                      const Text(
-                        "Remark",
-                        style: TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      const SizedBox(height: 6),
-                      TextField(
-                        controller: TextEditingController(text: q.remarks),
-                        readOnly: true,
-                        maxLines: 5,
-                        decoration: buildInputDecoration("No remarks provided"),
-                      ),
+                        const SizedBox(height: 12),
 
-                      const SizedBox(height: 12),
+                        // Remark
+                        const Text(
+                          "Remark",
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: 6),
+                        TextField(
+                          controller: TextEditingController(text: q.remarks),
+                          readOnly: !editable,
+                          maxLines: 5,
+                          onChanged: editable
+                              ? (val) => ctrl.updateResponse(
+                                    q,
+                                    {"remark": val},
+                                  )
+                              : null,
+                          decoration:
+                              buildInputDecoration("No remarks provided"),
+                        ),
 
-                      // Recommended Action (readonly)
-                      const Text(
-                        "Recommended Action",
-                        style: TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      const SizedBox(height: 6),
-                      TextField(
-                        controller:
-                            TextEditingController(text: q.recommendedAction),
-                        readOnly: true,
-                        maxLines: 5,
-                        decoration: buildInputDecoration(
-                            "No recommended action provided"),
-                      )
-                    ],
-                  ),
-                ))
+                        const SizedBox(height: 12),
+
+                        // Recommended Action
+                        const Text(
+                          "Recommended Action",
+                          style: TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: 6),
+                        TextField(
+                          controller:
+                              TextEditingController(text: q.recommendedAction),
+                          readOnly: !editable,
+                          maxLines: 5,
+                          onChanged: editable
+                              ? (val) => ctrl.updateResponse(
+                                    q,
+                                    {"recommended_action": val},
+                                  )
+                              : null,
+                          decoration: buildInputDecoration(
+                              "No recommended action provided"),
+                        ),
+                      ],
+                    ),
+                  );
+                }))
           ],
         );
       },

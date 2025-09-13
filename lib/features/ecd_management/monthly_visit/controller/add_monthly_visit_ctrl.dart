@@ -1,11 +1,13 @@
-import 'package:ecd/common/form/controller/base_form_controller.dart';
+import 'package:ecd/common/abstact_base/base_form_controller.dart';
+import 'package:ecd/features/ecd_management/monthly_visit/model/visit_list_model.dart';
+import 'package:ecd/features/ecd_management/monthly_visit/model/visit_question.dart';
 import 'package:ecd/utils/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddMonthlyVisitController extends BaseFormController {
   AddMonthlyVisitController() {
-    init("ECD Monthly Visit");
+    init();
   }
 
   @override
@@ -31,9 +33,9 @@ class AddMonthlyVisitController extends BaseFormController {
         categories = categories
             .map((e) => Map<String, dynamic>.from(e))
             .map((e) => e['category'].toString())
-            .toList(); // Ensure it's a List<Map<String, dynamic>>
+            .toList();
         //fetch questions from categories
-        debugPrint("Data => categories $categories");
+        // debugPrint("Data => categories $categories");
         List<List<Map<String, dynamic>>> questions = [];
         for (var cat in categories) {
           Map<String, dynamic> res = await ApiService()
@@ -43,16 +45,34 @@ class AddMonthlyVisitController extends BaseFormController {
           List<dynamic> cat_questions = res['data']['questions'];
           questions.add([
             ...cat_questions.map((e) => Map<String, dynamic>.from(e)).toList()
-          ]); // Ensure it's a List<Map<String, dynamic>>
+          ]);
         }
-
         debugPrint("Data => questions $questions");
+        VisitQuestion visitQuestion = VisitQuestion(
+            items: questions.expand((e) => e).toList(),
+            fromJson: QuestionModel.fromJson);
+        debugPrint("${visitQuestion.questions}");
+        //setting tabs
+        setTabsVal(1, <VisitQuestion>[visitQuestion]);
       } catch (e) {
-        debugPrint("Error fetching center details: $e");
+        debugPrint("Error fetching dynamic data: $e");
       } finally {
         isLoading.value = false;
       }
     }
+  }
+
+  void setTabsVal(int index, List<dynamic> val) {
+    // debugPrint("before $tabs");
+    List<List<dynamic>> newTabs = [];
+    for (int i = 0; i < tabs.length; i++) {
+      if (i == index) {
+        newTabs.add(val);
+      } else {
+        newTabs.add(tabs[i]);
+      }
+    }
+    tabs = newTabs;
   }
 
   @override

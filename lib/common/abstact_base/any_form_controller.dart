@@ -1,4 +1,3 @@
-import 'package:ecd/utils/parser/field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,7 +9,7 @@ abstract class AnyFormController extends GetxController {
   Future<String> onSubmit(Map<String, dynamic> fieldValues);
 
   List<String> getStepTitles();
-  List<Field> getField(int index);
+  List<dynamic> getField(int index);
   Future<void> formRefresh(RxInt current);
 
   Future<void> fetchDynamicData(RxMap<String, dynamic> fieldValues) async {}
