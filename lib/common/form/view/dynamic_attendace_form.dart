@@ -1,4 +1,4 @@
-import 'package:ecd/common/form/controller/attendance_layout_controller.dart';
+import 'package:ecd/common/layout/controller/attendance_layout_controller.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

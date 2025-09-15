@@ -3,7 +3,7 @@ import 'package:ecd/common/cliper/custom_cliper.dart';
 import 'package:ecd/common/header/header.dart';
 import 'package:ecd/common/icons/logo/icon_wrapper/icon_wrappe.dart';
 import 'package:ecd/common/icons/logo/logo.dart';
-import 'package:ecd/features/auth/controller/login/controller.dart';
+import 'package:ecd/features/auth/controller/auth/controller.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/attendance_list.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/view/monthly_visit_list.dart';
 import 'package:ecd/features/home/controller/drawer/drawer_controller.dart';

@@ -1,6 +1,6 @@
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/utils/parser/field.dart';
-import 'package:ecd/common/form/controller/form_layout_controller.dart';
+import 'package:ecd/common/layout/controller/form_layout_controller.dart';
 import 'package:flutter/material.dart';
 
 class DynamicForm extends StatelessWidget {

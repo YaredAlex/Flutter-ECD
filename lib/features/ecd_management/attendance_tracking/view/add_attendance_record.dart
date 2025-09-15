@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddAttendanceRecord extends StatelessWidget {
+  const AddAttendanceRecord({super.key});
+
   @override
   Widget build(BuildContext context) {
     final ctrl = Get.put(AttendanceRecordController());

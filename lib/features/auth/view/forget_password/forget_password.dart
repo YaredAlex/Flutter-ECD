@@ -1,5 +1,5 @@
 import 'package:ecd/common/icons/logo/logo.dart';
-import 'package:ecd/features/auth/controller/login/controller.dart';
+import 'package:ecd/features/auth/controller/auth/controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';

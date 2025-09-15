@@ -1,4 +1,4 @@
-import 'package:ecd/common/container/shadow_container.dart';
+import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/center_administration/model/center_detail.dart';
 import 'package:ecd/utils/device/colors.dart';
@@ -69,24 +69,11 @@ class CenterDetail extends StatelessWidget {
               height: 16,
             ),
             //Photo Gallery showing in grid manner calculating number of column for displaying 116x129 image
-            GridView.builder(
-              shrinkWrap: true, // Important for embedding inside scroll
-              physics:
-                  const NeverScrollableScrollPhysics(), // disable GridView scroll
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 116 / 129, // keeps image ratio
-              ),
-              itemCount: 4,
-              itemBuilder: (context, index) {
-                return ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: const ContainerWithShadow(child: Text("image")),
-                );
-              },
-            ),
+            PhotoForm(
+                    fname: "photos",
+                    initialImages: center.images ?? [],
+                    showPicker: false)
+                .buildView(context),
           ],
         ),
       ),

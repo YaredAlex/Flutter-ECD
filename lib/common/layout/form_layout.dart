@@ -1,6 +1,6 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
-import 'package:ecd/common/form/controller/form_layout_controller.dart';
+import 'package:ecd/common/layout/controller/form_layout_controller.dart';
 import 'package:ecd/common/form/view/dynamic_form.dart';
 import 'package:ecd/common/form/view/form_step_tracker.dart';
 import 'package:ecd/utils/device/colors.dart';

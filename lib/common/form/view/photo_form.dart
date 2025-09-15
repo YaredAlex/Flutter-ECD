@@ -39,12 +39,13 @@ class PhotoController extends GetxController {
 
 class PhotoForm extends FormValueView {
   final List<String> initialImages;
-
+  final bool showPicker;
   late final PhotoController controller;
   final String fname;
   PhotoForm({
     required this.fname,
     this.initialImages = const [],
+    this.showPicker = true,
   }) {
     controller = Get.put(PhotoController(), tag: fieldName);
     controller.initialImages.assignAll(initialImages);
@@ -55,27 +56,28 @@ class PhotoForm extends FormValueView {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 16),
-          child: InkWell(
-            onTap: () => _showPicker(context),
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: Colors.grey),
-                borderRadius: BorderRadius.circular(100),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text("Add $fieldName"),
-                  const Icon(Icons.add_a_photo),
-                ],
+        if (showPicker)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: InkWell(
+              onTap: () => _showPicker(context),
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border.all(color: Colors.grey),
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text("Add $fieldName"),
+                    const Icon(Icons.add_a_photo),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
         const SizedBox(height: 12),
         Obx(() {
           final allItems = [

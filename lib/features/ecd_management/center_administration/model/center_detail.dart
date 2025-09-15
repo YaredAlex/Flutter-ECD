@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-
 class CenterDetailModel {
   final String name;
   final String centerName;

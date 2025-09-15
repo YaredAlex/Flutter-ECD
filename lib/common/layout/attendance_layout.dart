@@ -1,5 +1,5 @@
 import 'package:ecd/common/app_bar/app_bar.dart';
-import 'package:ecd/common/form/controller/attendance_layout_controller.dart';
+import 'package:ecd/common/layout/controller/attendance_layout_controller.dart';
 import 'package:ecd/common/form/view/dynamic_attendace_form.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:ecd/utils/mixin_consumer/base_attendance_controller.dart';

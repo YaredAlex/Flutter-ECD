@@ -1,4 +1,4 @@
-import 'package:ecd/features/auth/controller/login/controller.dart';
+import 'package:ecd/features/auth/controller/auth/controller.dart';
 import 'package:ecd/features/auth/view/login/login.dart';
 import 'package:ecd/utils/theme/theme.dart';
 import 'package:flutter/material.dart';
