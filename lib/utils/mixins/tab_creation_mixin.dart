@@ -1,4 +1,5 @@
 import 'package:ecd/utils/parser/field.dart';
+import 'package:flutter/material.dart';
 
 mixin TabCreationMixin {
   TabsWithStepTitle getTabsWithStepTitle(List<Field> fields) {
@@ -9,7 +10,7 @@ mixin TabCreationMixin {
     for (int i = 0; i < fields.length + 1; i++) {
       if (i == fields.length) {
         tabs.add(tabSection);
-      } else if (fields[i].fieldtype == 'Tab Break') {
+      } else if (fields[i].fieldtype == 'Tab Break' && tabSection.isNotEmpty) {
         tabs.add([...tabSection]);
         tabSection = [];
         stepTitles.add(fields[i].label);
@@ -20,6 +21,9 @@ mixin TabCreationMixin {
         tabSection.add(fields[i]);
       }
     }
+
+    debugPrint(
+        "Tabs created: ${tabs.length}, Step titles: ${stepTitles.length}");
     if (tabs.length > stepTitles.length) stepTitles.insert(0, "Detail");
 
     return TabsWithStepTitle(tabs: [...tabs], stepTitles: [...stepTitles]);
