@@ -35,7 +35,6 @@ class ApiService {
         onError: (DioException e, handler) {
           // Handle Dio errors globally
           final errorMessage = _handleDioError(e);
-          print("API Error: $errorMessage");
           return handler.next(e);
         },
       ),

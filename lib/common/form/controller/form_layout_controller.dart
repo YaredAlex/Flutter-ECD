@@ -1,3 +1,4 @@
+import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
 import 'package:ecd/common/popups/popup_service.dart';
@@ -76,6 +77,13 @@ class FormLayoutController extends GetxController {
     }
   }
 
+  void initCustomFieldsValue(String fieldname, FormValueView formValueView) {
+    debugPrint("Initializing custom field: $fieldname");
+    if (!fieldValues.containsKey(fieldname)) {
+      fieldValues[fieldname] = formValueView.obs();
+    }
+  }
+
   void goTo(int index) {
     if (!(currentFormKey!.currentState?.validate() ?? false)) return;
 
@@ -89,11 +97,9 @@ class FormLayoutController extends GetxController {
     if (!(currentFormKey!.currentState?.validate() ?? false)) return;
     if (current.value == totalSteps) return;
 
-    if (current.value + 1 == 1) {
-      formContentController.fetchDynamicData(
-        fieldValues,
-      );
-    }
+    // Populate tabs for the next step before moving
+    formContentController.populateTabs(current.value + 1, fieldValues);
+
     if (current.value < totalSteps - 1) {
       current.value++;
 
@@ -101,11 +107,6 @@ class FormLayoutController extends GetxController {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
-      // await pageController.animateToPage(
-      //   current.value++,
-      //   duration: const Duration(milliseconds: 300),
-      //   curve: Curves.easeInOut,
-      // );
     }
     //You need to detach
 

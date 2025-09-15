@@ -31,4 +31,10 @@ class RegisterChildController extends BaseFormController {
       rethrow;
     }
   }
+
+  @override
+  void populateTabs(int index, RxMap<String, dynamic> fieldValues) {
+    // No dynamic tab population needed for this form
+    return;
+  }
 }

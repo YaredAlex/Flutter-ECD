@@ -52,8 +52,10 @@ class DynamicForm extends StatelessWidget {
         ),
       );
     }
+    //Custom Form Field
 
     FormValueView formValue = fields[0] as FormValueView;
+    controller.initCustomFieldsValue(formValue.fieldName, formValue);
     return Form(
       key: formKey,
       child: formValue.buildView(context),

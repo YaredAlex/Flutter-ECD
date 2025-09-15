@@ -1,7 +1,11 @@
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
+import 'package:ecd/common/abstact_base/form_content.dart';
+import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/model/visit_list_model.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/model/visit_question.dart';
+import 'package:ecd/utils/parser/field.dart';
 import 'package:ecd/utils/services/api_service.dart';
+import 'package:ecd/utils/snackbar/api_error.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -42,49 +46,73 @@ class AddMonthlyVisitController extends BaseFormController {
               .get("/resource/Visit Indicator Category/$cat", params: {
             "fields": '["*"]',
           });
-          List<dynamic> cat_questions = res['data']['questions'];
+          List<dynamic> catQuestions = res['data']['questions'];
           questions.add([
-            ...cat_questions.map((e) => Map<String, dynamic>.from(e)).toList()
+            ...catQuestions.map((e) {
+              e['category'] = cat;
+              return Map<String, dynamic>.from(e);
+            }).toList()
           ]);
         }
-        debugPrint("Data => questions $questions");
+        String fieldName =
+            tabs[1].isNotEmpty ? (tabs[1][1] as Field).fieldname : "questions";
+        // debugPrint("Data => questions $questions");
         VisitQuestion visitQuestion = VisitQuestion(
+            fname: fieldName,
             items: questions.expand((e) => e).toList(),
             fromJson: QuestionModel.fromJson);
         debugPrint("${visitQuestion.questions}");
         //setting tabs
-        setTabsVal(1, <VisitQuestion>[visitQuestion]);
+        setTabsVal(index: 1, val: <VisitQuestion>[visitQuestion]);
       } catch (e) {
-        debugPrint("Error fetching dynamic data: $e");
+        showApiError("$e");
+        debugPrint("Error fetching monthly visit question data: $e");
       } finally {
         isLoading.value = false;
       }
     }
   }
 
-  void setTabsVal(int index, List<dynamic> val) {
-    // debugPrint("before $tabs");
-    List<List<dynamic>> newTabs = [];
-    for (int i = 0; i < tabs.length; i++) {
-      if (i == index) {
-        newTabs.add(val);
-      } else {
-        newTabs.add(tabs[i]);
-      }
-    }
-    tabs = newTabs;
-  }
-
   @override
   Future<String> onSubmit(Map<String, dynamic> fieldValues) async {
     try {
-      final values = fieldValues.map(
+      Map<String, dynamic> values = fieldValues.map(
           (key, value) => MapEntry(key, value is Rx ? value.value : value));
+
+      for (String key in values.keys) {
+        if (values[key] is FormValueView) {
+          values[key] = (values[key] as FormValueView).getValue();
+        }
+      }
+      // debugPrint("Submitting values: $values");
       final res = await ApiService().post("/resource/$docType", data: values);
       return "success";
     } catch (e) {
       debugPrint.printError(info: "$e");
       rethrow;
     } finally {}
+  }
+
+  fetchPhotoForm(RxMap<String, dynamic> fieldValues, int index) async {
+    List<dynamic> photoTab = [];
+    String fieldName =
+        tabs[2].isNotEmpty ? (tabs[2][1] as Field).fieldname : "photos";
+    photoTab = [
+      PhotoForm(
+        fname: fieldName,
+        initialImages: [],
+      )
+    ];
+
+    if (photoTab.isNotEmpty) {
+      setTabsVal(index: index, val: photoTab);
+    }
+  }
+
+  @override
+  void populateTabs(int index, RxMap<String, dynamic> fieldValues) async {
+    if (index == 1) await fetchDynamicData(fieldValues);
+    if (index == 2) await fetchPhotoForm(fieldValues, index);
+    return;
   }
 }

@@ -1,4 +1,5 @@
 import 'package:ecd/common/icons/logo/logo.dart';
+import 'package:ecd/features/auth/controller/login/controller.dart';
 import 'package:ecd/features/home/controller/drawer/drawer_controller.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class RightAsideDrawer extends StatelessWidget {
-  const RightAsideDrawer({
+  RightAsideDrawer({
     super.key,
   });
   static final List<Map<String, dynamic>> modules = [
@@ -35,6 +36,7 @@ class RightAsideDrawer extends StatelessWidget {
       'subs': ['SHG Administration', '', ''],
     },
   ];
+  final AuthController authController = Get.find();
   @override
   Widget build(BuildContext context) {
     final drawerController = Get.find<AsideDrawerController>();
@@ -73,7 +75,7 @@ class RightAsideDrawer extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.fromLTRB(4, 0, 0, 0),
                         child: Text(
-                          "Abebe Tesfaye",
+                          "${authController.user.value?['fullName'] ?? authController.user.value?['firstName']}",
                           style: Theme.of(context).textTheme.headlineLarge,
                         ),
                       ),
@@ -221,7 +223,7 @@ class RightAsideDrawer extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      Get.find<AsideDrawerController>().closeEndDrawer();
+                      authController.logout();
                     },
                     child: Text('Logout',
                         style: Theme.of(context)

@@ -6,8 +6,9 @@ import 'package:flutter/src/widgets/framework.dart';
 
 class VisitQuestion extends FormValueView {
   List<QuestionModel> questions = [];
-
+  final String fname;
   VisitQuestion({
+    required this.fname,
     required List<Map<String, dynamic>> items,
     required QuestionModel Function(Map<String, dynamic>) fromJson,
   }) {
@@ -25,13 +26,14 @@ class VisitQuestion extends FormValueView {
 
   @override
   List<Map<String, dynamic>> getValue() {
-    // TODO: implement getValue
-    throw UnimplementedError();
+    return questions.map((e) => e.toJson()).toList();
   }
 
   @override
   int getLength() {
-    // TODO: implement getLength
-    throw UnimplementedError();
+    return questions.length;
   }
+
+  @override
+  String get fieldName => fname;
 }

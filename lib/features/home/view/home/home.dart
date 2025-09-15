@@ -3,6 +3,9 @@ import 'package:ecd/common/cliper/custom_cliper.dart';
 import 'package:ecd/common/header/header.dart';
 import 'package:ecd/common/icons/logo/icon_wrapper/icon_wrappe.dart';
 import 'package:ecd/common/icons/logo/logo.dart';
+import 'package:ecd/features/auth/controller/login/controller.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/view/attendance_list.dart';
+import 'package:ecd/features/ecd_management/monthly_visit/view/monthly_visit_list.dart';
 import 'package:ecd/features/home/controller/drawer/drawer_controller.dart';
 import 'package:ecd/features/home/controller/home_controller.dart';
 import 'package:ecd/features/home/view/drawer/drawer.dart';
@@ -18,21 +21,32 @@ class HomePage extends StatelessWidget {
   HomePage({Key? key}) : super(key: key);
 
   final homeController = Get.put(HomeController());
+  final AuthController authController = Get.find();
   final drawerController = Get.put(AsideDrawerController());
   //floating action quick access
   final List<FabMenuItem> _menuItems = [
     FabMenuItem(
-        icon: Icons.add, label: "Parenting Session record", onTap: () => {}),
-    FabMenuItem(
-        icon: Icons.add, label: "session quality Record", onTap: () => {}),
-    FabMenuItem(
-        icon: Iconsax.wallet1,
+        icon: Iconsax.empty_wallet,
         label: "SHG monthly financial status",
         onTap: () => {}),
     FabMenuItem(
-        icon: Iconsax.people,
+        icon: Iconsax.clock,
         label: "SHG meeting minutes Record",
         onTap: () => {}),
+    FabMenuItem(
+        icon: Iconsax.profile_2user,
+        label: "Parenting Session record",
+        onTap: () => {}),
+    FabMenuItem(
+        icon: Iconsax.star_1, label: "session quality Record", onTap: () => {}),
+    FabMenuItem(
+        icon: Iconsax.calendar_1,
+        label: "Monthly Visit Record",
+        onTap: () => {Get.to(() => MonthlyVisit())}),
+    FabMenuItem(
+        icon: Iconsax.task_square,
+        label: "Attendance Record",
+        onTap: () => {Get.to(() => AttendancesList())}),
   ];
 
   @override
@@ -45,7 +59,7 @@ class HomePage extends StatelessWidget {
     const double fabSize = 56;
 
     return Scaffold(
-      endDrawer: const RightAsideDrawer(),
+      endDrawer: RightAsideDrawer(),
       key: drawerController.scaffoldKey,
       body: Stack(
         children: [
@@ -113,7 +127,8 @@ class HomePage extends StatelessWidget {
                                   style:
                                       Theme.of(context).textTheme.bodyMedium),
                               const SizedBox(height: 8),
-                              Text("Abebe Tesfaye",
+                              Text(
+                                  "${authController.user.value?['fullName'] ?? authController.user.value?['firstName']}",
                                   style: Theme.of(context)
                                       .textTheme
                                       .headlineLarge),
