@@ -2,6 +2,7 @@ import 'package:ecd/features/ecd_management/attendance_tracking/view/attendance_
 import 'package:ecd/features/ecd_management/center_administration/view/center_administration.dart';
 import 'package:ecd/features/ecd_management/child_profile/view/child_profile_list.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/view/monthly_visit_list.dart';
+import 'package:ecd/features/parenting_sessions/facilitators/view/parenting_facilitator_list.dart';
 import 'package:ecd/features/parenting_sessions/parenting_groups/view/parenting_group_list.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -48,7 +49,13 @@ class HomeController extends GetxController {
       "description":
           "View and manage parenting groups, facilitators, group members, sessions and sessions quality.",
       "items": [
-        {"icon": Iconsax.user, "title": "Facilitators", "onTap": () {}},
+        {
+          "icon": Iconsax.user,
+          "title": "Facilitators",
+          "onTap": () {
+            Get.to(() => ParentingFacilitator());
+          }
+        },
         {
           "icon": Iconsax.profile_2user,
           "title": "Parenting Groups",
