@@ -14,7 +14,7 @@ class AuthController extends GetxController {
   var isLoading = false.obs;
   var obscurePassword = true.obs;
 
-  var user = Rxn<Map<String, dynamic>>(); // hold user info
+  var user = Rxn<Map<String, dynamic>>();
   final storage = GetStorage();
 
   @override
@@ -62,11 +62,19 @@ class AuthController extends GetxController {
 
       if (res['message'] == "Logged In") {
         // fetch extra user info after login
-        final userInfo =
+        final loggedUser =
             await ApiService().get("/method/frappe.auth.get_logged_user");
+
+        final userName = loggedUser['message'];
+        final userInfo =
+            (await ApiService().get("/resource/User/$userName"))['data'];
+        debugPrint("User Info: $userInfo");
+
         _saveUser({
-          "username": userInfo["message"],
+          "username": userInfo["username"],
           "roles": userInfo["roles"],
+          "firstName": userInfo["first_name"],
+          "fullName": userInfo["full_name"],
           "email": emailCtrl.text.trim(),
         });
 
