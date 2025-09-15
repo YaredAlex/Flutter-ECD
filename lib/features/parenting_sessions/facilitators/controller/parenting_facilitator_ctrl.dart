@@ -1,6 +1,7 @@
 import 'package:ecd/common/bottom_sheet/fillter_sheet.dart';
 import 'package:ecd/features/parenting_sessions/facilitators/model/parenting_facilitator_model.dart';
 import 'package:ecd/utils/mixin_consumer/base_list_controller.dart';
+import 'package:ecd/utils/services/api_service.dart';
 
 class ParentingFacilitatorController
     extends BaseListController<ParentingFacilitatorModel> {
@@ -21,6 +22,19 @@ class ParentingFacilitatorController
     return data
         .map((json) => ParentingFacilitatorModel.fromJson(json))
         .toList();
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> fetchDocData({String? doc}) async {
+    var res = await ApiService()
+        .get("/resource/${doc ?? docType}", params: {"fields": '["*"]'});
+    // debugPrint("fetch result is $res");
+    // debugPrint("Data => docData ${res['data'].length}");
+    List<dynamic> rawFields = res['data'];
+    List<Map<String, dynamic>> data =
+        rawFields.map((e) => Map<String, dynamic>.from(e)).toList();
+
+    return Future.value(data);
   }
 
   @override
