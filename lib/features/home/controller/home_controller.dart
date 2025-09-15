@@ -2,6 +2,7 @@ import 'package:ecd/features/ecd_management/attendance_tracking/view/attendance_
 import 'package:ecd/features/ecd_management/center_administration/view/center_administration.dart';
 import 'package:ecd/features/ecd_management/child_profile/view/child_profile_list.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/view/monthly_visit_list.dart';
+import 'package:ecd/features/parenting_sessions/parenting_groups/view/parenting_group_list.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -51,16 +52,18 @@ class HomeController extends GetxController {
         {
           "icon": Iconsax.profile_2user,
           "title": "Parenting Groups",
-          "onTap": () {}
+          "onTap": () {
+            Get.to(() => ParentingGroups());
+          }
         },
         {"icon": Iconsax.people, "title": "Group Members", "onTap": () {}},
         {"icon": Iconsax.note_1, "title": "Sessions", "onTap": () {}},
       ]
     },
     {
-      "title": "Parenting Sessions",
+      "title": "SHG Management",
       "description":
-          "View and manage parenting groups, facilitators, group members, sessions and sessions quality.",
+          "View and manage SHG groups, members, monthly financial status and meeting minutes.",
       "items": [
         {"icon": Iconsax.people, "title": "SHG Administration", "onTap": () {}},
         {"icon": Iconsax.user, "title": "Member", "onTap": () {}},

@@ -78,7 +78,6 @@ class FormLayoutController extends GetxController {
   }
 
   void initCustomFieldsValue(String fieldname, FormValueView formValueView) {
-    debugPrint("Initializing custom field: $fieldname");
     if (!fieldValues.containsKey(fieldname)) {
       fieldValues[fieldname] = formValueView.obs();
     }
@@ -108,9 +107,6 @@ class FormLayoutController extends GetxController {
         curve: Curves.easeInOut,
       );
     }
-    //You need to detach
-
-    debugPrint("current.value => ${current.value}");
   }
 
   void movePrev() {
@@ -165,6 +161,7 @@ class FormLayoutController extends GetxController {
       final values = fieldValues.map(
           (key, value) => MapEntry(key, value is Rx ? value.value : value));
       String res = await formContentController.onSubmit(values);
+      Get.back(); //close the form
     } catch (e) {
       PopupService.showError(
         title: "Failed",
