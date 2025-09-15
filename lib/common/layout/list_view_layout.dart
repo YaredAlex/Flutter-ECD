@@ -31,7 +31,7 @@ class ListContentLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final drawerController = Get.put(AsideDrawerController(), tag: tag);
     return Scaffold(
-      endDrawer: const RightAsideDrawer(),
+      endDrawer: RightAsideDrawer(),
       key: drawerController.scaffoldKey,
       backgroundColor: CColors.backgroudPrimary,
       appBar: AppBarWithSearch(

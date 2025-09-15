@@ -18,7 +18,7 @@ class ScaffoldWithDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      endDrawer: const RightAsideDrawer(),
+      endDrawer: RightAsideDrawer(),
       key: drawerController.scaffoldKey,
       backgroundColor: backgroundColor,
       appBar: appBar,
