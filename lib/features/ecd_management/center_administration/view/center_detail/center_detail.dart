@@ -1,9 +1,11 @@
 import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/center_administration/model/center_detail.dart';
+import 'package:ecd/features/ecd_management/center_administration/view/create_center/create_center.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class CenterDetail extends StatelessWidget {
@@ -21,6 +23,12 @@ class CenterDetail extends StatelessWidget {
       titleIcon: Iconsax.shop,
       title: center.centerName,
       address: center.getAddress(),
+      onDelete: () {},
+      onEdit: () {
+        Get.to(() => CreateCenter(
+              initialValue: center,
+            ));
+      },
       content: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

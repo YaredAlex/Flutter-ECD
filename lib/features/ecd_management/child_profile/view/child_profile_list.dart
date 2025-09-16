@@ -18,7 +18,7 @@ class ChildProfileList extends StatelessWidget {
       onSearch: childListController.onSearch,
       showFilter: childListController.showFilter,
       showSort: childListController.showSort,
-      onCreateNew: () => Get.to(() => ChildRegistrationPage()),
+      onCreateNew: () => Get.to(() => AddChild()),
       content: Expanded(
         child: RefreshIndicator(
           onRefresh: childListController.refresh,

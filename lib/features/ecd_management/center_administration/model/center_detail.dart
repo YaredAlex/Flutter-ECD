@@ -1,4 +1,6 @@
-class CenterDetailModel {
+import 'package:ecd/common/abstact_base/base_model.dart';
+
+class CenterDetailModel extends BaseModel {
   final String name;
   final String centerName;
   final String? status;
@@ -53,6 +55,7 @@ class CenterDetailModel {
     );
   }
 
+  @override
   Map<String, dynamic> toJson() => {
         'name': name,
         'center_name': centerName,

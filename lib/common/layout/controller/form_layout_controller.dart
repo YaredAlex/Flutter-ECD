@@ -70,9 +70,13 @@ class FormLayoutController extends GetxController {
 
   /// This initialization happens when DynamicForm is created!
   void initFieldsValue(List<Field> fields) {
+    Map<String, dynamic> initalData =
+        formContentController.initialValue?.toJson() ?? {};
     for (final f in fields) {
       if (!fieldValues.containsKey(f.fieldname)) {
-        fieldValues[f.fieldname] = Rxn<dynamic>();
+        fieldValues[f.fieldname] = initalData[f.fieldname] != null
+            ? initalData[f.fieldname].obs
+            : Rxn<dynamic>();
       }
     }
   }

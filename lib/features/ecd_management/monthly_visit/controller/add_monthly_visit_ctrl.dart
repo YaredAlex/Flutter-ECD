@@ -1,4 +1,5 @@
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
+import 'package:ecd/common/abstact_base/base_model.dart';
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/model/visit_list_model.dart';
@@ -10,7 +11,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddMonthlyVisitController extends BaseFormController {
-  AddMonthlyVisitController() {
+  BaseModel? model;
+  AddMonthlyVisitController({this.model}) {
+    initialValue = model;
     init();
   }
 

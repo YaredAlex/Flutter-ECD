@@ -5,11 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddAttendanceRecord extends StatelessWidget {
-  const AddAttendanceRecord({super.key});
+  final AttendanceModel? initialValues;
+  const AddAttendanceRecord({super.key, this.initialValues});
 
   @override
   Widget build(BuildContext context) {
-    final ctrl = Get.put(AttendanceRecordController());
+    final ctrl =
+        Get.put(AttendanceRecordController(initialValues: initialValues));
     return AttendanceLayout<ChildAttendanceModel>(
       formTitle: "Add Attendance Record",
       attendanceContentController: ctrl,

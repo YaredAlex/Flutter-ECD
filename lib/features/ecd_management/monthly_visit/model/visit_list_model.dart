@@ -1,18 +1,18 @@
 import 'package:ecd/common/abstact_base/base_model.dart';
 import 'package:uuid/uuid.dart';
 
-class VisitModel {
-  final String centerName; // Link
-  final DateTime? visitDate; // Date
-  final String recordedBy; // Link
-  final String coordinatorName; // Link
-  final String gpsLocationOfVisit; // Geolocation (can also be LatLng if parsed)
-  final String template; // Link
-  final List<QuestionModel> questions; // Table
-  final List<PhotoModel> photos; // Table
-  final String overallStatus; // Select
-  final double score; // Percent
-  final String name; // Document ID
+class VisitModel extends BaseModel {
+  final String centerName;
+  final DateTime? visitDate;
+  final String recordedBy;
+  final String coordinatorName;
+  final String gpsLocationOfVisit;
+  final String template;
+  final List<QuestionModel> questions;
+  final List<PhotoModel> photos;
+  final String overallStatus;
+  final double score;
+  final String name;
 
   VisitModel({
     required this.centerName,
@@ -54,6 +54,7 @@ class VisitModel {
     );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     return {
       'center_name': centerName,

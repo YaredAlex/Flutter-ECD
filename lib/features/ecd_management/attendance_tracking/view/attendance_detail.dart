@@ -1,6 +1,7 @@
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_detail_controller.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/model/attendace_model.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/view/add_attendance_record.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/child_attendance_card.dart';
 import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
@@ -26,6 +27,12 @@ class AttendanceDetail extends StatelessWidget {
       title: attendance.ecdCenter,
       calender: DeviceUtils.dateFormat(attendance.date),
       submittedBy: attendance.submittedBy,
+      onDelete: () {},
+      onEdit: () {
+        Get.to(() => AddAttendanceRecord(
+              initialValues: attendance,
+            ));
+      },
       content: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

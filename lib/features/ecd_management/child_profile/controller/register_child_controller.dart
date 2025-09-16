@@ -1,11 +1,14 @@
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
+import 'package:ecd/common/abstact_base/base_model.dart';
 import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/utils/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class RegisterChildController extends BaseFormController {
-  RegisterChildController() {
+class AddChildController extends BaseFormController {
+  BaseModel? model;
+  AddChildController({this.model}) {
+    initialValue = model;
     init();
   }
 

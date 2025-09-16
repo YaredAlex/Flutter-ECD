@@ -1,6 +1,7 @@
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/controller/visit_detail_controller.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/model/visit_list_model.dart';
+import 'package:ecd/features/ecd_management/monthly_visit/view/add_monthly_visit.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/view/grouped_question.dart';
 import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +26,10 @@ class VisitDetail extends StatelessWidget {
       title: visit.centerName,
       calender: DeviceUtils.dateFormat(visit.visitDate ?? DateTime.now()),
       submittedBy: visit.recordedBy,
+      onDelete: () {},
+      onEdit: () {
+        Get.to(() => AddMonthlyVisit());
+      },
       content: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

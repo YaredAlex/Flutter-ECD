@@ -12,6 +12,8 @@ class DetailViewLayout extends StatelessWidget {
   final String? centerName;
   final String? calender;
   final String? submittedBy;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
   DetailViewLayout(
       {required this.title,
       this.address,
@@ -19,7 +21,9 @@ class DetailViewLayout extends StatelessWidget {
       required this.titleIcon,
       this.centerName,
       this.calender,
-      this.submittedBy});
+      this.submittedBy,
+      required this.onEdit,
+      required this.onDelete});
   @override
   Widget build(BuildContext context) {
     return Scaffold(

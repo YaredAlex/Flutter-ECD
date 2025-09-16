@@ -9,7 +9,10 @@ import 'package:get/get.dart';
 
 class AttendanceRecordController
     extends BaseAttendanceController<ChildAttendanceModel> {
-  AttendanceRecordController() {
+  final AttendanceModel? initialValues;
+  AttendanceRecordController({
+    this.initialValues,
+  }) {
     init();
   }
 

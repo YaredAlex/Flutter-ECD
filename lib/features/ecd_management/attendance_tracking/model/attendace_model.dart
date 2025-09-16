@@ -1,10 +1,10 @@
 class AttendanceModel {
   final String name;
-  final String ecdCenter; // Link
-  final List<ChildAttendanceModel> child; // Table
-  final DateTime date; // Date
-  final String submittedBy; // Link
-  final String? remark; // Small Text
+  final String ecdCenter;
+  final List<ChildAttendanceModel> child;
+  final DateTime date;
+  final String submittedBy;
+  final String? remark;
 
   AttendanceModel({
     required this.name,

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:ecd/common/abstact_base/any_form_controller.dart';
+import 'package:ecd/common/abstact_base/base_model.dart';
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
@@ -21,7 +22,7 @@ abstract class BaseFormController extends AnyFormController
         FieldSerializerMixin {
   List<List<dynamic>> tabs = [];
   List<String> stepTitles = [];
-
+  BaseModel? initialValue;
   void populateTabs(int index, RxMap<String, dynamic> fieldValues);
 
   Future<void> init() async {

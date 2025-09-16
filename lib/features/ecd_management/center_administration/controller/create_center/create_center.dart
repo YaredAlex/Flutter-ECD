@@ -1,4 +1,5 @@
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
+import 'package:ecd/common/abstact_base/base_model.dart';
 import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/utils/parser/field.dart';
@@ -6,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide FormData, MultipartFile;
 
 class CreateCenterController extends BaseFormController {
-  CreateCenterController() {
+  BaseModel? model;
+  CreateCenterController({this.model}) {
+    initialValue = model;
     init();
   }
 

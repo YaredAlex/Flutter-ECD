@@ -1,6 +1,7 @@
+import 'package:ecd/common/abstact_base/base_model.dart';
 import 'package:flutter/material.dart';
 
-class ChildProfileModel {
+class ChildProfileModel extends BaseModel {
   final String name;
   final String centerName;
 
@@ -113,6 +114,39 @@ class ChildProfileModel {
       attachBirthCertificate: json['attach_birth_certificate'],
       onTap: onTap,
     );
+  }
+  @override
+  Map<String, dynamic> toJson() {
+    return {
+      'name': name,
+      'center_name': centerName,
+      'child_full_name': childFullName,
+      'date_of_birth': dateOfBirth?.toIso8601String(),
+      'sex': sex,
+      'age': age,
+      'enrollment_date': enrollmentDate?.toIso8601String(),
+      'child_status': childStatus,
+      'father_name': fatherName,
+      'father_contact': fatherContact,
+      'father_occupation': fatherOccupation,
+      'father_education': fatherEducation,
+      'mother_name': motherName,
+      'mother_age': motherAge,
+      'mother_occupation': motherOccupation,
+      'mother_contact': motherContact,
+      'mother_education': motherEducation,
+      'house_number': houseNumber,
+      'zone': zone,
+      'region': region,
+      'kebele': kebele,
+      'woreda': woreda,
+      'vaccination_at_birth': vaccinationAtBirth,
+      'attach_vaccination_card': attachVaccinationCard,
+      'has_special_needs': hasSpecialNeeds,
+      'specify_special_need': specifySpecialNeed,
+      'birth_certificate_available': birthCertificateAvailable,
+      'attach_birth_certificate': attachBirthCertificate,
+    };
   }
 
   ChildProfileModel copyWith({

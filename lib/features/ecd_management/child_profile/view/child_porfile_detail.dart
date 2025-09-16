@@ -1,7 +1,9 @@
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/child_profile/model/child_profile.dart';
+import 'package:ecd/features/ecd_management/child_profile/view/add_child.dart';
 import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class ChildProfileDetail extends StatelessWidget {
@@ -53,6 +55,12 @@ class ChildProfileDetail extends StatelessWidget {
         titleIcon: Iconsax.emoji_happy,
         title: child.childFullName,
         address: child.getAddress(),
+        onDelete: () {},
+        onEdit: () {
+          Get.to(() => AddChild(
+                initialValue: child,
+              ));
+        },
         content: Column(
           children: [
             ListView.separated(
