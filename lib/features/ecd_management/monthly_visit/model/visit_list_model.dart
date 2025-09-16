@@ -118,6 +118,17 @@ class QuestionModel extends BaseModel {
       recommendedAction: json['recommended_action'],
     );
   }
+
+  QuestionModel copyWith(Map<String, dynamic> val) {
+    return QuestionModel(
+      id: id,
+      question: question,
+      response: val['response'] ?? response,
+      category: category,
+      remarks: val['remarks'] ?? remarks,
+      recommendedAction: val['recommended_action'] ?? recommendedAction,
+    );
+  }
 }
 
 class PhotoModel {

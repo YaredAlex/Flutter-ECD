@@ -6,13 +6,13 @@ import 'package:get/get.dart';
 class GroupedQuestions extends StatelessWidget {
   final List<QuestionModel> questions;
   final bool editable;
-  const GroupedQuestions({
+  GroupedQuestions({
     super.key,
     required this.questions,
     this.editable = false,
   });
   final itemGap = 16.0;
-  @override
+  final ctrl = Get.put(QuestionController());
   @override
   Widget build(BuildContext context) {
     final Map<String, List<QuestionModel>> grouped = {};
@@ -20,7 +20,7 @@ class GroupedQuestions extends StatelessWidget {
       grouped.putIfAbsent(q.category, () => []).add(q);
     }
 
-    final ctrl = Get.put(QuestionController());
+    ctrl.initFormValue(questions);
 
     return ListView.separated(
       separatorBuilder: (context, index) => SizedBox(height: itemGap),
@@ -51,7 +51,7 @@ class GroupedQuestions extends StatelessWidget {
             // List of questions under category
             ...items.map((q) => Obx(() {
                   final response =
-                      ctrl.responses[q.id]?["response"] ?? q.response;
+                      ctrl.responses[q.id]?.value.response ?? q.response;
 
                   return Container(
                     padding: const EdgeInsets.all(12),
@@ -91,7 +91,8 @@ class GroupedQuestions extends StatelessWidget {
                                     groupValue: response,
                                     onChanged: editable
                                         ? (val) => ctrl.updateResponse(
-                                            q, {"response": val})
+                                            ctrl.responses[q.id]!,
+                                            {"response": val})
                                         : null,
                                   ),
                                   const Text("Yes"),
@@ -106,7 +107,8 @@ class GroupedQuestions extends StatelessWidget {
                                     groupValue: response,
                                     onChanged: editable
                                         ? (val) => ctrl.updateResponse(
-                                            q, {"response": val})
+                                            ctrl.responses[q.id]!,
+                                            {"response": val})
                                         : null,
                                   ),
                                   const Text("Partially"),
@@ -121,7 +123,8 @@ class GroupedQuestions extends StatelessWidget {
                                     groupValue: response,
                                     onChanged: editable
                                         ? (val) => ctrl.updateResponse(
-                                            q, {"response": val})
+                                            ctrl.responses[q.id]!,
+                                            {"response": val})
                                         : null,
                                   ),
                                   const Text("No"),
@@ -140,13 +143,13 @@ class GroupedQuestions extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         TextField(
-                          controller: TextEditingController(text: q.remarks),
+                          controller: ctrl.remarkControllers[q.id],
                           readOnly: !editable,
                           maxLines: 5,
                           onChanged: editable
                               ? (val) => ctrl.updateResponse(
-                                    q,
-                                    {"remark": val},
+                                    ctrl.responses[q.id]!,
+                                    {"remarks": val},
                                   )
                               : null,
                           decoration:
@@ -162,13 +165,12 @@ class GroupedQuestions extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         TextField(
-                          controller:
-                              TextEditingController(text: q.recommendedAction),
+                          controller: ctrl.recommendedActionControllers[q.id],
                           readOnly: !editable,
                           maxLines: 5,
                           onChanged: editable
                               ? (val) => ctrl.updateResponse(
-                                    q,
+                                    ctrl.responses[q.id]!,
                                     {"recommended_action": val},
                                   )
                               : null,

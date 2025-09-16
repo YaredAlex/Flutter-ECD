@@ -56,12 +56,12 @@ class AddMonthlyVisitController extends BaseFormController {
         }
         String fieldName =
             tabs[1].isNotEmpty ? (tabs[1][1] as Field).fieldname : "questions";
-        // debugPrint("Data => questions $questions");
+        debugPrint("Data => questions $questions");
         VisitQuestion visitQuestion = VisitQuestion(
             fname: fieldName,
             items: questions.expand((e) => e).toList(),
             fromJson: QuestionModel.fromJson);
-        debugPrint("${visitQuestion.questions}");
+        // debugPrint("${visitQuestion.questions}");
         //setting tabs
         setTabsVal(index: 1, val: <VisitQuestion>[visitQuestion]);
       } catch (e) {
