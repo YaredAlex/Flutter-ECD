@@ -147,6 +147,7 @@ class FormLayoutController extends GetxController {
   }
 
   void onSubmit() async {
+    if (!(currentFormKey!.currentState?.validate() ?? false)) return;
     isSubmitting.value = true;
     // debugPrint("from form controller $fieldValues");
     final sub = await showConfirmationDialog(
@@ -161,7 +162,7 @@ class FormLayoutController extends GetxController {
       final values = fieldValues.map(
           (key, value) => MapEntry(key, value is Rx ? value.value : value));
       String res = await formContentController.onSubmit(values);
-      Get.back(); //close the form
+      Get.back();
     } catch (e) {
       PopupService.showError(
         title: "Failed",

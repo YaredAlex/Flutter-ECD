@@ -111,7 +111,8 @@ class ApiService {
 
   Options _detectContentType(dynamic data) {
     if (data is FormData) {
-      return Options(headers: {"Content-Type": "multipart/form-data"});
+      debugPrint("Detected multipart/form-data $data");
+      return Options(method: "POST");
     }
     return Options(headers: {"Content-Type": "application/json"});
   }

@@ -1,10 +1,9 @@
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
-import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/form/view/photo_form.dart';
+import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/utils/parser/field.dart';
-import 'package:ecd/utils/services/api_service.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:get/get.dart' hide FormData, MultipartFile;
 
 class CreateCenterController extends BaseFormController {
   CreateCenterController() {
@@ -18,21 +17,12 @@ class CreateCenterController extends BaseFormController {
   String get storageKey => "ECD Center Form";
   @override
   Future<String> onSubmit(Map<String, dynamic> fieldValues) async {
-    try {
-      final values = fieldValues.map(
-          (key, value) => MapEntry(key, value is Rx ? value.value : value));
-      for (String key in values.keys) {
-        if (values[key] is FormValueView) {
-          values[key] = (values[key] as FormValueView).getValue();
-        }
-      }
-      debugPrint("Create center Submitting values : $values");
-      final res = await ApiService().post("/resource/$docType", data: values);
-      return "success";
-    } catch (e) {
-      debugPrint.printError(info: "$e");
-      rethrow;
-    } finally {}
+    await submitFormWithFile(fieldValues);
+    PopupService.showSuccess(
+      title: "Success",
+      message: "ECD Center created successfully",
+    );
+    return "success";
   }
 
   fetchPhotoForm(RxMap<String, dynamic> fieldValues, int index) async {

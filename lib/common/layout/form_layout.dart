@@ -131,9 +131,9 @@ class Actions extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    if (index > 0) {
-      return Row(
-        children: [
+    return Row(
+      children: [
+        if (index > 0)
           Expanded(
             child: Row(
               children: [
@@ -164,60 +164,39 @@ class Actions extends StatelessWidget {
               ],
             ),
           ),
+        if (index > 0)
           const SizedBox(
             width: 16,
           ),
-          Expanded(
-            child: ElevatedButton(
-              onPressed: isSubmitting
-                  ? null
-                  : () {
-                      index == ctrl.stepTitles.length - 1
-                          ? ctrl.onSubmit()
-                          : ctrl.moveNext();
-                    },
-              child: isSubmitting || isLoading
-                  ? const SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation(Colors.white)),
-                    )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(index == ctrl.stepTitles.length - 1
-                            ? "Submit"
-                            : "Next"),
-                        const SizedBox(
-                          width: 8,
-                        ),
-                        const Icon(Iconsax.arrow_right_1)
-                      ],
-                    ),
-            ),
-          ),
-        ],
-      );
-    }
-    return Row(
-      children: [
         Expanded(
           child: ElevatedButton(
-            onPressed: () {
-              ctrl.moveNext();
-            },
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text("Next"),
-                SizedBox(
-                  width: 8,
-                ),
-                Icon(Iconsax.arrow_right_1)
-              ],
-            ),
+            onPressed: isSubmitting
+                ? null
+                : () {
+                    index == ctrl.stepTitles.length - 1
+                        ? ctrl.onSubmit()
+                        : ctrl.moveNext();
+                  },
+            child: isSubmitting || isLoading
+                ? const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        valueColor: AlwaysStoppedAnimation(Colors.white)),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(index == ctrl.stepTitles.length - 1
+                          ? "Submit"
+                          : "Next"),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      const Icon(Iconsax.arrow_right_1)
+                    ],
+                  ),
           ),
         ),
       ],

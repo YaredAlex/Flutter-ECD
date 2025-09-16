@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
+import 'package:get/get.dart' hide FormData, MultipartFile;
 
 class PhotoController extends GetxController {
   final selectedFiles = <File>[].obs;
@@ -26,14 +26,15 @@ class PhotoController extends GetxController {
     initialImages.removeAt(index);
   }
 
-  List<http.MultipartFile> toMultipartFiles(String fieldName) {
-    return selectedFiles
-        .map((file) => http.MultipartFile.fromBytes(
-              fieldName,
-              file.readAsBytesSync(),
-              filename: file.path.split('/').last,
-            ))
-        .toList();
+  List<FormData> toMultipartFiles(String fieldName, List<File> selectedFiles) {
+    return selectedFiles.map((file) {
+      return FormData.fromMap({
+        fieldName: MultipartFile.fromBytes(
+          file.readAsBytesSync(),
+          filename: file.path.split('/').last,
+        ),
+      });
+    }).toList();
   }
 }
 
@@ -176,22 +177,39 @@ class PhotoForm extends FormValueView {
     result.addAll(controller.initialImages.map((url) => {
           "fieldname": fieldName,
           "type": "url",
-          "value": url,
+          "file": url,
+          "is_private": 1,
         }));
 
     // Newly selected → prepare Multipart files
-    result.addAll(controller.selectedFiles.map((file) => {
-          "fieldname": fieldName,
-          "type": "file",
-          "value": http.MultipartFile.fromBytes(
-            fieldName,
-            file.readAsBytesSync(),
-            filename: file.path.split("/").last,
-          ),
-        }));
+    final fileFutures = controller.selectedFiles.map((file) {
+      final filename = file.path.split('/').last;
+
+      return {
+        "fieldname": fieldName,
+        "type": "file",
+        "file": file,
+      };
+    }).toList();
+
+    result.addAll(fileFutures);
 
     return result;
   }
+
+// FormData createFormDataWithFile(File file, {bool isPrivate = false}) {
+//   // Extract filename
+//   final filename = file.path.split('/').last;
+
+//   // Create FormData
+//   return FormData.fromMap({
+//     'file': MultipartFile.fromFileSync(
+//       file.path,
+//       filename: filename,
+//     ),
+//     'file_name': filename,
+//   });
+// }
 
   @override
   int getLength() {
