@@ -21,6 +21,8 @@ class ParentingGroupDetail extends StatelessWidget {
       titleIcon: Iconsax.profile_2user,
       title: group.groupName,
       address: group.getAddress(),
+      onDelete: () {},
+      onEdit: () {},
       content: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

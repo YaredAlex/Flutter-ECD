@@ -1,4 +1,5 @@
 import 'package:ecd/common/layout/detail_layout.dart';
+import 'package:ecd/features/ecd_management/child_profile/controller/child_profile_edit.dart';
 import 'package:ecd/features/ecd_management/child_profile/model/child_profile.dart';
 import 'package:ecd/features/ecd_management/child_profile/view/add_child.dart';
 import 'package:ecd/utils/device/device_util.dart';
@@ -58,7 +59,7 @@ class ChildProfileDetail extends StatelessWidget {
         onDelete: () {},
         onEdit: () {
           Get.to(() => AddChild(
-                initialValue: child,
+                childEdit: ChildProfileEdit.fromModel(child),
               ));
         },
         content: Column(

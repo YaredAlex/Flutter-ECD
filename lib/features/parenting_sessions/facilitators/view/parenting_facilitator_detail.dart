@@ -2,7 +2,6 @@ import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/parenting_sessions/facilitators/model/parenting_facilitator_model.dart';
 import 'package:ecd/features/parenting_sessions/parenting_groups/model/parenting_groups.dart';
 import 'package:ecd/utils/device/colors.dart';
-import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -21,6 +20,8 @@ class ParentingFacilitatorDetail extends StatelessWidget {
       titleIcon: Iconsax.user,
       title: facilitator.fullName,
       address: facilitator.assignedCenter ?? "-",
+      onDelete: () {},
+      onEdit: () {},
       content: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
