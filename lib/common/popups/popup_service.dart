@@ -5,19 +5,17 @@ import 'popup_message.dart';
 class PopupService {
   PopupService._();
 
-  static Future<void> show({
+  static Future<bool?> show({
     required String title,
     String message = '',
     bool success = true,
     Duration duration = const Duration(seconds: 2),
     bool barrierDismissible = true,
-    bool showCloseButton = true,
+    bool showCloseButton = false,
     VoidCallback? onDismiss,
   }) async {
-    // If a dialog is already open, close it first (optional).
-    // We use rootNavigator to ensure dialog pops the top-most
     try {
-      await Get.dialog(
+      return await Get.dialog<bool>(
         PopupMessage(
           title: title,
           message: message,
@@ -30,11 +28,11 @@ class PopupService {
         name: 'popup_message',
       );
     } catch (e) {
-      // ignore if calling while another transition is in progress
+      return null;
     }
   }
 
-  static Future<void> showSuccess({
+  static Future<bool?> showSuccess({
     required String title,
     String message = '',
     Duration duration = const Duration(seconds: 2),
@@ -51,7 +49,7 @@ class PopupService {
         onDismiss: onDismiss,
       );
 
-  static Future<void> showError({
+  static Future<bool?> showError({
     required String title,
     String message = '',
     Duration duration = const Duration(seconds: 2),

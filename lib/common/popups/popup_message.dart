@@ -1,3 +1,4 @@
+import 'package:ecd/utils/device/colors.dart';
 import 'package:flutter/material.dart';
 
 class PopupMessage extends StatelessWidget {
@@ -18,10 +19,9 @@ class PopupMessage extends StatelessWidget {
     this.onDismiss,
   }) : super(key: key);
 
-  void _close(BuildContext context) {
-    // pop the dialog
+  void _close(BuildContext context, [bool? result]) {
     if (Navigator.of(context, rootNavigator: true).canPop()) {
-      Navigator.of(context, rootNavigator: true).pop();
+      Navigator.of(context, rootNavigator: true).pop(result);
     }
     onDismiss?.call();
   }
@@ -29,9 +29,8 @@ class PopupMessage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final icon = success ? Icons.check_circle_outline : Icons.error_outline;
-    final color = success ? Colors.green : Colors.red;
+    final color = success ? CColors.primary : CColors.stateError;
 
-    // PopScope replaces WillPopScope in Flutter 3.12+
     return PopScope(
       canPop: true,
       onPopInvoked: (didPop) {
@@ -49,9 +48,10 @@ class PopupMessage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: const [
                   BoxShadow(
-                      color: Colors.black26,
-                      blurRadius: 12,
-                      offset: Offset(0, 6))
+                    color: Colors.black26,
+                    blurRadius: 12,
+                    offset: Offset(0, 6),
+                  )
                 ],
               ),
               child: Column(
@@ -63,7 +63,9 @@ class PopupMessage extends StatelessWidget {
                     title,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.w600),
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   if (message.isNotEmpty) ...[
                     const SizedBox(height: 8),
@@ -75,13 +77,13 @@ class PopupMessage extends StatelessWidget {
                   ],
                   const SizedBox(height: 14),
                   Row(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      if (showCloseButton)
-                        ElevatedButton(
-                          onPressed: () => _close(context),
-                          child: const Text('Close'),
-                        ),
+                      const SizedBox(width: 12),
+                      ElevatedButton(
+                        onPressed: () => _close(context, true),
+                        child: const Text('OK'),
+                      ),
                     ],
                   )
                 ],
