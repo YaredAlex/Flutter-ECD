@@ -69,6 +69,9 @@ class VisitModel extends BaseModel {
       'score': score,
     };
   }
+
+  @override
+  String get docName => name;
 }
 
 class QuestionModel extends BaseModel {
@@ -99,6 +102,7 @@ class QuestionModel extends BaseModel {
     );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     return {
       'question': question,
@@ -107,17 +111,6 @@ class QuestionModel extends BaseModel {
       'remarks': remarks,
       'recommended_action': recommendedAction,
     };
-  }
-
-  @override
-  fromJson(Map<String, dynamic> json) {
-    return QuestionModel(
-      question: json['question'] ?? '',
-      response: json['response'] ?? '',
-      category: json['category'] ?? '',
-      remarks: json['remarks'],
-      recommendedAction: json['recommended_action'],
-    );
   }
 
   QuestionModel copyWith(Map<String, dynamic> val) {
@@ -130,6 +123,10 @@ class QuestionModel extends BaseModel {
       recommendedAction: val['recommended_action'] ?? recommendedAction,
     );
   }
+
+  @override
+  // TODO: implement docName
+  String get docName => id!;
 }
 
 class PhotoModel {

@@ -79,4 +79,7 @@ class CenterDetailModel extends BaseModel {
       kebele,
     ].where((e) => e != null && e.isNotEmpty).join(", ");
   }
+
+  @override
+  String get docName => name;
 }

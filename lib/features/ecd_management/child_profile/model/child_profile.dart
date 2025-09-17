@@ -219,4 +219,7 @@ class ChildProfileModel extends BaseModel {
   String getAddress() {
     return "${this.region ?? ""} ${this.zone ?? ""} ${this.woreda ?? ""}";
   }
+
+  @override
+  String get docName => name;
 }
