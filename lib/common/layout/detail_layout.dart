@@ -142,7 +142,7 @@ class DetailViewLayout extends StatelessWidget {
               children: [
                 Expanded(
                   child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: onEdit,
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -159,7 +159,7 @@ class DetailViewLayout extends StatelessWidget {
                 ),
                 Expanded(
                   child: OutlinedButton(
-                      onPressed: () {},
+                      onPressed: onDelete,
                       style: ElevatedButton.styleFrom(
                           side: const BorderSide(
                               color: CColors.stateError, width: 1)),
