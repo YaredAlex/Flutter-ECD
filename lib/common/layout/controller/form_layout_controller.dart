@@ -70,20 +70,21 @@ class FormLayoutController extends GetxController {
 
   /// This initialization happens when DynamicForm is created!
   void initFieldsValue(List<Field> fields) {
-    Map<String, dynamic> initalData =
-        formContentController.initialValue?.toJson() ?? {};
     for (final f in fields) {
       if (!fieldValues.containsKey(f.fieldname)) {
-        fieldValues[f.fieldname] = initalData[f.fieldname] != null
-            ? initalData[f.fieldname].obs
-            : Rxn<dynamic>();
+        fieldValues[f.fieldname] = Rxn<dynamic>();
+        formContentController.baseEdit
+            ?.populateFieldValues(f, fieldValues[f.fieldname]);
       }
     }
   }
 
   void initCustomFieldsValue(String fieldname, FormValueView formValueView) {
     if (!fieldValues.containsKey(fieldname)) {
-      fieldValues[fieldname] = formValueView.obs();
+      Rx<FormValueView> value = Rx<FormValueView>(formValueView);
+      fieldValues[fieldname] = value;
+      formContentController.baseEdit
+          ?.populateCustomFieldValue(fieldname, value);
     }
   }
 
