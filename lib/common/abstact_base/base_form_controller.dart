@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:ecd/common/abstact_base/any_form_controller.dart';
-import 'package:ecd/common/abstact_base/base_model.dart';
 import 'package:ecd/common/abstact_base/form_content.dart';
+import 'package:ecd/common/abstact_base/base_edit.dart';
 import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';
@@ -22,7 +22,7 @@ abstract class BaseFormController extends AnyFormController
         FieldSerializerMixin {
   List<List<dynamic>> tabs = [];
   List<String> stepTitles = [];
-  BaseModel? initialValue;
+  BaseEdit? baseEdit;
   void populateTabs(int index, RxMap<String, dynamic> fieldValues);
 
   Future<void> init() async {
@@ -109,12 +109,73 @@ abstract class BaseFormController extends AnyFormController
       }
     }
 
-    debugPrint("Submitting values : $values");
     //make two api calls one for center and one for photos
     final res = await ApiService().post("/resource/$docType", data: textData);
     //upload photos
     if (fileData.isNotEmpty) {
       //add doctype and docname to fileData
+      for (var document in fileData) {
+        document["doctype"] = docType;
+        document["docname"] = res["data"]["name"];
+      }
+
+      for (var document in fileData) {
+        if (document["type"] == "file" && document["file"] is File) {
+          File file = document["file"];
+          FormData formData = FormData.fromMap({
+            "fieldname": document["fieldname"],
+            "doctype": document["doctype"],
+            "docname": document["docname"],
+            "is_private": 1,
+            "file": await MultipartFile.fromFile(
+              file.path,
+              filename: file.path.split("/").last,
+            ),
+          });
+
+          await ApiService().post("/method/upload_file", data: formData);
+        } else if (document["type"] == "url" && document["file"] is String) {
+          await ApiService().post("/method/upload_file", data: {
+            "fieldname": document["fieldname"],
+            "doctype": document["doctype"],
+            "docname": document["docname"],
+            "file_url": document["file"],
+          });
+        }
+      }
+    }
+
+    return "success";
+  }
+
+  Future<String> updateFormWithFile(
+    String docName,
+    Map<String, dynamic> fieldValues,
+  ) async {
+    final values = fieldValues.map(
+      (key, value) => MapEntry(key, value is Rx ? value.value : value),
+    );
+
+    Map<String, dynamic> textData = {};
+    List<Map<String, dynamic>> fileData = [];
+
+    for (String key in values.keys) {
+      if (values[key] is FormValueView) {
+        values[key] = (values[key] as FormValueView).getValue();
+        fileData = values[key];
+      } else {
+        textData[key] = values[key];
+      }
+    }
+
+    // update the main doc
+    final res = await ApiService().put(
+      "/resource/$docType/$docName",
+      data: textData,
+    );
+
+    // upload files if any
+    if (fileData.isNotEmpty) {
       for (var document in fileData) {
         document["doctype"] = docType;
         document["docname"] = res["data"]["name"];
