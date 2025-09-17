@@ -36,4 +36,9 @@ class VisitQuestion extends FormValueView {
 
   @override
   String get fieldName => fname;
+
+  @override
+  void setValue(List<Map<String, dynamic>> val) {
+    questions = val.map((e) => QuestionModel.fromJson(e)).toList();
+  }
 }

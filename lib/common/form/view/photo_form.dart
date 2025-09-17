@@ -197,19 +197,18 @@ class PhotoForm extends FormValueView {
     return result;
   }
 
-// FormData createFormDataWithFile(File file, {bool isPrivate = false}) {
-//   // Extract filename
-//   final filename = file.path.split('/').last;
-
-//   // Create FormData
-//   return FormData.fromMap({
-//     'file': MultipartFile.fromFileSync(
-//       file.path,
-//       filename: filename,
-//     ),
-//     'file_name': filename,
-//   });
-// }
+  @override
+  void setValue(List<Map<String, dynamic>> val) {
+    controller.selectedFiles.clear();
+    controller.initialImages.clear();
+    for (var item in val) {
+      if (item["type"] == "url" && item["file"] is String) {
+        controller.initialImages.add(item["file"]);
+      } else if (item["type"] == "file" && item["file"] is File) {
+        controller.selectedFiles.add(item["file"]);
+      }
+    }
+  }
 
   @override
   int getLength() {
