@@ -7,6 +7,7 @@ import 'package:flutter/src/widgets/framework.dart';
 class VisitQuestion extends FormValueView {
   List<QuestionModel> questions = [];
   final String fname;
+  GroupedQuestions? gq;
   VisitQuestion({
     required this.fname,
     required List<Map<String, dynamic>> items,
@@ -17,16 +18,16 @@ class VisitQuestion extends FormValueView {
 
   @override
   Widget buildView(BuildContext context) {
-    GroupedQuestions gq = GroupedQuestions(
+    gq = GroupedQuestions(
       questions: questions,
       editable: true,
     );
-    return gq.build(context);
+    return gq!.build(context);
   }
 
   @override
   List<Map<String, dynamic>> getValue() {
-    return questions.map((e) => e.toJson()).toList();
+    return gq!.getQuestionsValue.map((e) => e.toJson()).toList();
   }
 
   @override

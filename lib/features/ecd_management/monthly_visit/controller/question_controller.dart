@@ -33,7 +33,7 @@ class QuestionController extends GetxController {
     debugPrint("Updating response for ${q.value.id} with $val");
 
     // Update model
-    responses[q.value.id!] = q.value.copyWith(val).obs;
+    responses[q.value.id!]?.value = q.value.copyWith(val);
 
     // Keep controllers in sync if necessary
     if (val.containsKey("remark")) {

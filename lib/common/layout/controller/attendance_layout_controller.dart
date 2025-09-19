@@ -87,11 +87,6 @@ class AttendanceLayoutController extends GetxController {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
-      // pageController.animateToPage(
-      //   current.value,
-      //   duration: const Duration(milliseconds: 300),
-      //   curve: Curves.easeInOut,
-      // );
     }
   }
 

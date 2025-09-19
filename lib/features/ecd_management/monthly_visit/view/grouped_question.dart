@@ -207,4 +207,7 @@ class GroupedQuestions extends StatelessWidget {
       ),
     );
   }
+
+  List<QuestionModel> get getQuestionsValue =>
+      ctrl.responses.values.map((v) => v.value).toList();
 }
