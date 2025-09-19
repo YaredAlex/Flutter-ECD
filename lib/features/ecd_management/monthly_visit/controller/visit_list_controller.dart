@@ -26,6 +26,36 @@ class VisitListController extends BaseListController<VisitModel> {
   }
 
   @override
+  int Function(dynamic a, dynamic b) buildComparator({
+    bool sortByDate = true,
+    bool ascending = true,
+  }) {
+    return (a, b) {
+      int result;
+      a = a as VisitModel;
+      b = b as VisitModel;
+      if (sortByDate) {
+        // Compare by date
+        if (a.visitDate != null && b.visitDate != null) {
+          result = a.visitDate!.compareTo(b.visitDate!);
+        } else if (a.visitDate == null && b.visitDate == null) {
+          result = 0;
+        } else if (a.visitDate == null) {
+          result = -1;
+        } else {
+          result = 1;
+        }
+      } else {
+        // Compare by name (case insensitive)
+        result = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      }
+
+      // Flip if descending
+      return ascending ? result : -result;
+    };
+  }
+
+  @override
   // TODO: implement getFilterFields
   List<FilterField> get getFilterFields => [
         FilterField(

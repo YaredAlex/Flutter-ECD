@@ -18,7 +18,10 @@ abstract class BaseListController<T> extends GetxController
 
   bool matchesQuery(T item, String query);
   List<FilterField> get getFilterFields;
-
+  int Function(dynamic a, dynamic b) buildComparator({
+    bool sortByDate = true,
+    bool ascending = true,
+  });
   void initializeData() async {
     List<Map<String, dynamic>> res = await getData();
     data.value = convert(res);
@@ -96,7 +99,28 @@ abstract class BaseListController<T> extends GetxController
 
     if (result != null) {
       debugPrint("Sort By: ${result.sortBy}, Order: ${result.orderBy}");
-      // Apply sorting here
+      // Sort by date ascending
+      if (result.sortBy == SortBy.alphabet &&
+          result.orderBy == OrderBy.ascending) {
+        data.sort(buildComparator(sortByDate: true, ascending: true));
+      }
+
+      // Sort by date descending
+      if (result.sortBy == SortBy.alphabet &&
+          result.orderBy == OrderBy.descending) {
+        data.sort(buildComparator(sortByDate: true, ascending: false));
+      }
+
+      // Sort by name ascending
+      if (result.sortBy == SortBy.date && result.orderBy == OrderBy.ascending) {
+        data.sort(buildComparator(sortByDate: false, ascending: true));
+      }
+
+      // Sort by name descending
+      if (result.sortBy == SortBy.date &&
+          result.orderBy == OrderBy.descending) {
+        data.sort(buildComparator(sortByDate: false, ascending: false));
+      }
     }
   }
 

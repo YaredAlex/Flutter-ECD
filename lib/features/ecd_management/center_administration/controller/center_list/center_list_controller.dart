@@ -26,6 +26,37 @@ class CenterListController extends BaseListController<CenterDetailModel> {
   }
 
   @override
+  int Function(dynamic a, dynamic b) buildComparator({
+    bool sortByDate = true,
+    bool ascending = true,
+  }) {
+    return (a, b) {
+      int result;
+      a = a as CenterDetailModel;
+      b = b as CenterDetailModel;
+      if (sortByDate) {
+        // Compare by date
+        if (a.startDate != null && b.startDate != null) {
+          result = a.startDate!.compareTo(b.startDate!);
+        } else if (a.startDate == null && b.startDate == null) {
+          result = 0;
+        } else if (a.startDate == null) {
+          result = -1;
+        } else {
+          result = 1;
+        }
+      } else {
+        // Compare by name (case insensitive)
+        result =
+            a.centerName.toLowerCase().compareTo(b.centerName.toLowerCase());
+      }
+
+      // Flip if descending
+      return ascending ? result : -result;
+    };
+  }
+
+  @override
   // TODO: implement getFilterFields
   List<FilterField> get getFilterFields => [
         FilterField(

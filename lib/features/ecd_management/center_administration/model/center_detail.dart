@@ -67,7 +67,7 @@ class CenterDetailModel extends BaseModel {
         'kebele': kebele,
         'location_description': locationDescription,
         'facilitator_name': facilitatorName,
-        'start_date': startDate?.toIso8601String(),
+        'start_date': startDate?.toString(),
         'center_photo': images,
       };
 

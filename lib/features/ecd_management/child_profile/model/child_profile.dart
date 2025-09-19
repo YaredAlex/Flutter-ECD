@@ -8,6 +8,7 @@ class ChildProfileModel extends BaseModel {
   // Child Info
   final String childFullName;
   final DateTime? dateOfBirth;
+  final DateTime? creation;
   final String sex;
   final int? age;
   final DateTime? enrollmentDate;
@@ -46,6 +47,7 @@ class ChildProfileModel extends BaseModel {
   ChildProfileModel({
     required this.name,
     required this.centerName,
+    this.creation,
     required this.childFullName,
     required this.dateOfBirth,
     required this.sex,
@@ -82,6 +84,8 @@ class ChildProfileModel extends BaseModel {
     return ChildProfileModel(
       name: json['name'] ?? '',
       centerName: json['center_name'],
+      creation:
+          json['creation'] != null ? DateTime.tryParse(json['creation']) : null,
       childFullName: json['child_full_name'],
       dateOfBirth: DateTime.tryParse(json['date_of_birth'] ?? ''),
       sex: json['sex'],
@@ -120,6 +124,7 @@ class ChildProfileModel extends BaseModel {
     return {
       'name': name,
       'center_name': centerName,
+      'creationg': creation,
       'child_full_name': childFullName,
       'date_of_birth': dateOfBirth?.toIso8601String(),
       'sex': sex,

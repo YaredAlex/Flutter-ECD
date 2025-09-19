@@ -43,6 +43,36 @@ class ParentingFacilitatorController
   }
 
   @override
+  int Function(dynamic a, dynamic b) buildComparator({
+    bool sortByDate = true,
+    bool ascending = true,
+  }) {
+    return (a, b) {
+      int result;
+      a = a as ParentingFacilitatorModel;
+      b = b as ParentingFacilitatorModel;
+      if (sortByDate) {
+        // Compare by date
+        if (a.creation != null && b.creation != null) {
+          result = a.creation!.compareTo(b.creation!);
+        } else if (a.creation == null && b.creation == null) {
+          result = 0;
+        } else if (a.creation == null) {
+          result = -1;
+        } else {
+          result = 1;
+        }
+      } else {
+        // Compare by name (case insensitive)
+        result = a.name.toLowerCase().compareTo(b.name.toLowerCase());
+      }
+
+      // Flip if descending
+      return ascending ? result : -result;
+    };
+  }
+
+  @override
   // TODO: implement getFilterFields
   List<FilterField> get getFilterFields => [
         FilterField(

@@ -15,10 +15,12 @@ class ParentingGroupModel {
 
   // Table MultiSelect
   final String? localPartners;
+  final DateTime? creation;
 
   ParentingGroupModel({
     required this.name,
     required this.groupName,
+    this.creation,
     this.status,
     this.facilitator,
     this.ecdCenter,
@@ -35,6 +37,8 @@ class ParentingGroupModel {
     return ParentingGroupModel(
       name: json['name'] ?? '',
       groupName: json['group_name'] ?? '',
+      creation:
+          json['creation'] != null ? DateTime.tryParse(json['creation']) : null,
       status: json['status'],
       facilitator: json['facilitator'],
       ecdCenter: json['ecd_center'],
@@ -54,6 +58,7 @@ class ParentingGroupModel {
     return {
       'name': name,
       'group_name': groupName,
+      'creation': creation,
       'status': status,
       'facilitator': facilitator,
       'ecd_center': ecdCenter,

@@ -103,4 +103,11 @@ class VisitDetailController extends BaseListController<QuestionModel> {
     // TODO: implement matchesQuery
     throw UnimplementedError();
   }
+
+  @override
+  int Function(dynamic a, dynamic b) buildComparator(
+      {dynamic sortByDate = true, dynamic ascending = true}) {
+    // TODO: implement buildComparator
+    throw UnimplementedError();
+  }
 }

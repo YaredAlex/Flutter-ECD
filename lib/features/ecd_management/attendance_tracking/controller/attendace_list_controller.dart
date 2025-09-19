@@ -24,6 +24,28 @@ class AttendancesListController extends BaseListController<AttendanceModel> {
   }
 
   @override
+  int Function(dynamic a, dynamic b) buildComparator({
+    bool sortByDate = true,
+    bool ascending = true,
+  }) {
+    return (a, b) {
+      int result;
+      a = a as AttendanceModel;
+      b = b as AttendanceModel;
+      if (sortByDate) {
+        // Compare by date
+        result = a.date.compareTo(b.date);
+      } else {
+        // Compare by name (case insensitive)
+        result = a.ecdCenter.toLowerCase().compareTo(b.ecdCenter.toLowerCase());
+      }
+
+      // Flip if descending
+      return ascending ? result : -result;
+    };
+  }
+
+  @override
   // TODO: implement getFilterFields
   List<FilterField> get getFilterFields => [
         FilterField(

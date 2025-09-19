@@ -70,6 +70,7 @@ class AttendanceDetailController
     return res;
   }
 
+  @override
   Future<void> deleteData(String id) async {
     try {
       showLoadingDialog(message: "Deleting...");
@@ -116,6 +117,13 @@ class AttendanceDetailController
   @override
   bool matchesQuery(ChildAttendanceModel item, String query) {
     // TODO: implement matchesQuery
+    throw UnimplementedError();
+  }
+
+  @override
+  int Function(dynamic a, dynamic b) buildComparator(
+      {dynamic sortByDate = true, dynamic ascending = true}) {
+    // TODO: implement buildComparator
     throw UnimplementedError();
   }
 }
