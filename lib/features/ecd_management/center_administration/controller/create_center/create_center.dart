@@ -33,17 +33,20 @@ class CreateCenterController extends BaseFormController {
     return "success";
   }
 
-  fetchPhotoForm(RxMap<String, dynamic> fieldValues, int index) async {
+  fetchPhotoForm(dynamic fieldValues, int index) async {
     List<FormValueView> photoTab = [];
     // tabs[index] is List<Field> and we need to get the fieldname of the first Field
-    String fieldName =
-        tabs[index].isNotEmpty ? (tabs[index][0] as Field).fieldname : "photos";
-    photoTab = [
-      PhotoForm(
-        fname: fieldName,
-        initialImages: [],
-      )
-    ];
+    if (fieldValues is RxMap<String, dynamic>) {
+      String fieldName = tabs[index].isNotEmpty
+          ? (tabs[index][0] as Field).fieldname
+          : "photos";
+      photoTab = [
+        PhotoForm(
+          fname: fieldName,
+          initialImages: [],
+        )
+      ];
+    }
 
     if (photoTab.isNotEmpty) {
       setTabsVal(index: index, val: photoTab);
@@ -51,7 +54,7 @@ class CreateCenterController extends BaseFormController {
   }
 
   @override
-  void populateTabs(int index, RxMap<String, dynamic> fieldValues) {
+  void populateTabs(int index, dynamic fieldValues) {
     if (index == 1) fetchPhotoForm(fieldValues, index);
     return;
   }

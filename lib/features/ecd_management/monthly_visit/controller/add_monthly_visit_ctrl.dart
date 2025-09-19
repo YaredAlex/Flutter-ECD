@@ -25,7 +25,7 @@ class AddMonthlyVisitController extends BaseFormController {
   String get storageKey => "ECD Monthly Visit Form";
 
   @override
-  Future<void> fetchDynamicData(RxMap<String, dynamic> fieldValues) async {
+  Future<void> fetchDynamicData(dynamic fieldValues) async {
     debugPrint("Field values changed: $fieldValues");
     if (fieldValues.containsKey("template") &&
         fieldValues["template"] != null) {
@@ -67,7 +67,9 @@ class AddMonthlyVisitController extends BaseFormController {
             fromJson: QuestionModel.fromJson);
         // debugPrint("${visitQuestion.questions}");
         //setting tabs
-        setTabsVal(index: 1, val: <VisitQuestion>[visitQuestion]);
+        if (fieldValues is RxMap<String, dynamic>) {
+          setTabsVal(index: 1, val: <VisitQuestion>[visitQuestion]);
+        }
       } catch (e) {
         showApiError("$e");
         debugPrint("Error fetching monthly visit question data: $e");
@@ -101,16 +103,19 @@ class AddMonthlyVisitController extends BaseFormController {
     } finally {}
   }
 
-  fetchPhotoForm(RxMap<String, dynamic> fieldValues, int index) async {
+  fetchPhotoForm(dynamic fieldValues, int index) async {
     List<dynamic> photoTab = [];
-    String fieldName =
-        tabs[2].isNotEmpty ? (tabs[2][1] as Field).fieldname : "photos";
-    photoTab = [
-      PhotoForm(
-        fname: fieldName,
-        initialImages: [],
-      )
-    ];
+
+    if (fieldValues is RxMap<String, dynamic>) {
+      String fieldName =
+          tabs[2].isNotEmpty ? (tabs[2][1] as Field).fieldname : "photos";
+      photoTab = [
+        PhotoForm(
+          fname: fieldName,
+          initialImages: [],
+        )
+      ];
+    }
 
     if (photoTab.isNotEmpty) {
       setTabsVal(index: index, val: photoTab);
@@ -118,7 +123,7 @@ class AddMonthlyVisitController extends BaseFormController {
   }
 
   @override
-  void populateTabs(int index, RxMap<String, dynamic> fieldValues) async {
+  void populateTabs(int index, dynamic fieldValues) async {
     if (index == 1) await fetchDynamicData(fieldValues);
     if (index == 2) await fetchPhotoForm(fieldValues, index);
     return;

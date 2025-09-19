@@ -25,9 +25,10 @@ class CreateParentingGroupController extends BaseFormController {
           values[key] = (values[key] as FormValueView).getValue();
         }
       }
-      debugPrint("Create group submitting values : $values");
+      debugPrint("Create Parenging group submitting values : $values");
+
       final res = await ApiService().post("/resource/$docType", data: values);
-      PopupService.showSuccess(
+      await PopupService.showSuccess(
         title: "Success",
         message: "Parenting Group created successfully",
       );
@@ -39,7 +40,7 @@ class CreateParentingGroupController extends BaseFormController {
   }
 
   @override
-  void populateTabs(int index, RxMap<String, dynamic> fieldValues) {
+  void populateTabs(int index, dynamic fieldValues) {
     // No additional tabs to populate for Parenting Group
     return;
   }

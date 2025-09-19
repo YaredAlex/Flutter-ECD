@@ -39,7 +39,7 @@ class CreateParentingFacilitatorController extends BaseFormController {
   }
 
   @override
-  void populateTabs(int index, RxMap<String, dynamic> fieldValues) {
+  void populateTabs(int index, dynamic fieldValues) {
     // No additional tabs to populate for Parenting Group
     return;
   }

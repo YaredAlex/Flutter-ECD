@@ -48,8 +48,10 @@ class FormLayoutController extends GetxController {
   bool get isLast => current.value == totalSteps - 1;
 
   GlobalKey<FormState> getFormKey(String step) {
+    debugPrint("formkey for step ${step}");
     if (formKeys.containsKey(step)) {
       currentFormKey = formKeys[step];
+      debugPrint("match found for step ${step}");
       return formKeys[step]!;
     }
     formKeys[step] = GlobalKey<FormState>();
@@ -57,16 +59,16 @@ class FormLayoutController extends GetxController {
     return formKeys[step]!;
   }
 
-  void setFormKey(GlobalKey<FormState> key) {
-    String step = stepTitles[current.value];
-    if (formKeys.containsKey(step)) {
-      currentFormKey = formKeys[step];
-      key = formKeys[step]!;
-    } else {
-      key = formKeys[step] = key;
-      currentFormKey = key;
-    }
-  }
+  // void setFormKey(GlobalKey<FormState> key) {
+  //   String step = stepTitles[current.value];
+  //   if (formKeys.containsKey(step)) {
+  //     currentFormKey = formKeys[step];
+  //     key = formKeys[step]!;
+  //   } else {
+  //     key = formKeys[step] = key;
+  //     currentFormKey = key;
+  //   }
+  // }
 
   /// This initialization happens when DynamicForm is created!
   void initFieldsValue(List<Field> fields) {
@@ -89,7 +91,8 @@ class FormLayoutController extends GetxController {
   }
 
   void goTo(int index) {
-    if (!(currentFormKey!.currentState?.validate() ?? false)) return;
+    if (!(getFormKey(stepTitles[current.value]).currentState?.validate() ??
+        false)) return;
 
     if (currentFormKey!.currentState?.validate() ?? false) return;
     if (index < 0 || index >= totalSteps) return;
@@ -98,7 +101,8 @@ class FormLayoutController extends GetxController {
   }
 
   void moveNext() async {
-    if (!(currentFormKey!.currentState?.validate() ?? false)) return;
+    if (!(getFormKey(stepTitles[current.value]).currentState?.validate() ??
+        false)) return;
     if (current.value == totalSteps) return;
 
     // Populate tabs for the next step before moving
@@ -114,18 +118,22 @@ class FormLayoutController extends GetxController {
     }
   }
 
-  void movePrev() {
+  void movePrev() async {
     if (current.value > 0) {
       current.value--;
-      pageController.animateToPage(
-        current.value,
+      await pageController.previousPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+      // pageController.animateToPage(
+      //   current.value,
+      //   duration: const Duration(milliseconds: 300),
+      //   curve: Curves.easeInOut,
+      // );
     }
-    //
-    String step = stepTitles[current.value];
-    currentFormKey = formKeys[step];
+    // //
+    // String step = stepTitles[current.value];
+    // currentFormKey = formKeys[step];
   }
 
   void setValid(int index, bool value) {

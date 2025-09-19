@@ -37,7 +37,7 @@ class AddChildController extends BaseFormController {
   }
 
   @override
-  void populateTabs(int index, RxMap<String, dynamic> fieldValues) {
+  void populateTabs(int index, dynamic fieldValues) {
     // No dynamic tab population needed for this form
     return;
   }

@@ -23,7 +23,7 @@ abstract class BaseFormController extends AnyFormController
   List<List<dynamic>> tabs = [];
   List<String> stepTitles = [];
   BaseEdit? baseEdit;
-  void populateTabs(int index, RxMap<String, dynamic> fieldValues);
+  void populateTabs(int index, dynamic fieldValues);
 
   Future<void> init() async {
     // removeFormStorage();

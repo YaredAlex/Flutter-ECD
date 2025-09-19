@@ -58,7 +58,7 @@ class FormLayout extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: const BoxDecoration(color: Colors.white),
               child: StepTracker(
-                titles: ctrl.stepTitles.value,
+                titles: ctrl.stepTitles.toList(),
                 currentIndex: ctrl.current.value,
                 completed: ctrl.completed,
                 onTap: (i) => ctrl.goTo(i),
@@ -69,7 +69,9 @@ class FormLayout extends StatelessWidget {
                 controller: ctrl.pageController,
                 itemCount: ctrl.stepTitles.length,
                 physics: const NeverScrollableScrollPhysics(),
-                onPageChanged: (i) => ctrl.current.value = i,
+                onPageChanged: (i) {
+                  // ctrl.current.value = i;
+                },
                 itemBuilder: (context, index) {
                   return Obx(() {
                     if (formContentController.isLoading.value) {
