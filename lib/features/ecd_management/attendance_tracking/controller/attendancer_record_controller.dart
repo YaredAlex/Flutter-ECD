@@ -27,8 +27,14 @@ class AttendanceRecordController
   @override
   Future<String> onSubmit(Map<String, dynamic> fieldValues) async {
     try {
-      final values = fieldValues.map(
+      Map<String, dynamic> values = fieldValues.map(
           (key, value) => MapEntry(key, value is Rx ? value.value : value));
+      debugPrint("values $values");
+      List<Map<String, dynamic>> attendance = data.map((e) {
+        return e.toJson();
+      }).toList();
+      values['child'] = attendance;
+      // debugPrint("attendance $values");
       final res = await ApiService().post("/resource/$docType", data: values);
       return "success";
     } catch (e) {
@@ -51,7 +57,7 @@ class AttendanceRecordController
           "filters": '[["center_name","=","${fieldValues["ecd_center"]}"]]',
           "limit_page_length": '100'
         });
-        debugPrint("fetch result is $res");
+        // debugPrint("fetch result is $res");
         List<dynamic> children = res['data'];
 
         List<ChildAttendanceModel> childrenModel = children
