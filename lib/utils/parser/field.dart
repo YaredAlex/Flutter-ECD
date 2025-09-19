@@ -121,9 +121,26 @@ Widget _labelWrap(Field field, Widget child) => Column(
         if (field.label.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
-            child: Text(
-              field.label,
-              style: const TextStyle(fontWeight: FontWeight.w600),
+            child: RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: field.label,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
+                  ),
+                  if (field.reqd)
+                    const TextSpan(
+                      text: ' *',
+                      style: TextStyle(
+                        color: Colors.red,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         child,
