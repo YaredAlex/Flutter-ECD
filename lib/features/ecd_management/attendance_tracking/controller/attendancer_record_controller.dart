@@ -16,6 +16,7 @@ class AttendanceRecordController
   AttendanceRecordController({
     this.attendanceEdit,
   }) {
+    baseEdit = attendanceEdit;
     init();
   }
 
@@ -57,22 +58,24 @@ class AttendanceRecordController
     if (fieldValues.containsKey("ecd_center")) {
       isLoading.value = true;
       try {
-        Map<String, dynamic> res =
-            await ApiService().get("/resource/Child Profile", params: {
-          "fields": '["*"]',
-          "filters": '[["center_name","=","${fieldValues["ecd_center"]}"]]',
-          "limit_page_length": '100'
-        });
-        // debugPrint("fetch result is $res");
-        List<dynamic> children = res['data'];
+        if (attendanceEdit == null) {
+          Map<String, dynamic> res =
+              await ApiService().get("/resource/Child Profile", params: {
+            "fields": '["*"]',
+            "filters": '[["center_name","=","${fieldValues["ecd_center"]}"]]',
+            "limit_page_length": '100'
+          });
+          // debugPrint("fetch result is $res");
+          List<dynamic> children = res['data'];
 
-        childrenModel = children
-            .map((json) => ChildAttendanceModel.fromJson(json))
-            .toList();
-        for (var element in childrenModel) {
-          checkedItem[element.id] = false;
+          childrenModel = children
+              .map((json) => ChildAttendanceModel.fromJson(json))
+              .toList();
+          for (var element in childrenModel) {
+            checkedItem[element.id] = false;
+          }
         }
-        // data.value = childrenModel;
+
         final childrenTab = [
           ChildrenAttendanceFormView(fname: 'child', items: childrenModel)
         ];

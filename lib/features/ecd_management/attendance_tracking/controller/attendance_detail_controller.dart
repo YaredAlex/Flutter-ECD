@@ -9,8 +9,8 @@ import 'package:get/get.dart';
 
 class AttendanceDetailController
     extends BaseListController<ChildAttendanceModel> {
-  final String id;
-  AttendanceDetailController({required this.id});
+  final AttendanceModel attendanceModel;
+  AttendanceDetailController({required this.attendanceModel});
 
   @override
   void onInit() {
@@ -19,7 +19,7 @@ class AttendanceDetailController
   }
 
   @override
-  String get storageKey => "Attendance Tracking $id";
+  String get storageKey => "Attendance Tracking ${attendanceModel.docName}";
 
   @override
   String get docType => "Attendance Tracking";
@@ -54,9 +54,13 @@ class AttendanceDetailController
         res = await loadDocDataStorage();
       } else {
         Map<String, dynamic> rawFields =
-            await fetchSingleDocData(name: this.id);
+            await fetchSingleDocData(name: attendanceModel.docName);
         List<dynamic> childData = rawFields['data']['child'];
         res = childData.map((e) => Map<String, dynamic>.from(e)).toList();
+        //setting attendaceModel.child for editing purpose
+        attendanceModel.child = res.map((e) {
+          return ChildAttendanceModel.fromJson(e);
+        }).toList();
         saveDocData(res);
       }
     } catch (e) {
@@ -89,7 +93,8 @@ class AttendanceDetailController
   Future<void> reload() async {
     isLoading.value = true;
     try {
-      Map<String, dynamic> rawFields = await fetchSingleDocData(name: this.id);
+      Map<String, dynamic> rawFields =
+          await fetchSingleDocData(name: attendanceModel.docName);
       List<dynamic> childData = rawFields['data']['child'];
       List<Map<String, dynamic>> res =
           childData.map((e) => Map<String, dynamic>.from(e)).toList();

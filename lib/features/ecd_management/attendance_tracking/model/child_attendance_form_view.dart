@@ -7,14 +7,14 @@ import 'package:get/get.dart';
 class ChildrenAttendanceFormView extends FormValueView {
   List<ChildAttendanceModel> items = [];
   final String fname;
+  final ChildrenAttendanceFormController ctrl;
   ChildrenAttendanceFormView({
     required this.fname,
     required this.items,
-  });
-  late ChildrenAttendanceFormController ctrl;
+  }) : ctrl = Get.put(ChildrenAttendanceFormController(items: items));
+
   @override
   Widget buildView(BuildContext context) {
-    ctrl = Get.put(ChildrenAttendanceFormController(items: items));
     return Obx(
       () => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,6 +64,7 @@ class ChildrenAttendanceFormView extends FormValueView {
 
   @override
   void setValue(List<Map<String, dynamic>> val) {
+    debugPrint("provided values are $val");
     ctrl.data.value = val.map((e) => ChildAttendanceModel.fromJson(e)).toList();
   }
 }

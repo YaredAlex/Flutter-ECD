@@ -22,7 +22,7 @@ class AttendanceDetail extends StatelessWidget {
   Widget build(BuildContext context) {
     const itemGap = 16.0;
     final detailController =
-        Get.put(AttendanceDetailController(id: attendance.name));
+        Get.put(AttendanceDetailController(attendanceModel: attendance));
     return DetailViewLayout(
       titleIcon: Iconsax.task_square,
       title: attendance.ecdCenter,

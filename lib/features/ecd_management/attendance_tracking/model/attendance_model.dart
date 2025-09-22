@@ -3,7 +3,7 @@ import 'package:ecd/common/abstact_base/base_model.dart';
 class AttendanceModel extends BaseModel {
   final String name;
   final String ecdCenter;
-  final List<ChildAttendanceModel> child;
+  List<ChildAttendanceModel> child;
   final DateTime date;
   final String submittedBy;
   final String? remark;
