@@ -5,7 +5,7 @@ import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/features/ecd_management/center_administration/controller/center_edit.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart' hide FormData, MultipartFile;
+import 'package:get/get.dart';
 
 class CreateCenterController extends BaseFormController {
   CenterEdit? centerEdit;

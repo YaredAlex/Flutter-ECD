@@ -1,4 +1,4 @@
-import 'package:ecd/features/ecd_management/attendance_tracking/model/attendace_model.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/model/attendance_model.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/attendance_detail.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:ecd/utils/device/device_util.dart';

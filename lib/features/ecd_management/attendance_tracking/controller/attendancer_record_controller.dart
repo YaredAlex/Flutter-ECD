@@ -1,6 +1,9 @@
+import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/layout/attendance_layout.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/model/attendace_model.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/view/child_attendance_card.dart';
+import 'package:ecd/common/popups/popup_service.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_edit.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/model/attendance_model.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/model/child_attendance_form_view.dart';
 import 'package:ecd/utils/mixin_consumer/base_attendance_controller.dart';
 import 'package:ecd/utils/services/api_service.dart';
 import 'package:ecd/utils/snackbar/api_error.dart';
@@ -9,15 +12,12 @@ import 'package:get/get.dart';
 
 class AttendanceRecordController
     extends BaseAttendanceController<ChildAttendanceModel> {
-  final AttendanceModel? initialValues;
+  final AttendanceEdit? attendanceEdit;
   AttendanceRecordController({
-    this.initialValues,
+    this.attendanceEdit,
   }) {
     init();
   }
-
-  @override
-  var data = <ChildAttendanceModel>[].obs;
 
   @override
   String get docType => "Attendance Tracking";
@@ -29,13 +29,18 @@ class AttendanceRecordController
     try {
       Map<String, dynamic> values = fieldValues.map(
           (key, value) => MapEntry(key, value is Rx ? value.value : value));
-      debugPrint("values $values");
-      List<Map<String, dynamic>> attendance = data.map((e) {
-        return e.toJson();
-      }).toList();
-      values['child'] = attendance;
-      // debugPrint("attendance $values");
+
+      for (String key in values.keys) {
+        if (values[key] is FormValueView) {
+          values[key] = (values[key] as FormValueView).getValue();
+        }
+      }
+      debugPrint("attendance $values");
       final res = await ApiService().post("/resource/$docType", data: values);
+      await PopupService.showSuccess(
+        title: "Saved",
+        message: "Attendance saved success",
+      );
       return "success";
     } catch (e) {
       debugPrint.printError(info: "$e");
@@ -47,7 +52,8 @@ class AttendanceRecordController
 
   @override
   Future<List<ChildAttendanceModel>> populateData(
-      RxMap<String, dynamic> fieldValues) async {
+      RxMap<String, dynamic> fieldValues, int index) async {
+    List<ChildAttendanceModel> childrenModel = [];
     if (fieldValues.containsKey("ecd_center")) {
       isLoading.value = true;
       try {
@@ -60,14 +66,17 @@ class AttendanceRecordController
         // debugPrint("fetch result is $res");
         List<dynamic> children = res['data'];
 
-        List<ChildAttendanceModel> childrenModel = children
+        childrenModel = children
             .map((json) => ChildAttendanceModel.fromJson(json))
             .toList();
-
         for (var element in childrenModel) {
           checkedItem[element.id] = false;
         }
-        data.value = childrenModel;
+        // data.value = childrenModel;
+        final childrenTab = [
+          ChildrenAttendanceFormView(fname: 'child', items: childrenModel)
+        ];
+        setTabsVal(index: index, val: childrenTab);
       } catch (e) {
         debugPrint("Error fetching children: $e");
         isLoading.value = false;
@@ -76,34 +85,18 @@ class AttendanceRecordController
         isLoading.value = false;
       }
     }
-    return data;
+    return childrenModel;
   }
 
   @override
-  Widget buildAttendanceCard(ChildAttendanceModel item) {
-    return ChildAttendanceCard(
-      child: item,
-      checkable: true,
-      isChecked: (isChecked(item.id)),
-      toggleCheck: toggleCheck,
-    );
+  void populateTabs(int index, dynamic fieldValues) {
+    if (index == 1) populateData(fieldValues, index);
+    return;
   }
 
   @override
   getId(ChildAttendanceModel item) {
     return item.id;
-  }
-
-  @override
-  void toggleCheck(String id) {
-    checkedItem[id] = !(checkedItem[id] ?? false);
-    data.value = data.map((e) {
-      if (e.id == id) {
-        return e.copyWith(
-            status: checkedItem[id] ?? false ? "Present" : "Absent");
-      }
-      return e;
-    }).toList();
   }
 
   @override
@@ -113,22 +106,5 @@ class AttendanceRecordController
       title: "ECD Center Attendance",
       submittedBy: "Guest",
     );
-  }
-
-  @override
-  void toggleAll(bool? isSelected) {
-    // Update the checkedItem map
-    isSelectAll.value = isSelected ?? false;
-    isSelected = isSelected ?? false;
-    for (var child in data) {
-      checkedItem[child.id] = isSelected;
-    }
-
-    // Update the data list with new statuses
-    data.value = data.map((e) {
-      return e.copyWith(
-        status: isSelected! ? "Present" : "Absent",
-      );
-    }).toList();
   }
 }

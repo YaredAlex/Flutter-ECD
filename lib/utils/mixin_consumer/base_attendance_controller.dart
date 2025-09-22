@@ -1,5 +1,6 @@
 import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/common/abstact_base/any_form_controller.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_edit.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';
 import 'package:ecd/utils/mixins/serializer/field_serializer_mixin.dart';
@@ -15,27 +16,18 @@ abstract class BaseAttendanceController<T> extends AnyFormController
         TabCreationMixin,
         DocumentLoaderMixin,
         FieldSerializerMixin {
-  List<List<Field>> tabs = [];
+  List<List<dynamic>> tabs = [];
   List<String> stepTitles = [];
-  RxBool isSelectAll = false.obs;
-  RxList<T> data = <T>[].obs;
-  Widget buildAttendanceCard(T item);
+
   Widget buildAttendanceHeader();
-
+  AttendanceEdit? baseEdit;
   final checkedItem = <String, bool>{}.obs;
-
-  void toggleCheck(String id);
-
-  bool isChecked(String id) {
-    return checkedItem[id] ?? false;
-  }
+  void populateTabs(int index, dynamic fieldValues);
 
   String getId(T item);
 
   List<String> get selectedItem =>
       checkedItem.entries.where((e) => e.value).map((e) => e.key).toList();
-
-  void toggleAll(bool? value);
 
   Future<void> init() async {
     // removeFormStorage();
@@ -70,14 +62,12 @@ abstract class BaseAttendanceController<T> extends AnyFormController
   }
 
   @override
-  List<Field> getField(int index) => tabs[0];
-
-  List<T> get attendanceList => data.cast<T>().toList();
+  List<dynamic> getField(int index) => tabs[index];
 
   @override
   List<String> getStepTitles() => stepTitles;
 
-  Future<List<T>> populateData(RxMap<String, dynamic> fieldValues);
+  Future<List<T>> populateData(RxMap<String, dynamic> fieldValues, int index);
 
   @override
   Future<void> formRefresh(RxInt current) async {
@@ -96,5 +86,18 @@ abstract class BaseAttendanceController<T> extends AnyFormController
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void setTabsVal({required int index, required List<dynamic> val}) {
+    // debugPrint("before $tabs");
+    List<List<dynamic>> newTabs = [];
+    for (int i = 0; i < tabs.length; i++) {
+      if (i == index) {
+        newTabs.add(val);
+      } else {
+        newTabs.add(tabs[i]);
+      }
+    }
+    tabs = newTabs;
   }
 }

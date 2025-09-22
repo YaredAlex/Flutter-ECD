@@ -1,6 +1,7 @@
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_detail_controller.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/model/attendace_model.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_edit.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/model/attendance_model.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/add_attendance_record.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/child_attendance_card.dart';
 import 'package:ecd/utils/device/device_util.dart';
@@ -30,7 +31,7 @@ class AttendanceDetail extends StatelessWidget {
       onDelete: () {},
       onEdit: () {
         Get.to(() => AddAttendanceRecord(
-              initialValues: attendance,
+              attendanceEdit: AttendanceEdit.fromModel(attendance),
             ));
       },
       content: Padding(
@@ -63,7 +64,7 @@ class AttendanceDetail extends StatelessWidget {
                   shrinkWrap: true,
                   itemCount: detailController.data.length,
                   separatorBuilder: (context, index) =>
-                      SizedBox(height: itemGap),
+                      const SizedBox(height: itemGap),
                   itemBuilder: (context, index) {
                     final child = detailController.data[index];
                     return ChildAttendanceCard(

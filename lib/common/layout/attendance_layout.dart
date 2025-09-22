@@ -77,7 +77,6 @@ class AttendanceLayout<T> extends StatelessWidget {
                         child: DynamicAttendanceForm(
                           formKey: ctrl.getFormKey(ctrl.stepTitles[index]),
                           controller: ctrl,
-                          data: attendanceContentController.data,
                           fields: attendanceContentController.getField(index),
                         ),
                       ),

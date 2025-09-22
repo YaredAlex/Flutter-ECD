@@ -1,5 +1,5 @@
 import 'package:ecd/common/layout/list_view_layout.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendace_list_controller.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_list_controller.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/add_attendance_record.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/attendance_list_card.dart';
 import 'package:flutter/material.dart';
@@ -19,7 +19,7 @@ class AttendancesList extends StatelessWidget {
       onSearch: attendanceListController.onSearch,
       showFilter: attendanceListController.showFilter,
       showSort: attendanceListController.showSort,
-      onCreateNew: () => Get.to(AddAttendanceRecord()),
+      onCreateNew: () => Get.to(const AddAttendanceRecord()),
       content: Expanded(
         child: RefreshIndicator(
           onRefresh: attendanceListController.refresh,

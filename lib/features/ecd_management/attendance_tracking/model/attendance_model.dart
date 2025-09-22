@@ -1,6 +1,6 @@
 import 'package:ecd/common/abstact_base/base_model.dart';
 
-class AttendanceModel {
+class AttendanceModel extends BaseModel {
   final String name;
   final String ecdCenter;
   final List<ChildAttendanceModel> child;
@@ -30,6 +30,7 @@ class AttendanceModel {
     );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -40,14 +41,17 @@ class AttendanceModel {
       'remark': remark,
     };
   }
+
+  @override
+  String get docName => name;
 }
 
 class ChildAttendanceModel extends BaseModel {
-  final String fullName; // Data
-  final String id; // Link
-  final String sex; // Select
-  final int age; // Int
-  final String status; // Select
+  final String fullName;
+  final String id;
+  final String sex;
+  final int age;
+  final String status;
 
   ChildAttendanceModel({
     required this.fullName,

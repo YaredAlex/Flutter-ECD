@@ -1,3 +1,4 @@
+import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/utils/mixin_consumer/base_attendance_controller.dart';
@@ -31,7 +32,6 @@ class AttendanceLayoutController extends GetxController {
   void initForm() {
     stepTitles.value = attendanceContentController.getStepTitles();
     totalSteps = 2;
-    debugPrint("Step titles are $stepTitles");
     valid.assignAll(List<bool>.filled(totalSteps, false));
     //track completed form
     completed.assignAll(List<bool>.filled(totalSteps, false));
@@ -71,7 +71,19 @@ class AttendanceLayoutController extends GetxController {
     for (final f in fields) {
       if (!fieldValues.containsKey(f.fieldname)) {
         fieldValues[f.fieldname] = Rxn<dynamic>();
+        attendanceContentController.baseEdit
+            ?.populateFieldValues(f, fieldValues[f.fieldname]);
       }
+    }
+  }
+
+  void initCustomFieldsValue(String fieldname, FormValueView formValueView) {
+    if (!fieldValues.containsKey(fieldname)) {
+      Rx<FormValueView> value = Rx<FormValueView>(formValueView);
+      fieldValues[fieldname] = value;
+      debugPrint("from custom field FieldValue ${fieldValues[fieldname]}");
+      attendanceContentController.baseEdit
+          ?.populateCustomFieldValue(fieldname, value);
     }
   }
 
@@ -80,10 +92,10 @@ class AttendanceLayoutController extends GetxController {
     if (current.value == totalSteps) return;
 
     //fetch and populate data from current attendanceContentController
-    await attendanceContentController.populateData(fieldValues);
+    attendanceContentController.populateTabs(current.value + 1, fieldValues);
     if (current.value < totalSteps - 1) {
       current.value++;
-      pageController.nextPage(
+      await pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
@@ -140,10 +152,6 @@ class AttendanceLayoutController extends GetxController {
     }
     try {
       String res = await attendanceContentController.onSubmit(fieldValues);
-      await PopupService.showSuccess(
-        title: "Saved",
-        message: "Success",
-      );
       Get.back();
     } catch (e) {
       PopupService.showError(

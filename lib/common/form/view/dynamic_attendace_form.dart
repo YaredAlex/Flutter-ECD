@@ -1,20 +1,18 @@
+import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/layout/controller/attendance_layout_controller.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class DynamicAttendanceForm<T> extends StatelessWidget {
-  final List<Field> fields;
-  final RxList<T>? data;
+  final List<dynamic> fields;
 
-  DynamicAttendanceForm(
-      {Key? key,
-      required this.fields,
-      required,
-      required this.controller,
-      required this.formKey,
-      this.data})
-      : super(key: key);
+  DynamicAttendanceForm({
+    Key? key,
+    required this.fields,
+    required,
+    required this.controller,
+    required this.formKey,
+  }) : super(key: key);
 
   GlobalKey<FormState> formKey;
   final AttendanceLayoutController controller;
@@ -22,47 +20,8 @@ class DynamicAttendanceForm<T> extends StatelessWidget {
   @override
   @override
   Widget build(BuildContext context) {
-    return Obx(() {
-      if (controller.current.value > 0 && data != null) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 16),
-            Text(
-              "List",
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Checkbox(
-                    value: controller
-                        .attendanceContentController.isSelectAll.value,
-                    onChanged:
-                        controller.attendanceContentController.toggleAll),
-                const SizedBox(width: 8),
-                const Text("Select All")
-              ],
-            ),
-            const SizedBox(height: 16),
-            ListView.separated(
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemCount: data!.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 8),
-              itemBuilder: (context, index) {
-                final child = data![index];
-                return controller.attendanceContentController
-                    .buildAttendanceCard(child);
-              },
-            ),
-          ],
-        );
-      }
-
-      // Initialize FieldsValue
-      controller.initFieldsValue(fields);
-
+    if (isListOfField(fields)) {
+      controller.initFieldsValue(fields as List<Field>);
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12),
         child: Form(
@@ -84,7 +43,6 @@ class DynamicAttendanceForm<T> extends StatelessWidget {
                   "${controller.fieldValues[field.fieldname]}",
                 );
               }
-
               return builder(
                 ctx,
                 field,
@@ -94,6 +52,17 @@ class DynamicAttendanceForm<T> extends StatelessWidget {
           ),
         ),
       );
-    });
+    }
+
+    FormValueView formValue = fields[0] as FormValueView;
+    controller.initCustomFieldsValue(formValue.fieldName, formValue);
+    return Form(
+      key: formKey,
+      child: formValue.buildView(context),
+    );
+  }
+
+  bool isListOfField(dynamic value) {
+    return value is List && value.every((e) => e is Field);
   }
 }

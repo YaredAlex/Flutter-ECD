@@ -59,17 +59,6 @@ class FormLayoutController extends GetxController {
     return formKeys[step]!;
   }
 
-  // void setFormKey(GlobalKey<FormState> key) {
-  //   String step = stepTitles[current.value];
-  //   if (formKeys.containsKey(step)) {
-  //     currentFormKey = formKeys[step];
-  //     key = formKeys[step]!;
-  //   } else {
-  //     key = formKeys[step] = key;
-  //     currentFormKey = key;
-  //   }
-  // }
-
   /// This initialization happens when DynamicForm is created!
   void initFieldsValue(List<Field> fields) {
     for (final f in fields) {
@@ -125,15 +114,7 @@ class FormLayoutController extends GetxController {
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
-      // pageController.animateToPage(
-      //   current.value,
-      //   duration: const Duration(milliseconds: 300),
-      //   curve: Curves.easeInOut,
-      // );
     }
-    // //
-    // String step = stepTitles[current.value];
-    // currentFormKey = formKeys[step];
   }
 
   void setValid(int index, bool value) {

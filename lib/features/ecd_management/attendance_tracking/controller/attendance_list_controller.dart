@@ -1,5 +1,5 @@
 import 'package:ecd/common/bottom_sheet/fillter_sheet.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/model/attendace_model.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/model/attendance_model.dart';
 import 'package:ecd/utils/mixin_consumer/base_list_controller.dart';
 
 class AttendancesListController extends BaseListController<AttendanceModel> {
@@ -33,14 +33,10 @@ class AttendancesListController extends BaseListController<AttendanceModel> {
       a = a as AttendanceModel;
       b = b as AttendanceModel;
       if (sortByDate) {
-        // Compare by date
         result = a.date.compareTo(b.date);
       } else {
-        // Compare by name (case insensitive)
         result = a.ecdCenter.toLowerCase().compareTo(b.ecdCenter.toLowerCase());
       }
-
-      // Flip if descending
       return ascending ? result : -result;
     };
   }
