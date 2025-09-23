@@ -1,5 +1,4 @@
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
-import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/controller/edit_monthly_visit.dart';
@@ -82,19 +81,25 @@ class AddMonthlyVisitController extends BaseFormController {
   @override
   Future<String> onSubmit(Map<String, dynamic> fieldValues) async {
     try {
-      Map<String, dynamic> values = fieldValues.map(
-          (key, value) => MapEntry(key, value is Rx ? value.value : value));
+      // Map<String, dynamic> values = fieldValues.map(
+      //     (key, value) => MapEntry(key, value is Rx ? value.value : value));
 
-      for (String key in values.keys) {
-        if (values[key] is FormValueView) {
-          values[key] = (values[key] as FormValueView).getValue();
-        }
-      }
+      // for (String key in values.keys) {
+      //   if (values[key] is FormValueView) {
+      //     values[key] = (values[key] as FormValueView).getValue();
+      //   }
+      // }
       // debugPrint("Submitting values: $values");
-      final res = await ApiService().post("/resource/$docType", data: values);
+      // final res = await ApiService().post("/resource/$docType", data: values);
+      if (baseEdit == null) {
+        await submitFormWithFile(fieldValues);
+      } else {
+        await updateFormWithFile(baseEdit!.getId, fieldValues);
+      }
       await PopupService.showSuccess(
         title: "Saved",
-        message: "Monthly Visit saved success",
+        message:
+            "Monthly Visit ${baseEdit == null ? "saved" : "edited"} success",
       );
       return "success";
     } catch (e) {
