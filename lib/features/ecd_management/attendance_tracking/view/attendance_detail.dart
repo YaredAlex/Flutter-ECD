@@ -1,6 +1,6 @@
 import 'package:ecd/common/layout/detail_layout.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_detail_controller.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_edit.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/controller/edit_attendance.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/model/attendance_model.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/add_attendance_record.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/view/child_attendance_card.dart';

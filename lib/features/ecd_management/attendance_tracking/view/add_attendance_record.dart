@@ -1,5 +1,5 @@
 import 'package:ecd/common/layout/attendance_layout.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_edit.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/controller/edit_attendance.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendancer_record_controller.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/model/attendance_model.dart';
 import 'package:flutter/material.dart';

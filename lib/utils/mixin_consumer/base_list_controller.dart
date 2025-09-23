@@ -2,7 +2,7 @@ import 'package:ecd/common/bottom_sheet/fillter_sheet.dart';
 import 'package:ecd/common/bottom_sheet/sort_sheet.dart';
 import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/common/dialog/loading_dialog.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_edit.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/controller/edit_attendance.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';
 import 'package:ecd/utils/snackbar/api_error.dart';

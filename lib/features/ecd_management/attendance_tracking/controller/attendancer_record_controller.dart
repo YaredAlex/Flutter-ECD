@@ -1,7 +1,7 @@
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/layout/attendance_layout.dart';
 import 'package:ecd/common/popups/popup_service.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/controller/attendance_edit.dart';
+import 'package:ecd/features/ecd_management/attendance_tracking/controller/edit_attendance.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/model/attendance_model.dart';
 import 'package:ecd/features/ecd_management/attendance_tracking/model/child_attendance_form_view.dart';
 import 'package:ecd/utils/mixin_consumer/base_attendance_controller.dart';
