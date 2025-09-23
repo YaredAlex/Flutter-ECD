@@ -37,7 +37,13 @@ class AttendanceRecordController
         }
       }
       debugPrint("attendance $values");
-      final res = await ApiService().post("/resource/$docType", data: values);
+      final res;
+      if (attendanceEdit == null) {
+        res = await ApiService().post("/resource/$docType", data: values);
+      } else {
+        res = await ApiService()
+            .put("/resource/$docType/${attendanceEdit!.getId}", data: values);
+      }
       await PopupService.showSuccess(
         title: "Saved",
         message: "Attendance saved success",
