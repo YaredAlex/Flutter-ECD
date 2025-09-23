@@ -1,6 +1,6 @@
 import 'package:ecd/common/layout/form_layout.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/controller/add_monthly_visit_ctrl.dart';
-import 'package:ecd/features/ecd_management/monthly_visit/controller/monthly_visit_edit.dart';
+import 'package:ecd/features/ecd_management/monthly_visit/controller/edit_monthly_visit.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

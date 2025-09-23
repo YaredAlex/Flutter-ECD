@@ -1,6 +1,6 @@
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
 import 'package:ecd/common/popups/popup_service.dart';
-import 'package:ecd/features/ecd_management/child_profile/controller/child_profile_edit.dart';
+import 'package:ecd/features/ecd_management/child_profile/controller/edit_child_profile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

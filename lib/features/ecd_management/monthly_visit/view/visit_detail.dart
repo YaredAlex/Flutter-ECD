@@ -1,5 +1,5 @@
 import 'package:ecd/common/layout/detail_layout.dart';
-import 'package:ecd/features/ecd_management/monthly_visit/controller/monthly_visit_edit.dart';
+import 'package:ecd/features/ecd_management/monthly_visit/controller/edit_monthly_visit.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/controller/visit_detail_controller.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/model/visit_list_model.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/view/add_monthly_visit.dart';

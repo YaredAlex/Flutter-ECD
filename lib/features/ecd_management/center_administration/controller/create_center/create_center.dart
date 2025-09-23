@@ -2,7 +2,7 @@ import 'package:ecd/common/abstact_base/base_form_controller.dart';
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/common/popups/popup_service.dart';
-import 'package:ecd/features/ecd_management/center_administration/controller/center_edit.dart';
+import 'package:ecd/features/ecd_management/center_administration/controller/edit_center.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

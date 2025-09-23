@@ -1,5 +1,5 @@
 import 'package:ecd/common/layout/form_layout.dart';
-import 'package:ecd/features/ecd_management/child_profile/controller/child_profile_edit.dart';
+import 'package:ecd/features/ecd_management/child_profile/controller/edit_child_profile.dart';
 import 'package:ecd/features/ecd_management/child_profile/controller/register_child_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
