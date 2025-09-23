@@ -24,7 +24,6 @@ class AddChildController extends BaseFormController {
       } else {
         await updateFormWithFile(baseEdit!.getId, fieldValues);
       }
-
       await PopupService.showSuccess(
         title: "Saved",
         message: "Chile Profile ${baseEdit == null ? "created" : "edited"}.",
