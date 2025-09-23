@@ -1,4 +1,6 @@
-class ParentingMemberModel {
+import 'package:ecd/common/abstact_base/base_model.dart';
+
+class ParentingMemberModel extends BaseModel {
   final String name; // required
   final String parentingGroup; // required
   final String? ecdCenter;
@@ -57,6 +59,7 @@ class ParentingMemberModel {
     );
   }
 
+  @override
   Map<String, dynamic> toJson() {
     return {
       'name': name,
@@ -122,4 +125,8 @@ class ParentingMemberModel {
       kebele,
     ].where((e) => e != null && e.isNotEmpty).join(", ");
   }
+
+  @override
+  // TODO: implement docName
+  String get docName => name;
 }
