@@ -81,7 +81,6 @@ class AttendanceLayoutController extends GetxController {
     if (!fieldValues.containsKey(fieldname)) {
       Rx<FormValueView> value = Rx<FormValueView>(formValueView);
       fieldValues[fieldname] = value;
-      debugPrint("from custom field FieldValue ${fieldValues[fieldname]}");
       attendanceContentController.baseEdit
           ?.populateCustomFieldValue(fieldname, value);
     }
@@ -90,7 +89,6 @@ class AttendanceLayoutController extends GetxController {
   void moveNext() async {
     if (!(currentFormKey!.currentState?.validate() ?? false)) return;
     if (current.value == totalSteps) return;
-
     //fetch and populate data from current attendanceContentController
     attendanceContentController.populateTabs(current.value + 1, fieldValues);
     if (current.value < totalSteps - 1) {

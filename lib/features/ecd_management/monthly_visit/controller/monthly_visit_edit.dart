@@ -3,6 +3,7 @@ import 'package:ecd/common/abstact_base/base_model.dart';
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/model/visit_list_model.dart';
 import 'package:ecd/utils/parser/field.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MonthlyVisitEdit extends BaseEdit {
@@ -18,8 +19,9 @@ class MonthlyVisitEdit extends BaseEdit {
     if (model == null) return;
     Map<String, dynamic> fieldValues = model!.toJson();
     if (fieldValues.containsKey(fieldname)) {
-      formValueView.value.setValue(List<Map<String, dynamic>>.from(
-          fieldValues[fieldname] as List<dynamic>));
+      formValueView.value
+          .setValue(List<Map<String, dynamic>>.from(fieldValues[fieldname]));
+      debugPrint("populatingCustomFiedValue ${formValueView.value}");
     }
   }
 

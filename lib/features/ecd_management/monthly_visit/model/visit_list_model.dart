@@ -8,7 +8,7 @@ class VisitModel extends BaseModel {
   final String coordinatorName;
   final String gpsLocationOfVisit;
   final String template;
-  final List<QuestionModel> questions;
+  List<QuestionModel> questions;
   final List<PhotoModel> photos;
   final String overallStatus;
   final double score;
@@ -105,6 +105,7 @@ class QuestionModel extends BaseModel {
   @override
   Map<String, dynamic> toJson() {
     return {
+      'name': id,
       'question': question,
       'response': response,
       'category': category,

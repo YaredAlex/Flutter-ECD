@@ -93,13 +93,10 @@ class FormLayoutController extends GetxController {
     if (!(getFormKey(stepTitles[current.value]).currentState?.validate() ??
         false)) return;
     if (current.value == totalSteps) return;
-
     // Populate tabs for the next step before moving
     formContentController.populateTabs(current.value + 1, fieldValues);
-
     if (current.value < totalSteps - 1) {
       current.value++;
-
       await pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,

@@ -64,7 +64,6 @@ class ChildrenAttendanceFormView extends FormValueView {
 
   @override
   void setValue(List<Map<String, dynamic>> val) {
-    debugPrint("provided values are $val");
     ctrl.data.value = val.map((e) => ChildAttendanceModel.fromJson(e)).toList();
   }
 }

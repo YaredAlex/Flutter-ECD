@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class VisitDetailController extends BaseListController<QuestionModel> {
-  final String id;
-  VisitDetailController({required this.id});
+  final VisitModel visitModel;
+  VisitDetailController({required this.visitModel});
 
   @override
   void onInit() {
@@ -18,7 +18,7 @@ class VisitDetailController extends BaseListController<QuestionModel> {
   }
 
   @override
-  String get storageKey => "ECD Monthly Visit $id";
+  String get storageKey => "ECD Monthly Visit ${visitModel.docName}";
 
   @override
   String get docType => "ECD Monthly Visit";
@@ -38,10 +38,14 @@ class VisitDetailController extends BaseListController<QuestionModel> {
       if (hasStoredData) {
         res = await loadDocDataStorage();
       } else {
-        Map<String, dynamic> rawData = await fetchSingleDocData(name: this.id);
-        debugPrint("fetch result is $rawData");
+        Map<String, dynamic> rawData =
+            await fetchSingleDocData(name: visitModel.docName);
+        // debugPrint("fetch result is $rawData");
         List<dynamic> questions = rawData['data']['questions'];
         res = questions.map((e) => Map<String, dynamic>.from(e)).toList();
+        //setting visitModel.question to populate for editing
+        visitModel.questions =
+            res.map((e) => QuestionModel.fromJson(e)).toList();
         saveDocData(res);
       }
     } catch (e) {
@@ -73,7 +77,8 @@ class VisitDetailController extends BaseListController<QuestionModel> {
   Future<void> reload() async {
     isLoading.value = true;
     try {
-      Map<String, dynamic> rawFields = await fetchSingleDocData(name: this.id);
+      Map<String, dynamic> rawFields =
+          await fetchSingleDocData(name: visitModel.docName);
       List<dynamic> childData = rawFields['data']['child'];
       List<Map<String, dynamic>> res =
           childData.map((e) => Map<String, dynamic>.from(e)).toList();

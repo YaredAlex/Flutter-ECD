@@ -4,7 +4,7 @@ import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/common/popups/popup_service.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/controller/monthly_visit_edit.dart';
 import 'package:ecd/features/ecd_management/monthly_visit/model/visit_list_model.dart';
-import 'package:ecd/features/ecd_management/monthly_visit/model/visit_question.dart';
+import 'package:ecd/features/ecd_management/monthly_visit/model/visit_question_form_view.dart';
 import 'package:ecd/utils/parser/field.dart';
 import 'package:ecd/utils/services/api_service.dart';
 import 'package:ecd/utils/snackbar/api_error.dart';
@@ -26,7 +26,6 @@ class AddMonthlyVisitController extends BaseFormController {
 
   @override
   Future<void> fetchDynamicData(dynamic fieldValues) async {
-    debugPrint("Field values changed: $fieldValues");
     if (fieldValues.containsKey("template") &&
         fieldValues["template"] != null) {
       isLoading.value = true;
@@ -60,15 +59,16 @@ class AddMonthlyVisitController extends BaseFormController {
         }
         String fieldName =
             tabs[1].isNotEmpty ? (tabs[1][1] as Field).fieldname : "questions";
-        debugPrint("Data => questions $questions");
-        VisitQuestion visitQuestion = VisitQuestion(
+        // debugPrint("Data => questions $questions");
+        VisitQuestionFormView visitQuestionFormView = VisitQuestionFormView(
             fname: fieldName,
             items: questions.expand((e) => e).toList(),
             fromJson: QuestionModel.fromJson);
-        // debugPrint("${visitQuestion.questions}");
+        // debugPrint("${VisitQuestionFormView.questions}");
         //setting tabs
         if (fieldValues is RxMap<String, dynamic>) {
-          setTabsVal(index: 1, val: <VisitQuestion>[visitQuestion]);
+          setTabsVal(
+              index: 1, val: <VisitQuestionFormView>[visitQuestionFormView]);
         }
       } catch (e) {
         showApiError("$e");

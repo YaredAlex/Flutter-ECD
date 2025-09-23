@@ -63,7 +63,6 @@ class AttendanceLayout<T> extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 onPageChanged: (i) => ctrl.current.value = i,
                 itemBuilder: (context, index) {
-                  debugPrint("index is $index");
                   return Obx(() {
                     if (attendanceContentController.isLoading.value) {
                       return const Center(child: CircularProgressIndicator());
