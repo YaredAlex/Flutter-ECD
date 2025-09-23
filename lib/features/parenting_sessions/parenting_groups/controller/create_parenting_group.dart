@@ -1,12 +1,15 @@
 import 'package:ecd/common/abstact_base/base_form_controller.dart';
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/popups/popup_service.dart';
+import 'package:ecd/features/parenting_sessions/parenting_groups/controller/edit_parenting_groups.dart';
 import 'package:ecd/utils/services/api_service.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CreateParentingGroupController extends BaseFormController {
-  CreateParentingGroupController() {
+  ParentingGroupEdit? parentingGroupEdit;
+  CreateParentingGroupController({this.parentingGroupEdit}) {
+    baseEdit = parentingGroupEdit;
     init();
   }
 

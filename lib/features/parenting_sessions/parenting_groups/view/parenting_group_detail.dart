@@ -1,8 +1,11 @@
 import 'package:ecd/common/layout/detail_layout.dart';
+import 'package:ecd/features/parenting_sessions/parenting_groups/controller/edit_parenting_groups.dart';
 import 'package:ecd/features/parenting_sessions/parenting_groups/model/parenting_groups.dart';
+import 'package:ecd/features/parenting_sessions/parenting_groups/view/create_parenting_group.dart';
 import 'package:ecd/utils/device/colors.dart';
 import 'package:ecd/utils/device/device_util.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class ParentingGroupDetail extends StatelessWidget {
@@ -21,7 +24,11 @@ class ParentingGroupDetail extends StatelessWidget {
       title: group.groupName,
       address: group.getAddress(),
       onDelete: () {},
-      onEdit: () {},
+      onEdit: () {
+        Get.to(() => CreateParentingGroup(
+              parentingGroupEdit: ParentingGroupEdit(model: group),
+            ));
+      },
       content: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
