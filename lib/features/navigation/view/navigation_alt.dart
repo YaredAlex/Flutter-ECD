@@ -1,7 +1,6 @@
 import 'package:ecd/features/home/view/home/home.dart';
 import 'package:ecd/features/navigation/controller/controller.dart';
 import 'package:ecd/features/parenting_sessions/parenting_groups/view/parenting_group_list.dart';
-import 'package:ecd/features/shg_management/view/shg_management.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
@@ -13,7 +12,7 @@ class MainPage extends StatelessWidget {
     HomePage(),
     // ECDPage(),
     ParentingGroups(),
-    SHGPage(),
+    // SHGPage(),
   ];
 
   MainPage({super.key});
