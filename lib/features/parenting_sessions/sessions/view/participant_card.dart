@@ -65,7 +65,7 @@ class ParticipantAttendanceCard extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              participant.parent1,
+                              participant.fullName ?? participant.parent1,
                               style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
@@ -100,8 +100,14 @@ class ParticipantAttendanceCard extends StatelessWidget {
                       // id, age, sex
                       Row(
                         children: [
-                          Text("ID ",
-                              style: Theme.of(context).textTheme.bodySmall),
+                          SizedBox(
+                            width: 10,
+                            child: Text(
+                              "ID ",
+                              style: Theme.of(context).textTheme.bodySmall,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                           Text(participant.id,
                               style: Theme.of(context).textTheme.bodyMedium),
                           const SizedBox(width: 6),

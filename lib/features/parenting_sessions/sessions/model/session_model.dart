@@ -70,9 +70,11 @@ class ParticipantModel extends BaseModel {
   final String attendance;
   final int engagementMale;
   final int engagementFemale;
+  final String? fullName;
 
   ParticipantModel({
     required this.parent1,
+    this.fullName,
     required this.id,
     required this.numOfChildren,
     required this.attendance,
@@ -83,11 +85,15 @@ class ParticipantModel extends BaseModel {
   factory ParticipantModel.fromJson(Map<String, dynamic> json) {
     return ParticipantModel(
       parent1: json['parent1'] ?? '',
-      id: json['id'] ?? '',
-      numOfChildren: (json['num_of_children'] is int)
-          ? json['num_of_children']
-          : int.tryParse(json['num_of_children']?.toString() ?? '0') ?? 0,
-      attendance: json['attendance'] ?? '',
+      fullName: json['full_name'],
+      id: json['id'] ?? json['name'] ?? '',
+      numOfChildren: (json['total_number_of_children_under_7_optional'] is int)
+          ? json['total_number_of_children_under_7_optional']
+          : int.tryParse(json['total_number_of_children_under_7_optional']
+                      ?.toString() ??
+                  '0') ??
+              0,
+      attendance: json['attendance'] ?? 'Present',
       engagementMale: (json['engagement_male'] is int)
           ? json['engagement_male']
           : int.tryParse(json['engagement_male']?.toString() ?? '0') ?? 0,
@@ -101,7 +107,7 @@ class ParticipantModel extends BaseModel {
   Map<String, dynamic> toJson() {
     return {
       'parent1': parent1,
-      'id': id,
+      'name': id,
       'num_of_children': numOfChildren,
       'attendance': attendance,
       'engagement_male': engagementMale,
@@ -111,6 +117,7 @@ class ParticipantModel extends BaseModel {
 
   ParticipantModel copyWith({
     String? parent1,
+    String? fullName,
     String? id,
     int? numOfChildren,
     String? attendance,
@@ -119,6 +126,7 @@ class ParticipantModel extends BaseModel {
   }) {
     return ParticipantModel(
       parent1: parent1 ?? this.parent1,
+      fullName: this.fullName,
       id: id ?? this.id,
       numOfChildren: numOfChildren ?? this.numOfChildren,
       attendance: attendance ?? this.attendance,

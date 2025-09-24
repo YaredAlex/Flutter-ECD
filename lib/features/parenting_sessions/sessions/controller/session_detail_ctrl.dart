@@ -56,8 +56,9 @@ class SessionDetailController extends BaseListController<ParticipantModel> {
       } else {
         Map<String, dynamic> rawFields =
             await fetchSingleDocData(name: sessionModel.docName);
-        List<dynamic> childData = rawFields['data']['participants'];
-        res = childData.map((e) => Map<String, dynamic>.from(e)).toList();
+        List<dynamic> participantData = rawFields['data']['participants'];
+        debugPrint("participant data $participantData");
+        res = participantData.map((e) => Map<String, dynamic>.from(e)).toList();
         //setting attendaceModel.child for editing purpose
         sessionModel.participants = res.map((e) {
           return ParticipantModel.fromJson(e);
@@ -96,9 +97,9 @@ class SessionDetailController extends BaseListController<ParticipantModel> {
     try {
       Map<String, dynamic> rawFields =
           await fetchSingleDocData(name: sessionModel.docName);
-      List<dynamic> childData = rawFields['data']['participants'];
+      List<dynamic> participantData = rawFields['data']['participants'];
       List<Map<String, dynamic>> res =
-          childData.map((e) => Map<String, dynamic>.from(e)).toList();
+          participantData.map((e) => Map<String, dynamic>.from(e)).toList();
 
       data.value = convert(res);
       allData = data.toList();

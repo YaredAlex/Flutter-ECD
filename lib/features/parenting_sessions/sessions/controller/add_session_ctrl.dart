@@ -72,7 +72,7 @@ class SessionRecordController
                 '[["parenting_group","=","${fieldValues["parenting_group"]}"]]',
             "limit_page_length": '100'
           });
-          // debugPrint("fetch result is $res");
+          debugPrint("fetch result is $res");
           List<dynamic> participant = res['data'];
 
           participantModel = participant

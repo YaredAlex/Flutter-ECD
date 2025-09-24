@@ -6,6 +6,7 @@ import 'package:ecd/features/parenting_sessions/facilitators/view/parenting_faci
 import 'package:ecd/features/parenting_sessions/group_members/view/parenting_member_list.dart';
 import 'package:ecd/features/parenting_sessions/parenting_groups/view/parenting_group_list.dart';
 import 'package:ecd/features/parenting_sessions/sessions/view/session_list.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -76,6 +77,7 @@ class HomeController extends GetxController {
           "icon": Iconsax.note_1,
           "title": "Sessions",
           "onTap": () {
+            debugPrint("session");
             Get.to(() => SessionList());
           }
         },

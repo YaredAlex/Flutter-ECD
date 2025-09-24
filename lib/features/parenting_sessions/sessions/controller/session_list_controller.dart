@@ -8,10 +8,10 @@ class SessionListController extends BaseListController<ParentingSessionModel> {
   }
 
   @override
-  String get storageKey => "Attendance Tracking Data";
+  String get storageKey => "Parenting Sessions Data";
 
   @override
-  String get docType => "Attendance Tracking";
+  String get docType => "Parenting Sessions";
 
   @override
   List<ParentingSessionModel> convert(List<Map<String, dynamic>> data) {
