@@ -44,7 +44,7 @@ class SHGMemberDetail extends StatelessWidget {
       "Baseline Socio Economic Status",
     ];
     return DetailViewLayout(
-        titleIcon: Iconsax.shop,
+        titleIcon: Iconsax.user,
         title: member.fullName,
         address: member.group,
         onDelete: () {},
