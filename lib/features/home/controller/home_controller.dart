@@ -6,6 +6,7 @@ import 'package:ecd/features/parenting_sessions/facilitators/view/parenting_faci
 import 'package:ecd/features/parenting_sessions/group_members/view/parenting_member_list.dart';
 import 'package:ecd/features/parenting_sessions/parenting_groups/view/parenting_group_list.dart';
 import 'package:ecd/features/parenting_sessions/sessions/view/session_list.dart';
+import 'package:ecd/features/shg_management/member/view/shg_member_list.dart';
 import 'package:ecd/features/shg_management/shg_administration/view/shg_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -96,7 +97,13 @@ class HomeController extends GetxController {
             Get.to(() => SHGList());
           }
         },
-        {"icon": Iconsax.user, "title": "Member", "onTap": () {}},
+        {
+          "icon": Iconsax.user,
+          "title": "Member",
+          "onTap": () {
+            Get.to(() => SHGMemberList());
+          }
+        },
         {
           "icon": Iconsax.empty_wallet,
           "title": "Monthly Financial Status",
