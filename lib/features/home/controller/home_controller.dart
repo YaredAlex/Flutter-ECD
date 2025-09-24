@@ -5,6 +5,7 @@ import 'package:ecd/features/ecd_management/monthly_visit/view/monthly_visit_lis
 import 'package:ecd/features/parenting_sessions/facilitators/view/parenting_facilitator_list.dart';
 import 'package:ecd/features/parenting_sessions/group_members/view/parenting_member_list.dart';
 import 'package:ecd/features/parenting_sessions/parenting_groups/view/parenting_group_list.dart';
+import 'package:ecd/features/parenting_sessions/sessions/view/session_list.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -71,7 +72,13 @@ class HomeController extends GetxController {
             Get.to(() => ParentingGroupMember());
           }
         },
-        {"icon": Iconsax.note_1, "title": "Sessions", "onTap": () {}},
+        {
+          "icon": Iconsax.note_1,
+          "title": "Sessions",
+          "onTap": () {
+            Get.to(() => SessionList());
+          }
+        },
       ]
     },
     {
