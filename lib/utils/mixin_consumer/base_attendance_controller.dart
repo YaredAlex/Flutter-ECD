@@ -1,6 +1,6 @@
+import 'package:ecd/common/abstact_base/base_edit.dart';
 import 'package:ecd/common/dialog/confirmation.dart';
 import 'package:ecd/common/abstact_base/any_form_controller.dart';
-import 'package:ecd/features/ecd_management/attendance_tracking/controller/edit_attendance.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';
 import 'package:ecd/utils/mixins/serializer/field_serializer_mixin.dart';
@@ -20,7 +20,7 @@ abstract class BaseAttendanceController<T> extends AnyFormController
   List<String> stepTitles = [];
 
   Widget buildAttendanceHeader();
-  AttendanceEdit? baseEdit;
+  BaseEdit? baseEdit;
   final checkedItem = <String, bool>{}.obs;
   void populateTabs(int index, dynamic fieldValues);
 
