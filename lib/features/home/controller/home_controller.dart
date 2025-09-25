@@ -6,6 +6,7 @@ import 'package:ecd/features/parenting_sessions/facilitators/view/parenting_faci
 import 'package:ecd/features/parenting_sessions/group_members/view/parenting_member_list.dart';
 import 'package:ecd/features/parenting_sessions/parenting_groups/view/parenting_group_list.dart';
 import 'package:ecd/features/parenting_sessions/sessions/view/session_list.dart';
+import 'package:ecd/features/shg_management/meeting_minute/view/shg_meeting_list.dart';
 import 'package:ecd/features/shg_management/member/view/shg_member_list.dart';
 import 'package:ecd/features/shg_management/monthly_financial/view/monthly_financial_list.dart';
 import 'package:ecd/features/shg_management/shg_administration/view/shg_list.dart';
@@ -112,7 +113,13 @@ class HomeController extends GetxController {
             Get.to(() => MonthlyFinancialList());
           }
         },
-        {"icon": Iconsax.clock, "title": "Meeting minutes", "onTap": () {}},
+        {
+          "icon": Iconsax.clock,
+          "title": "Meeting minutes",
+          "onTap": () {
+            Get.to(() => SHGMeetingList());
+          }
+        },
       ]
     }
   ].obs;
