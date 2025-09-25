@@ -7,6 +7,7 @@ import 'package:ecd/features/parenting_sessions/group_members/view/parenting_mem
 import 'package:ecd/features/parenting_sessions/parenting_groups/view/parenting_group_list.dart';
 import 'package:ecd/features/parenting_sessions/sessions/view/session_list.dart';
 import 'package:ecd/features/shg_management/member/view/shg_member_list.dart';
+import 'package:ecd/features/shg_management/monthly_financial/view/monthly_financial_list.dart';
 import 'package:ecd/features/shg_management/shg_administration/view/shg_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -107,7 +108,9 @@ class HomeController extends GetxController {
         {
           "icon": Iconsax.empty_wallet,
           "title": "Monthly Financial Status",
-          "onTap": () {}
+          "onTap": () {
+            Get.to(() => MonthlyFinancialList());
+          }
         },
         {"icon": Iconsax.clock, "title": "Meeting minutes", "onTap": () {}},
       ]
