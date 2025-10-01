@@ -7,9 +7,11 @@ import 'package:get/get.dart' hide FormData, MultipartFile;
 
 class PhotoController extends GetxController {
   final selectedFiles = <File>[].obs;
-  final initialImages = <String>[].obs;
+  final initialImages = <Map<String, dynamic>>[].obs;
+  RxBool isLoading = false.obs;
 
   final ImagePicker _picker = ImagePicker();
+  PhotoController();
 
   Future<void> pickImage(ImageSource source) async {
     final XFile? image = await _picker.pickImage(source: source);
@@ -39,10 +41,11 @@ class PhotoController extends GetxController {
 }
 
 class PhotoForm extends FormValueView {
-  final List<String> initialImages;
+  final List<Map<String, dynamic>> initialImages;
   final bool showPicker;
   late final PhotoController controller;
   final String fname;
+  String path = "http://10.0.2.2:8000";
   PhotoForm({
     required this.fname,
     this.initialImages = const [],
@@ -83,7 +86,7 @@ class PhotoForm extends FormValueView {
         Obx(() {
           final allItems = [
             ...controller.initialImages
-                .map((url) => {"url": url, "isLocal": false}),
+                .map((url) => {"url": url['file_url'], "isLocal": false}),
             ...controller.selectedFiles
                 .map((file) => {"file": file, "isLocal": true}),
           ];
@@ -108,7 +111,7 @@ class PhotoForm extends FormValueView {
                   Positioned.fill(
                     child: item["isLocal"] == true
                         ? Image.file(item["file"] as File, fit: BoxFit.cover)
-                        : Image.network(item["url"].toString(),
+                        : Image.network("$path${item['url']}".toString(),
                             fit: BoxFit.cover),
                   ),
                   Positioned(
