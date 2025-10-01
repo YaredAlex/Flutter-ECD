@@ -37,7 +37,7 @@ class CenterListCard extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
           onTap: () {
-            Get.to(CenterDetail(
+            Get.to(() => CenterDetail(
                 center: center, onEditCenter: (c) {}, onDeleteCenter: (c) {}));
           },
           child: Padding(
