@@ -118,30 +118,35 @@ abstract class BaseFormController extends AnyFormController
         document["doctype"] = docType;
         document["docname"] = res["data"]["name"];
       }
-
+      var files = [];
       for (var document in fileData) {
+        var response;
         if (document["type"] == "file" && document["file"] is File) {
           File file = document["file"];
           FormData formData = FormData.fromMap({
             "fieldname": document["fieldname"],
             "doctype": document["doctype"],
             "docname": document["docname"],
-            "is_private": 1,
+            "is_private": 0,
             "file": await MultipartFile.fromFile(
               file.path,
               filename: file.path.split("/").last,
             ),
           });
 
-          await ApiService().post("/method/upload_file", data: formData);
+          response =
+              await ApiService().post("/method/upload_file", data: formData);
+          debugPrint("Response is $response ");
+          //need to update doctype with attached image
         } else if (document["type"] == "url" && document["file"] is String) {
-          await ApiService().post("/method/upload_file", data: {
+          response = await ApiService().post("/method/upload_file", data: {
             "fieldname": document["fieldname"],
             "doctype": document["doctype"],
             "docname": document["docname"],
             "file_url": document["file"],
           });
         }
+        files.add(response['message']['file_url']);
       }
     }
 
@@ -188,7 +193,7 @@ abstract class BaseFormController extends AnyFormController
             "fieldname": document["fieldname"],
             "doctype": document["doctype"],
             "docname": document["docname"],
-            "is_private": 1,
+            "is_private": 0,
             "file": await MultipartFile.fromFile(
               file.path,
               filename: file.path.split("/").last,
