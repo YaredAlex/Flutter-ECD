@@ -1,5 +1,6 @@
 import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/common/layout/detail_layout.dart';
+import 'package:ecd/features/ecd_management/center_administration/controller/center_detail_ctrl.dart';
 import 'package:ecd/features/ecd_management/center_administration/controller/edit_center.dart';
 import 'package:ecd/features/ecd_management/center_administration/model/center_detail.dart';
 import 'package:ecd/features/ecd_management/center_administration/view/create_center/create_center.dart';
@@ -13,10 +14,13 @@ class CenterDetail extends StatelessWidget {
   final CenterDetailModel center;
   final Function(CenterDetailModel) onEditCenter;
   final Function(CenterDetailModel) onDeleteCenter;
+  late final CenterDetailController ctrl;
   CenterDetail(
       {required this.center,
       required this.onEditCenter,
-      required this.onDeleteCenter});
+      required this.onDeleteCenter}) {
+    ctrl = Get.put(CenterDetailController(center: center));
+  }
   @override
   Widget build(BuildContext context) {
     const itemGap = 16.0;
@@ -78,11 +82,18 @@ class CenterDetail extends StatelessWidget {
               height: 16,
             ),
             //Photo Gallery showing in grid manner calculating number of column for displaying 116x129 image
-            PhotoForm(
-                    fname: "photos",
-                    initialImages: center.images ?? [],
-                    showPicker: false)
-                .buildView(context),
+            Obx(
+              () => ctrl.isLoading.value
+                  ? const Center(
+                      child: CircularProgressIndicator(),
+                    )
+                  : PhotoForm(
+                          fname: "photos",
+                          initialImages:
+                              center.images ?? <Map<String, dynamic>>[],
+                          showPicker: false)
+                      .buildView(context),
+            )
           ],
         ),
       ),
