@@ -15,7 +15,7 @@ class CenterDetailModel extends BaseModel {
   final String? facilitatorName;
   final DateTime? startDate;
 
-  final List<String>? images;
+  List<Map<String, dynamic>>? images;
 
   CenterDetailModel({
     required this.name,
@@ -49,9 +49,9 @@ class CenterDetailModel extends BaseModel {
       startDate: json['start_date'] != null
           ? DateTime.tryParse(json['start_date'])
           : null,
-      images: (json['center_photo'] as List?)
-          ?.map((item) => item['photo_url'] as String)
-          .toList(),
+      images: json['center_photo'] != null
+          ? List<Map<String, dynamic>>.from(json['center_photo'])
+          : <Map<String, dynamic>>[],
     );
   }
 
