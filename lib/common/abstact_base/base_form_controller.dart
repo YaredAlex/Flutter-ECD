@@ -3,6 +3,7 @@ import 'package:ecd/common/abstact_base/any_form_controller.dart';
 import 'package:ecd/common/abstact_base/form_content.dart';
 import 'package:ecd/common/abstact_base/base_edit.dart';
 import 'package:ecd/common/dialog/confirmation.dart';
+import 'package:ecd/common/form/view/photo_form.dart';
 import 'package:ecd/utils/mixins/document_loader_mixin.dart';
 import 'package:ecd/utils/mixins/field_storage_mixin.dart';
 import 'package:ecd/utils/mixins/serializer/field_serializer_mixin.dart';
@@ -69,8 +70,13 @@ abstract class BaseFormController extends AnyFormController
     TabsWithStepTitle tabsWithStepTitle = getTabsWithStepTitle(fields);
     tabs = tabsWithStepTitle.tabs;
     stepTitles = tabsWithStepTitle.stepTitles;
+    //if tabs need to be edited
+    editTabs(tabs);
   }
 
+  void editTabs(List<List<dynamic>> tabs) {
+    //do nothing here override it in child class
+  }
   @override
   List<dynamic> getField(int index) => tabs[index];
 
@@ -103,13 +109,18 @@ abstract class BaseFormController extends AnyFormController
     for (String key in values.keys) {
       if (values[key] is FormValueView) {
         values[key] = (values[key] as FormValueView).getValue();
-        fileData = values[key];
+        if (values[key] is PhotoForm) {
+          fileData = values[key];
+        } else {
+          textData[key] = values[key];
+        }
       } else {
         textData[key] = values[key];
       }
     }
 
-    //make two api calls one for center and one for photos
+    //make two api calls one for data and one for photos
+    //1. api call for saving data
     final res = await ApiService().post("/resource/$docType", data: textData);
     //upload photos
     if (fileData.isNotEmpty) {
@@ -133,7 +144,7 @@ abstract class BaseFormController extends AnyFormController
               filename: file.path.split("/").last,
             ),
           });
-
+          //2. api call for saving image
           response =
               await ApiService().post("/method/upload_file", data: formData);
           debugPrint("Response is $response ");

@@ -18,6 +18,14 @@ class AddMonthlyVisitController extends BaseFormController {
   }
 
   @override
+  void editTabs(List<List<dynamic>> tabs) {
+    //removing the summary tab
+    tabs.removeAt(tabs.length - 1);
+    //need to be removed
+    stepTitles.removeAt(stepTitles.length - 1);
+  }
+
+  @override
   String get docType => "ECD Monthly Visit";
 
   @override

@@ -181,7 +181,7 @@ class PhotoForm extends FormValueView {
           "fieldname": fieldName,
           "type": "url",
           "file": url,
-          "is_private": 1,
+          "is_private": 0,
         }));
 
     // Newly selected → prepare Multipart files
